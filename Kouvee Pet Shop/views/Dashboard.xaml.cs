@@ -67,6 +67,12 @@ namespace Kouvee_Pet_Shop.views
 
                         break;
                     }
+                    case "ServiceMenu":
+                    {
+                        ViewModel.Title = "Master Layanan";
+                        ViewModel.CurrentUS = new MasterServiceUS();
+                        break;
+                    }
                     case "AnimalTypeMenu":
                     {
                         ViewModel.Title = "Master Jenis Hewan";
