@@ -85,7 +85,7 @@
                     CanUserSort="True"
                     SortMemberPath="created"
                     Width="*"
-                    Header="Diperbaharui Tanggal">
+                    Header="Dibuat Tanggal">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate >
                             <StackPanel Orientation="Horizontal">
