@@ -59,7 +59,8 @@ namespace Kouvee_Pet_Shop.views
                 {
                     case "SupplierMenu":
                     {
-
+                        ViewModel.Title = "Master Supplier";
+                        ViewModel.CurrentUS = new MasterSupplierUS();
                         break;
                     }
                     case "ProductMenu":

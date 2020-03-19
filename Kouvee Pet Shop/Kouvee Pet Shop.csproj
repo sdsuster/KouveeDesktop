@@ -108,16 +108,20 @@
     <Compile Include="api\AnimalSizeService.cs" />
     <Compile Include="api\AnimalTypeService.cs" />
     <Compile Include="api\ServiceService.cs" />
+    <Compile Include="api\SupplierService.cs" />
     <Compile Include="contracts\AnimalSizeContract.cs" />
     <Compile Include="contracts\AnimalTypeContract.cs" />
     <Compile Include="contracts\IMasterPresenter.cs" />
     <Compile Include="contracts\ServiceContract.cs" />
+    <Compile Include="contracts\SupplierContract.cs" />
     <Compile Include="models\AnimalSize.cs" />
     <Compile Include="models\AnimalType.cs" />
     <Compile Include="models\Service.cs" />
+    <Compile Include="models\Supplier.cs" />
     <Compile Include="presenters\AnimalSizePresenter.cs" />
     <Compile Include="presenters\AnimalTypePresenter.cs" />
     <Compile Include="presenters\ServicePresenter.cs" />
+    <Compile Include="presenters\SupplierPresenter.cs" />
     <Compile Include="utils\Converter.cs" />
     <Compile Include="utils\Formatting.cs" />
     <Compile Include="utils\IOnAction.cs" />
@@ -140,8 +144,14 @@
     <Compile Include="views\MasterServiceUS.xaml.cs">
       <DependentUpon>MasterServiceUS.xaml</DependentUpon>
     </Compile>
+    <Compile Include="views\MasterSupplierUS.xaml.cs">
+      <DependentUpon>MasterSupplierUS.xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\ServiceFormWindow.xaml.cs">
       <DependentUpon>ServiceFormWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\SupplierFormWindow.xaml.cs">
+      <DependentUpon>SupplierFormWindow.xaml</DependentUpon>
     </Compile>
     <Page Include="views\AnimalSizeFormWindow.xaml">
       <SubType>Designer</SubType>
@@ -195,7 +205,15 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="views\MasterSupplierUS.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="views\ServiceFormWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="views\SupplierFormWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
