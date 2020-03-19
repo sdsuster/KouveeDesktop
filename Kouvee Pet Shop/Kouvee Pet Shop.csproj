@@ -105,19 +105,23 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="api\AnimalService.cs" />
     <Compile Include="api\AnimalSizeService.cs" />
     <Compile Include="api\AnimalTypeService.cs" />
     <Compile Include="api\ServiceService.cs" />
     <Compile Include="api\SupplierService.cs" />
+    <Compile Include="contracts\AnimalContract.cs" />
     <Compile Include="contracts\AnimalSizeContract.cs" />
     <Compile Include="contracts\AnimalTypeContract.cs" />
     <Compile Include="contracts\IMasterPresenter.cs" />
     <Compile Include="contracts\ServiceContract.cs" />
     <Compile Include="contracts\SupplierContract.cs" />
+    <Compile Include="models\Animal.cs" />
     <Compile Include="models\AnimalSize.cs" />
     <Compile Include="models\AnimalType.cs" />
     <Compile Include="models\Service.cs" />
     <Compile Include="models\Supplier.cs" />
+    <Compile Include="presenters\AnimalPresenter.cs" />
     <Compile Include="presenters\AnimalSizePresenter.cs" />
     <Compile Include="presenters\AnimalTypePresenter.cs" />
     <Compile Include="presenters\ServicePresenter.cs" />
@@ -126,6 +130,9 @@
     <Compile Include="utils\Formatting.cs" />
     <Compile Include="utils\IOnAction.cs" />
     <Compile Include="utils\RequiredValidationRule.cs" />
+    <Compile Include="views\AnimalFormWindow.xaml.cs">
+      <DependentUpon>AnimalFormWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\AnimalSizeFormWindow.xaml.cs">
       <DependentUpon>AnimalSizeFormWindow.xaml</DependentUpon>
     </Compile>
@@ -141,6 +148,9 @@
     <Compile Include="views\MasterAnimalTypeUS.xaml.cs">
       <DependentUpon>MasterAnimalTypeUS.xaml</DependentUpon>
     </Compile>
+    <Compile Include="views\MasterAnimalUS.xaml.cs">
+      <DependentUpon>MasterAnimalUS.xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\MasterServiceUS.xaml.cs">
       <DependentUpon>MasterServiceUS.xaml</DependentUpon>
     </Compile>
@@ -153,6 +163,10 @@
     <Compile Include="views\SupplierFormWindow.xaml.cs">
       <DependentUpon>SupplierFormWindow.xaml</DependentUpon>
     </Compile>
+    <Page Include="views\AnimalFormWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="views\AnimalSizeFormWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -198,6 +212,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="views\MasterAnimalTypeUS.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="views\MasterAnimalUS.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
