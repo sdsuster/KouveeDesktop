@@ -13,7 +13,7 @@
         Background="#FF303030"
         ResizeMode="NoResize"
         FontFamily="{DynamicResource MaterialDesignFont}"
-        Title="Form Jenis Hewan" Height="450" Width="400">
+        Title="Form Jenis Hewan" Height="400" Width="400">
     <Border BorderBrush="{StaticResource MaterialDesignBodyLight}" BorderThickness="1" CornerRadius="6">
         <Grid Margin="24 24 24 0">
 
@@ -24,13 +24,13 @@
             <StackPanel Grid.Row="0" Orientation="Vertical">
                 <TextBox
                     Margin="4"
-                Style="{StaticResource MaterialDesignOutlinedTextFieldTextBox}"
-                VerticalAlignment="Top"
-                AcceptsReturn="True"
-                TextWrapping="Wrap"
-                MaxLength="20"
-                MaxWidth="400"
-                materialDesign:HintAssist.Hint="Nama">
+                    Style="{StaticResource MaterialDesignOutlinedTextFieldTextBox}"
+                    VerticalAlignment="Top"
+                    AcceptsReturn="True"
+                    TextWrapping="Wrap"
+                    MaxLength="20"
+                    MaxWidth="400"
+                    materialDesign:HintAssist.Hint="Nama">
                     <TextBox.Text>
                         <Binding
                           Path="Obj.name"
@@ -43,8 +43,22 @@
                     </TextBox.Text>
                 </TextBox>
                 <ComboBox
+                    Name="AnimalTypeComboBox"
+                    materialDesign:HintAssist.Hint="Jenis Hewan"
+                    DisplayMemberPath="name"
+                    SelectedValuePath="name"
+                    materialDesign:TextFieldAssist.HasClearButton="True"
+                    SelectedItem="{Binding Obj.type}"
+                    ItemsSource="{Binding AnimalTypes}"
+                    IsEditable="True"
+                    Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                    Padding="0 12"
+                    Margin="4 12 4 4"
+                    materialDesign:HintAssist.HelperText="Cari jenis hewan">
+                </ComboBox>
+                <ComboBox
                     Name="AnimalSizeComboBox"
-                    materialDesign:HintAssist.Hint="User"
+                    materialDesign:HintAssist.Hint="Ukuran Hewan"
                     DisplayMemberPath="name"
                     SelectedValuePath="name"
                     materialDesign:TextFieldAssist.HasClearButton="True"
@@ -54,9 +68,41 @@
                     Style="{StaticResource MaterialDesignFloatingHintComboBox}"
                     Padding="0 12"
                     Margin="4 12 4 4"
-                    materialDesign:HintAssist.HelperText="Search one fruit">
-                    
+                    materialDesign:HintAssist.HelperText="Cari ukuran hewan">
                 </ComboBox>
+                <ComboBox
+                    Name="UserComboBox"
+                    materialDesign:HintAssist.Hint="Pemilik Hewan"
+                    DisplayMemberPath="name"
+                    SelectedValuePath="name"
+                    materialDesign:TextFieldAssist.HasClearButton="True"
+                    SelectedItem="{Binding Obj.user}"
+                    ItemsSource="{Binding Users}"
+                    IsEditable="True"
+                    Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                    Padding="0 12"
+                    Margin="4 12 4 4"
+                    materialDesign:HintAssist.HelperText="Cari pemilik hewan">
+                </ComboBox>
+                <DatePicker
+                    Name="BirthDate"
+                    Margin="4"
+                    Style="{StaticResource MaterialDesignFloatingHintDatePicker}"
+                    VerticalAlignment="Top"
+                    SelectedDateFormat="Long"
+                    MaxWidth="400"
+                    materialDesign:HintAssist.Hint="Tanggal Lahir">
+                    <DatePicker.SelectedDate>
+                        <Binding
+                          Path="Obj.birthDate"
+                          UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <utils:RequiredValidationRule
+                                    ValidatesOnTargetUpdated="True"/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </DatePicker.SelectedDate>
+                </DatePicker>
             </StackPanel>
             <WrapPanel Grid.Row="1" Grid.ColumnSpan="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,15,0,0">
                 <Button  
