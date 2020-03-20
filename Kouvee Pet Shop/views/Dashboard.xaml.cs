@@ -59,14 +59,46 @@ namespace Kouvee_Pet_Shop.views
                 {
                     case "SupplierMenu":
                     {
-
+                        ViewModel.Title = "Master Supplier";
+                        ViewModel.CurrentUS = new MasterSupplierUS();
                         break;
                     }
-                    case "ProductMenu":
+                    //case "ProductMenu":
+                    //{
+                    //    ViewModel.Title = "Master Produk";
+                    //    ViewModel.CurrentUS = new MasterProductUS();
+                    //    break;
+                    //}
+                    case "ServiceMenu":
                     {
-
+                        ViewModel.Title = "Master Layanan";
+                        ViewModel.CurrentUS = new MasterServiceUS();
                         break;
                     }
+                    //case "ServicePriceMenu":
+                    //{
+                    //    ViewModel.Title = "Master Harga Layanan";
+                    //    ViewModel.CurrentUS = new MasterServicePriceUS();
+                    //    break;
+                    //}
+                    //case "MemberMenu":
+                    //{
+                    //    ViewModel.Title = "Master Customer";
+                    //    ViewModel.CurrentUS = new MasterMemberUS();
+                    //    break;
+                    //}
+                    //case "StaffMenu":
+                    //{
+                    //    ViewModel.Title = "Master Pegawai";
+                    //    ViewModel.CurrentUS = new MasterStaffUS();
+                    //    break;
+                    //}
+                    //case "AnimalMenu":
+                    //{
+                    //    ViewModel.Title = "Master Hewan";
+                    //    ViewModel.CurrentUS = new MasterAnimalUS();
+                    //    break;
+                    //}
                     case "AnimalTypeMenu":
                     {
                         ViewModel.Title = "Master Jenis Hewan";
