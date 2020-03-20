@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -11,17 +13,151 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Kouvee_Pet_Shop.contracts;
+using Kouvee_Pet_Shop.models;
+using Kouvee_Pet_Shop.presenters;
+using MaterialDesignThemes.Wpf;
+
 
 namespace Kouvee_Pet_Shop.views
 {
     /// <summary>
     /// Interaction logic for AnimalFormWindow.xaml
     /// </summary>
-    public partial class AnimalFormWindow : Window
+    public partial class AnimalFormWindow : Window, AnimalContract.View
     {
-        public AnimalFormWindow()
+        MasterAnimalFormViewModel ViewModel;
+        AnimalPresenter Presenter;
+        SnackbarMessageQueue MessageQueue;
+        Boolean editMode = false;
+        public AnimalFormWindow(Animal animal, SnackbarMessageQueue messageQueue)
         {
             InitializeComponent();
+
+
+            this.MessageQueue = messageQueue;
+            if (animal == null)
+            {
+                ViewModel = new MasterAnimalFormViewModel()
+                {
+                    Obj = new Animal()
+                };
+            }
+            else
+            {
+                Animal clone = new Animal()
+                {
+                    id = animal.id,
+                    name = animal.name,
+                    type = animal.type,
+                    size = animal.size,
+                    birthDate = animal.birthDate,
+                    user = animal.user
+                };
+
+                ViewModel = new MasterAnimalFormViewModel()
+                {
+                    Obj = clone
+                };
+                editMode = true;
+            }
+
+            DataContext = ViewModel;
+
+            new AnimalPresenter(this);
+
+        }
+
+        public void SetPresenter(AnimalPresenter presenter)
+        {
+            this.Presenter = presenter;
+
+            loadAnimalList();
+        }
+
+        private async Task loadAnimalList()
+        {
+            BaseResponse<List<AnimalSize>> res = await Presenter.LoadAnimalSize();
+            if (res != null)
+            {
+                ViewModel.AnimalSizes = res.data;
+            }
+        }
+
+        private void Submit_Click(object sender, RoutedEventArgs e)
+        {
+            if (AnimalSizeComboBox.SelectedItem == null)
+            {
+                MessageBox.Show("Jenis hewan tidak boleh kosong");
+                return;
+            }
+            SubmitAsync();
+        }
+        private async Task SubmitAsync()
+        {
+            ViewModel.IsLoading = true;
+            if (editMode)
+            {
+                BaseResponse<Animal> animalSize = await Presenter.Update(ViewModel.Obj.id, new AnimalRequest()
+                {
+                    name = ViewModel.Obj.name,
+                    type = ViewModel.Obj.type.id,
+                    size = ViewModel.Obj.size.id,
+                    user = ViewModel.Obj.user == null ? 0:ViewModel.Obj.user.id,
+                }
+                );
+                if (animalSize != null)
+                {
+                    this.DialogResult = true;
+                }
+                else
+                {
+                    MessageQueue.Enqueue("Gagal Mengubah Item");
+                }
+            }
+            else
+            {
+                BaseResponse<Animal> animalSize = await Presenter.Store(new AnimalRequest()
+                {
+                    name = ViewModel.Obj.name,
+                    type = ViewModel.Obj.type.id,
+                    size = ViewModel.Obj.size.id,
+                    user = ViewModel.Obj.user == null ? 0 : ViewModel.Obj.user.id,
+                }
+                );
+                if (animalSize != null)
+                {
+                    this.DialogResult = true;
+                }
+                else
+                {
+                    MessageQueue.Enqueue("Gagal Menambah Item");
+                }
+
+            }
+            ViewModel.IsLoading = false;
+
+        }
+    }
+
+    public class MasterAnimalFormViewModel : INotifyPropertyChanged
+    {
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        private Animal obj;
+
+        private List<AnimalSize> animalSizes;
+
+        private Boolean isLoading = false;
+
+
+        public Animal Obj { get => obj; set { obj = value; Onpropertychanged(); } }
+        public List<AnimalSize> AnimalSizes { get => animalSizes; set { animalSizes = value; Onpropertychanged(); } }
+        public Boolean IsLoading { get => isLoading; set { isLoading = value; Onpropertychanged(); } }
+
+        protected void Onpropertychanged([CallerMemberName] string name = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
     }
 }

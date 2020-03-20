@@ -4,16 +4,18 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.ComponentModel;
+using Newtonsoft.Json;
 
 namespace Kouvee_Pet_Shop.models
 {
     public class Animal : BaseEntity, IDataErrorInfo
     {
         public String name { get; set; }
-        public long type { get; set; }
-        public long size { get; set; }
-        public long user { get; set; }
-        public DateTime birthDate { get; set; }
+        public AnimalType type { get; set; }
+        public AnimalSize size { get; set; }
+        public User user { get; set; }
+        [JsonConverter(typeof(MicrosecondEpochConverter))]
+        public Nullable<DateTime> birthDate { get; set; }
         public string this[string columnName]
         {
             get
@@ -39,8 +41,9 @@ namespace Kouvee_Pet_Shop.models
                 else if (columnName == "user")
                 {
                     // Validate property and return a string if there is an error
-                    if (user == null)
-                        return "Pemilik hewan tidak boleh kosong";
+                    // Optional
+                    //if (user == null)
+                    //    return "Pemilik hewan tidak boleh kosong";
                 }
                 else if (columnName == "birthDate")
                 {

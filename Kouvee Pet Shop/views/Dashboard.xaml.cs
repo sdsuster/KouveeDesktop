@@ -93,12 +93,12 @@ namespace Kouvee_Pet_Shop.views
                     //    ViewModel.CurrentUS = new MasterStaffUS();
                     //    break;
                     //}
-                    //case "AnimalMenu":
-                    //{
-                    //    ViewModel.Title = "Master Hewan";
-                    //    ViewModel.CurrentUS = new MasterAnimalUS();
-                    //    break;
-                    //}
+                    case "AnimalMenu":
+                    {
+                        ViewModel.Title = "Master Hewan";
+                        ViewModel.CurrentUS = new MasterAnimalUS();
+                        break;
+                    }
                     case "AnimalTypeMenu":
                     {
                         ViewModel.Title = "Master Jenis Hewan";

@@ -54,15 +54,15 @@
                     Width="*"
                     Header="Name"/>
                 <materialDesign:DataGridTextColumn
-                    Binding="{Binding type}"
+                    Binding="{Binding type.name}"
                     Width="*"
                     Header="Jenis"/>
                 <materialDesign:DataGridTextColumn
-                    Binding="{Binding size}"
+                    Binding="{Binding size.name}"
                     Width="*"
                     Header="Ukuran"/>
                 <materialDesign:DataGridTextColumn
-                    Binding="{Binding user}"
+                    Binding="{Binding user.name, FallbackValue='-'}"
                     Width="*"
                     Header="Pemilik"/>
                 <DataGridTemplateColumn
@@ -77,6 +77,10 @@
                                                          Height="24"
                                                          Width="24"></materialDesign:PackIcon>
                                 <StackPanel Orientation="Vertical" Margin="8 0 0 0">
+                                    <TextBlock>
+                                        <TextBlock Margin="0 0 4 0" Text="{Binding updated, StringFormat=hh.mm}"></TextBlock> 
+                                        <Bold>WIB</Bold>
+                                    </TextBlock>
                                     <TextBlock Text="{Binding birthDate, StringFormat=dd MMM yyyy}" Opacity=".6" FontSize="11px" FontWeight="Medium"/>
                                 </StackPanel>
                             </StackPanel>

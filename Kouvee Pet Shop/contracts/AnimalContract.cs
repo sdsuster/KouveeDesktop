@@ -2,6 +2,7 @@
 using System;
 using System.Threading.Tasks;
 using Kouvee_Pet_Shop.models;
+using System.Collections.Generic;
 
 namespace Kouvee_Pet_Shop.contracts
 {
@@ -14,6 +15,7 @@ namespace Kouvee_Pet_Shop.contracts
 
         public interface Presenter : IMasterPresenter<Animal, AnimalRequest>
         {
+            Task<BaseResponse<List<AnimalSize>>> LoadAnimalSize();
         }
     }
 
