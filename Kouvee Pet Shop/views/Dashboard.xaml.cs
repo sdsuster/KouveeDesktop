@@ -63,12 +63,12 @@ namespace Kouvee_Pet_Shop.views
                         ViewModel.CurrentUS = new MasterSupplierUS();
                         break;
                     }
-                    //case "ProductMenu":
-                    //{
-                    //    ViewModel.Title = "Master Produk";
-                    //    ViewModel.CurrentUS = new MasterProductUS();
-                    //    break;
-                    //}
+                    case "ProductMenu":
+                    {
+                        ViewModel.Title = "Master Produk";
+                        ViewModel.CurrentUS = new MasterProductUS();
+                        break;
+                    }
                     case "ServiceMenu":
                     {
                         ViewModel.Title = "Master Layanan";
@@ -81,18 +81,18 @@ namespace Kouvee_Pet_Shop.views
                     //    ViewModel.CurrentUS = new MasterServicePriceUS();
                     //    break;
                     //}
-                    //case "MemberMenu":
-                    //{
-                    //    ViewModel.Title = "Master Customer";
-                    //    ViewModel.CurrentUS = new MasterMemberUS();
-                    //    break;
-                    //}
-                    //case "StaffMenu":
-                    //{
-                    //    ViewModel.Title = "Master Pegawai";
-                    //    ViewModel.CurrentUS = new MasterStaffUS();
-                    //    break;
-                    //}
+                    case "MemberMenu":
+                    {
+                        ViewModel.Title = "Master Customer";
+                        ViewModel.CurrentUS = new MasterMemberUS();
+                        break;
+                    }
+                   case "StaffMenu":
+                    {
+                        ViewModel.Title = "Master Pegawai";
+                        ViewModel.CurrentUS = new MasterStaffUS();
+                        break;
+                    }
                     case "AnimalMenu":
                     {
                         ViewModel.Title = "Master Hewan";
