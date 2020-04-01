@@ -13,7 +13,7 @@
         Background="#FF303030"
         ResizeMode="NoResize"
         FontFamily="{DynamicResource MaterialDesignFont}"
-        Title="Form Jenis Hewan" Height="400" Width="400">
+        Title="Form Jenis Hewan" Height="415" Width="400">
     <Border BorderBrush="{StaticResource MaterialDesignBodyLight}" BorderThickness="1" CornerRadius="6">
         <Grid Margin="24 24 24 0">
 
@@ -81,7 +81,7 @@
                     IsEditable="True"
                     Style="{StaticResource MaterialDesignFloatingHintComboBox}"
                     Padding="0 12"
-                    Margin="4 12 4 4"
+                    Margin="4 12 4 15"
                     materialDesign:HintAssist.HelperText="Cari pemilik hewan">
                 </ComboBox>
                 <DatePicker
