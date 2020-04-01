@@ -69,6 +69,6 @@ namespace Kouvee_Pet_Shop.models
         public long type { get; set; }
         public long size { get; set; }
         public long user { get; set; }
-        public DateTime birthDate { get; set; }
+        public Nullable<DateTime> birthDate { get; set; }
     }
 }

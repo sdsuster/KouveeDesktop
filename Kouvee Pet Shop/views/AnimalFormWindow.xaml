@@ -91,17 +91,9 @@
                     VerticalAlignment="Top"
                     SelectedDateFormat="Long"
                     MaxWidth="400"
-                    materialDesign:HintAssist.Hint="Tanggal Lahir">
-                    <DatePicker.SelectedDate>
-                        <Binding
-                          Path="Obj.birthDate"
-                          UpdateSourceTrigger="PropertyChanged">
-                            <Binding.ValidationRules>
-                                <utils:RequiredValidationRule
-                                    ValidatesOnTargetUpdated="True"/>
-                            </Binding.ValidationRules>
-                        </Binding>
-                    </DatePicker.SelectedDate>
+                    materialDesign:HintAssist.Hint="Tanggal Lahir" CalendarClosed="BirthDateCloseUp"
+                    >
+                    
                 </DatePicker>
             </StackPanel>
             <WrapPanel Grid.Row="1" Grid.ColumnSpan="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,15,0,0">

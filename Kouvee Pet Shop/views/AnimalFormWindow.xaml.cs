@@ -60,6 +60,7 @@ namespace Kouvee_Pet_Shop.views
                     Obj = clone
                 };
                 editMode = true;
+                setBirthDate(animal.birthDate);
             }
 
             DataContext = ViewModel;
@@ -118,6 +119,10 @@ namespace Kouvee_Pet_Shop.views
             }
             SubmitAsync();
         }
+        private void setBirthDate(Nullable<DateTime> dateTime)
+        {
+            BirthDate.SelectedDate = dateTime;
+        }
         private async Task SubmitAsync()
         {
             ViewModel.IsLoading = true;
@@ -129,6 +134,7 @@ namespace Kouvee_Pet_Shop.views
                     type = ViewModel.Obj.type.id,
                     size = ViewModel.Obj.size.id,
                     user = ViewModel.Obj.user == null ? 0:ViewModel.Obj.user.id,
+                    birthDate = ViewModel.Obj.birthDate
                 }
                 );
                 if (animalSize != null)
@@ -148,6 +154,7 @@ namespace Kouvee_Pet_Shop.views
                     type = ViewModel.Obj.type.id,
                     size = ViewModel.Obj.size.id,
                     user = ViewModel.Obj.user == null ? 0 : ViewModel.Obj.user.id,
+                    birthDate = ViewModel.Obj.birthDate
                 }
                 );
                 if (animalSize != null)
@@ -161,6 +168,12 @@ namespace Kouvee_Pet_Shop.views
 
             }
             ViewModel.IsLoading = false;
+
+        }
+
+        private void BirthDateCloseUp(object sender, RoutedEventArgs e)
+        {
+            ViewModel.Obj.birthDate = ((DatePicker)sender).SelectedDate;
 
         }
     }
