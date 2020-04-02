@@ -113,6 +113,7 @@
     <Compile Include="api\ServiceService.cs" />
     <Compile Include="api\StaffService.cs" />
     <Compile Include="api\SupplierService.cs" />
+    <Compile Include="api\UserService.cs" />
     <Compile Include="contracts\AnimalContract.cs" />
     <Compile Include="contracts\AnimalSizeContract.cs" />
     <Compile Include="contracts\AnimalTypeContract.cs" />
