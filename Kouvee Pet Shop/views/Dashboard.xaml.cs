@@ -75,12 +75,12 @@ namespace Kouvee_Pet_Shop.views
                         ViewModel.CurrentUS = new MasterServiceUS();
                         break;
                     }
-                    //case "ServicePriceMenu":
-                    //{
-                    //    ViewModel.Title = "Master Harga Layanan";
-                    //    ViewModel.CurrentUS = new MasterServicePriceUS();
-                    //    break;
-                    //}
+                    case "ServicePriceMenu":
+                    {
+                        ViewModel.Title = "Master Harga Layanan";
+                        ViewModel.CurrentUS = new MasterServicePriceUS();
+                        break;
+                    }
                     case "MemberMenu":
                     {
                         ViewModel.Title = "Master Customer";

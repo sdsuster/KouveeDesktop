@@ -9,7 +9,7 @@ namespace Kouvee_Pet_Shop.api
 {
     class MemberService : BaseService<User, UserRequest>
     {
-        public override string path { get => "/kouvee/api/user"; set { } }
+        public override string path { get => "/kouvee/api/member"; set { } }
 
     }
 }
