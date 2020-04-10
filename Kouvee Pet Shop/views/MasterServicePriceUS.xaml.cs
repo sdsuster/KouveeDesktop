@@ -87,7 +87,7 @@ namespace Kouvee_Pet_Shop.views
         private void OnDelete(object sender, MouseButtonEventArgs e)
         {
             ServicePrice serviceprice = (ServicePrice)((FrameworkElement)e.Source).DataContext;
-            MessageBoxResult result = MessageBox.Show(String.Format("Apakah Anda yakin ingin menghapus {0}", serviceprice.service),
+            MessageBoxResult result = MessageBox.Show(String.Format("Apakah Anda yakin ingin menghapus {0}", serviceprice.service.name),
                     "Konfirmasi",
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Question,

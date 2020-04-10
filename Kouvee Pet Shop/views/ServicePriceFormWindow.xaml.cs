@@ -48,7 +48,10 @@ namespace Kouvee_Pet_Shop.views
             {
                 ServicePrice clone = new ServicePrice()
                 {
-                    id = servicePrice.id,
+                   id = servicePrice.id,
+                   size = servicePrice.size,
+                   type = servicePrice.type,
+                   service = servicePrice.service,
                     price = servicePrice.price,
                 };
 
@@ -81,8 +84,11 @@ namespace Kouvee_Pet_Shop.views
             {
                 BaseResponse<ServicePrice> service = await Presenter.Update(ViewModel.Obj.id, new ServicePriceRequest()
                     {
-                        price = ViewModel.Obj.price
-                    }
+                    price = ViewModel.Obj.price,
+                    size = ViewModel.Obj.size.id,
+                    type = ViewModel.Obj.type.id,
+                    service = ViewModel.Obj.service.id
+                }
                 );
                 if(service != null)
                 {
@@ -94,6 +100,7 @@ namespace Kouvee_Pet_Shop.views
                 }
             }
             
+
             ViewModel.IsLoading = false;
 
         }
