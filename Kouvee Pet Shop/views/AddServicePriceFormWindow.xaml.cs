@@ -144,7 +144,10 @@ namespace Kouvee_Pet_Shop.views
             {
                 BaseResponse<ServicePrice> servicePrice = await Presenter.Store(new ServicePriceRequest()
                 {
-                    price = ViewModel.Obj.price
+                    price = ViewModel.Obj.price,
+                    size = ViewModel.Obj.size.id,
+                    type = ViewModel.Obj.type.id,
+                    service = ViewModel.Obj.service.id
                 }
                 );
                 if (servicePrice != null)

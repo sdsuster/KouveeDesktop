@@ -78,7 +78,7 @@ namespace Kouvee_Pet_Shop.views
            ServicePriceFormWindow mainWindow = new ServicePriceFormWindow(serviceprice, ViewModel.MessageQueue);
             if (mainWindow.ShowDialog() == true)
            {
-                mainWindow.Close();
+                //mainWindow.Close();
                 ViewModel.MessageQueue.Enqueue("Berhasil Mengubah Item");
                 LoadAsync();
            }

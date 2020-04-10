@@ -16,6 +16,8 @@ namespace Kouvee_Pet_Shop.contracts
         public interface Presenter : IMasterPresenter<ServicePrice, ServicePriceRequest>
         {
             Task<BaseResponse<List<Service>>> LoadService();
+            Task<BaseResponse<List<AnimalSize>>> LoadAnimalSize();
+            Task<BaseResponse<List<AnimalType>>> LoadAnimalType();
         }
     }
 

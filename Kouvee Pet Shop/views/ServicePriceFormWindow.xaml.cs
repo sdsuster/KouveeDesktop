@@ -79,12 +79,12 @@ namespace Kouvee_Pet_Shop.views
             ViewModel.IsLoading = true;
             if (editMode)
             {
-                BaseResponse<ServicePrice> servicePrice = await Presenter.Update(ViewModel.Obj.id, new ServicePriceRequest()
+                BaseResponse<ServicePrice> service = await Presenter.Update(ViewModel.Obj.id, new ServicePriceRequest()
                     {
                         price = ViewModel.Obj.price
                     }
                 );
-                if(servicePrice != null)
+                if(service != null)
                 {
                     this.DialogResult = true;
                 }
@@ -93,23 +93,7 @@ namespace Kouvee_Pet_Shop.views
                     MessageQueue.Enqueue("Gagal Mengubah Item");
                 }
             }
-            else
-            {
-                BaseResponse<ServicePrice> servicePrice = await Presenter.Store(new ServicePriceRequest()
-                {
-                    price = ViewModel.Obj.price
-                }
-                );
-                if (servicePrice != null)
-                {
-                    this.DialogResult = true;
-                }
-                else
-                {
-                    MessageQueue.Enqueue("Gagal Menambah Item");
-                }
-
-            }
+            
             ViewModel.IsLoading = false;
 
         }
