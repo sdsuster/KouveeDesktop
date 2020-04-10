@@ -37,6 +37,12 @@ namespace Kouvee_Pet_Shop.api
             }
             return res;
         }
+        public static void Logout()
+        {
+            httpClient.DefaultRequestHeaders.Remove("Authorization");
+            LocalStorage.setToken("");
+
+        }
         public async Task<BaseResponse<User>> Register(UserRequest obj)
         {
             BaseResponse<User> res = null;

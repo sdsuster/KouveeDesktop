@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -16,6 +17,7 @@ using System.Windows.Shapes;
 using Kouvee_Pet_Shop.contracts;
 using Kouvee_Pet_Shop.models;
 using Kouvee_Pet_Shop.presenters;
+using Kouvee_Pet_Shop.utils;
 using MaterialDesignThemes.Wpf;
 
 
@@ -52,8 +54,10 @@ namespace Kouvee_Pet_Shop.views
                     supplier = product.supplier,
                     price = product.price,
                     stock = product.stock,
-                    unit = product.unit
+                    unit = product.unit,
+                    photoUrl = product.photoUrl
                 };
+                IMGPreview.Source = new BitmapImage(new Uri(Formatting.getServerImage(clone.photoUrl)));
 
                 ViewModel = new MasterProductFormViewModel()
                 {
@@ -81,6 +85,16 @@ namespace Kouvee_Pet_Shop.views
             if (res != null)
             {
                 ViewModel.Suppliers = res.data;
+                if (editMode)
+                {
+                    foreach (Supplier s in res.data)
+                    {
+                        if (s.id == ViewModel.Obj.supplier.id)
+                        {
+                            SupplierComboBox.SelectedItem = s;
+                        }
+                    }
+                }
             }
         }
 
@@ -89,6 +103,12 @@ namespace Kouvee_Pet_Shop.views
             if (SupplierComboBox.SelectedItem == null)
             {
                 MessageBox.Show("Supplier tidak boleh kosong");
+                return;
+            }
+
+            if (ViewModel.picBuf.Equals("") && !editMode)
+            {
+                MessageBox.Show("Gambar tidak boleh kosong");
                 return;
             }
             SubmitAsync();
@@ -110,7 +130,21 @@ namespace Kouvee_Pet_Shop.views
                 );
                 if (supplier != null)
                 {
-                    this.DialogResult = true;
+                    if(ViewModel.picBuf.Equals(""))
+                        this.DialogResult = true;
+                    else
+                    {
+                        BaseResponse<Product> uploadResult = await Presenter.UploadImage(supplier.data.id, File.ReadAllBytes(ViewModel.picBuf));
+
+                        if (uploadResult != null)
+                        {
+                            this.DialogResult = true;
+                        }
+                        else
+                        {
+                            MessageQueue.Enqueue("Item berhasil diubah namun gagal mengubah foto produk");
+                        }
+                    }
                 }
                 else
                 {
@@ -130,7 +164,16 @@ namespace Kouvee_Pet_Shop.views
                 );
                 if (supplier != null)
                 {
-                    this.DialogResult = true;
+                    BaseResponse<Product> uploadResult = await Presenter.UploadImage(supplier.data.id, File.ReadAllBytes(ViewModel.picBuf));
+
+                    if (uploadResult != null)
+                    {
+                        this.DialogResult = true;
+                    }
+                    else
+                    {
+                        MessageQueue.Enqueue("Item berhasil diubah namun gagal mengubah foto produk");
+                    }
                 }
                 else
                 {
@@ -142,9 +185,23 @@ namespace Kouvee_Pet_Shop.views
 
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
 
+        private void ChooseFile_Click(object sender, RoutedEventArgs e)
+        {
+            // Create OpenFileDialog
+            Microsoft.Win32.OpenFileDialog openFileDlg = new Microsoft.Win32.OpenFileDialog();
+            openFileDlg.Filter = "Image files (*.jpg, *.jpeg, *.jpe, *.jfif, *.png) | *.jpg; *.jpeg; *.jpe; *.jfif; *.png";
+
+            // Launch OpenFileDialog by calling ShowDialog method
+            Nullable<bool> result = openFileDlg.ShowDialog();
+            // Get the selected file name and display in a TextBox.
+            // Load content of file in a TextBlock
+            if (result == true)
+            {
+                IMGPreview.Source = new BitmapImage(new Uri(openFileDlg.FileName));
+                this.ViewModel.picBuf = openFileDlg.FileName;
+                //TextBlock1.Text = System.IO.File.ReadAllText(openFileDlg.FileName);
+            }
         }
     }
 
@@ -157,6 +214,8 @@ namespace Kouvee_Pet_Shop.views
         private List<Supplier> suppliers;
 
         private Boolean isLoading = false;
+
+        public string picBuf = "";
 
 
         public Product Obj { get => obj; set { obj = value; Onpropertychanged(); } }

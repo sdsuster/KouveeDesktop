@@ -5,10 +5,12 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Kouvee_Pet_Shop.views"
+             xmlns:utils="clr-namespace:Kouvee_Pet_Shop.utils"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
+        <utils:ConvertToFullPathImage x:Key="ServerIMG"/>
     </UserControl.Resources>
     <Grid>
         <ProgressBar
@@ -28,6 +30,7 @@
             materialDesign:DataGridAssist.CellPadding="13 8 8 8"
             materialDesign:DataGridAssist.ColumnHeaderPadding="8">
 
+            
             <DataGrid.Columns>
                 <!--<DataGridCheckBoxColumn
                     Binding="{Binding IsSelected}"
@@ -49,37 +52,87 @@
                     </DataGridCheckBoxColumn.Header>
                 </DataGridCheckBoxColumn>-->
                 <!-- if you want to use the pop up style (MaterialDesignDataGridTextColumnPopupEditingStyle), you must use MaterialDataGridTextColumn -->
-                <materialDesign:DataGridTextColumn
-                    Binding="{Binding photoUrl}"
-                    Width="*"
-                    Header="Gambar"
-                    
-                    />
-                
+                <DataGridTemplateColumn 
+                IsReadOnly="True"
+                    Header="Gambar">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Image 
+                                Height="80"
+                                Width="80"
+                                        
+                    Source="{Binding photoUrl, Converter={StaticResource ServerIMG}}" Stretch="UniformToFill" />
+                            </Grid>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
                 <materialDesign:DataGridTextColumn
                     Binding="{Binding name}"
                     Width="*"
-                    Header="Name"/>
+                    Header="Name">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </materialDesign:DataGridTextColumn>
                 <materialDesign:DataGridTextColumn
                     Binding="{Binding supplier.name}"
                     Width="*"
-                    Header="Supplier"/>
+                    Header="Supplier">
+
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </materialDesign:DataGridTextColumn>
                 <materialDesign:DataGridTextColumn
                     Binding="{Binding price}"
                     Width="*"
-                    Header="Harga"/>
+                    Header="Harga">
+
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </materialDesign:DataGridTextColumn>
                 <materialDesign:DataGridTextColumn
                     Binding="{Binding stock, FallbackValue='-'}"
                     Width="*"
-                    Header="Stock"/>
+                    Header="Stock">
+
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </materialDesign:DataGridTextColumn>
                 <materialDesign:DataGridTextColumn
                     Binding="{Binding totalSold, FallbackValue='-'}"
                     Width="*"
-                    Header="Terjual"/>
+                    Header="Terjual">
+
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </materialDesign:DataGridTextColumn>
                 <materialDesign:DataGridTextColumn
                     Binding="{Binding unit, FallbackValue='-'}"
                     Width="*"
-                    Header="Unit"/>
+                    Header="Unit">
+
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </materialDesign:DataGridTextColumn>
                 <!--<DataGridTemplateColumn
                     CanUserSort="True"
                     SortMemberPath="birthDate"
@@ -113,7 +166,7 @@
                                 <materialDesign:PackIcon Kind="Clock" VerticalAlignment="Center"
                                                          Height="24"
                                                          Width="24"></materialDesign:PackIcon>
-                                <StackPanel Orientation="Vertical" Margin="8 0 0 0">
+                                <StackPanel VerticalAlignment="Center" Orientation="Vertical" Margin="8 0 0 0">
                                     <TextBlock>
                                         <TextBlock Margin="0 0 4 0" Text="{Binding updated, StringFormat=hh.mm}"></TextBlock> 
                                         <Bold>WIB</Bold>
@@ -134,7 +187,7 @@
                     </DataGridTemplateColumn.HeaderStyle>
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="8">
+                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal" HorizontalAlignment="Center" Margin="8">
                                 <TextBlock
                                      Cursor="Hand"
                                     Margin="4 0"

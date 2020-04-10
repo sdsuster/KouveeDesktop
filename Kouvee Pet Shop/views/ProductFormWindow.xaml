@@ -13,7 +13,7 @@
         Background="#FF303030"
         ResizeMode="NoResize"
         FontFamily="{DynamicResource MaterialDesignFont}"
-        Title="Form Produk" Height="553.25" Width="511.333">
+        Title="Form Produk" Height="600" Width="511.333">
     <Border BorderBrush="{StaticResource MaterialDesignBodyLight}" BorderThickness="1" CornerRadius="6">
         <Grid Margin="24 24 24 0">
 
@@ -23,6 +23,12 @@
             </Grid.RowDefinitions>
             <StackPanel Grid.Row="0" Orientation="Vertical">
 
+                <Image 
+                    Name="IMGPreview"
+                    Height="80"
+                    Width="80"     
+                    Stretch="UniformToFill"/>
+                <Button x:Name="ChooseFile" Margin="4" Width="200" Click="ChooseFile_Click">Pilih Gambar</Button>
                 <TextBox
                     Margin="4"
                 Style="{StaticResource MaterialDesignOutlinedTextFieldTextBox}"
@@ -60,7 +66,6 @@
                 </ComboBox>
                 <TextBox
                   Margin="4 12 4 4"
-                Style="{StaticResource MaterialDesignOutlinedTextFieldTextBox}"
                 VerticalAlignment="Top"
                 AcceptsReturn="True"
                 TextWrapping="Wrap"
@@ -134,9 +139,6 @@
                 Style="{StaticResource MaterialDesignRaisedAccentButton}" IsCancel="True" MinWidth="60">_Cancel</Button>
 
             </WrapPanel>
-            <Button Content="Select" HorizontalAlignment="Left" Margin="388,61,0,0" Grid.Row="1" VerticalAlignment="Top" Width="73" Click="Button_Click" Height="23"/>
-            <TextBox HorizontalAlignment="Left" Height="23" Margin="135,61,0,0" Grid.Row="1" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="229"/>
-            <Image HorizontalAlignment="Left" Height="100" Margin="19,21,0,-26" Grid.Row="1" VerticalAlignment="Top" Width="100"/>
 
         </Grid>
     </Border>

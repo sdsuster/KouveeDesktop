@@ -135,7 +135,7 @@
                                         <Image  Name="UserImage"
                                             Height="46"
                                             Width="46"
-                                            Source="http://localhost:8080/kouvee/file/user-images/1" Stretch="UniformToFill" />
+                                            Source="https://t-science-253809.appspot.com/kouvee/file/user-images/1" Stretch="UniformToFill" />
                                         <StackPanel.OpacityMask>
                                             <VisualBrush Visual="{Binding ElementName=Mask}" />
                                         </StackPanel.OpacityMask>
@@ -275,6 +275,29 @@
                         <StackPanel Orientation="Horizontal">
                             <materialDesign:PackIcon Kind="Eye" Width="48" Height="24"/>
                             <TextBlock VerticalAlignment="Center" Margin="12 0 0 0">Soon</TextBlock>
+                        </StackPanel>
+                    </ListViewItem>
+                    <ListViewItem  Padding= "8 12" IsEnabled="False">
+                        <TextBlock  >
+                            <Hyperlink
+                                IsEnabled="False"
+                                Style="{StaticResource MaterialDesignOverlineHyperlink}"  Foreground="#7FFFFFFF" FontSize="10px" FontWeight="Bold" >
+                                User
+                            </Hyperlink>
+                        </TextBlock>
+                    </ListViewItem>
+                    <ListViewItem Padding="12" Height="50" 
+                                    Name="ChangePassword">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Lock" Width="48" Height="24"/>
+                            <TextBlock VerticalAlignment="Center" Margin="12 0 0 0">Ganti Password</TextBlock>
+                        </StackPanel>
+                    </ListViewItem>
+                    <ListViewItem Padding="12" Height="50" 
+                                    Name="Logout">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Logout" Width="48" Height="24"/>
+                            <TextBlock VerticalAlignment="Center" Margin="12 0 0 0">Logout</TextBlock>
                         </StackPanel>
                     </ListViewItem>
                 </ListView>

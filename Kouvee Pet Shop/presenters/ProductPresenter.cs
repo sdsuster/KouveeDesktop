@@ -13,6 +13,7 @@ namespace Kouvee_Pet_Shop.presenters
     {
 
         private ProductService Service = new ProductService();
+        private FileService FileService = new FileService();
         private SupplierService SupplierService = new SupplierService();
         private ProductContract.View View;
         public ProductPresenter(ProductContract.View view)
@@ -34,6 +35,10 @@ namespace Kouvee_Pet_Shop.presenters
         public async Task<BaseResponse<List<Supplier>>> LoadSupplier()
         {
             return await SupplierService.All();
+        }
+        public async Task<BaseResponse<Product>> UploadImage(long id, Byte[] obj)
+        {
+            return await FileService.Product(id, obj);
         }
 
         public async Task<BaseResponse<List<Product>>> LoadData(string keyword)

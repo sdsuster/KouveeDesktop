@@ -11,7 +11,7 @@ namespace Kouvee_Pet_Shop.utils
         static string baseUrl = Properties.Settings.Default.baseURL;
         public static string getServerImage(String path)
         {
-            return baseUrl + "/kouvee" + path;
+            return baseUrl + path;
         }
         public static string toDate(DateTime dateTime)
         {

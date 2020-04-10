@@ -62,8 +62,9 @@ namespace Kouvee_Pet_Shop
             BaseResponse<User> res = await Presenter.Login(req);
             if (res != null)
             {
-                MessageBox.Show("Done");
                 ViewModel.IsLoading = false;
+                new Dashboard().Show();
+                this.Close();
             }
             else
             {
