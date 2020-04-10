@@ -104,7 +104,17 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="8">
-                                
+                                <TextBlock
+                                     Cursor="Hand"
+                                    Margin="4 0"
+                                    MouseLeftButtonUp="OnEdit">
+                                    <materialDesign:PackIcon
+                                    
+                                    Padding="4"
+                                    Height="18"
+                                    Width="18" 
+                                    Kind="Pen" />
+                                </TextBlock>
                                 <TextBlock
                                      Cursor="Hand"
                                     Margin="4 0"

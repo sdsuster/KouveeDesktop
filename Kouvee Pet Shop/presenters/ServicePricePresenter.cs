@@ -14,6 +14,8 @@ namespace Kouvee_Pet_Shop.presenters
 
         private ServicePriceService ServicePrice = new ServicePriceService();
         private ServiceService ServiceService = new ServiceService();
+        private AnimalTypeService AnimalTypeService = new AnimalTypeService();
+        private AnimalSizeService AnimalSizeService = new AnimalSizeService();
         private ServicePriceContract.View View;
         public ServicePricePresenter(ServicePriceContract.View view)
         {
@@ -34,6 +36,14 @@ namespace Kouvee_Pet_Shop.presenters
         public async Task<BaseResponse<List<Service>>> LoadService()
         {
             return await ServiceService.All();
+        }
+        public async Task<BaseResponse<List<AnimalSize>>> LoadAnimalSize()
+        {
+            return await AnimalSizeService.All();
+        }
+        public async Task<BaseResponse<List<AnimalType>>> LoadAnimalType()
+        {
+            return await AnimalTypeService.All();
         }
 
         public async Task<BaseResponse<List<ServicePrice>>> LoadData(string keyword)

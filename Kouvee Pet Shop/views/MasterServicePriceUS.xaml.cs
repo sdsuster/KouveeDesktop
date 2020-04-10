@@ -25,7 +25,7 @@ namespace Kouvee_Pet_Shop.views
     /// <summary>
     /// Interaction logic for MasterServicePriceUS.xaml
     /// </summary>
-    public partial class MasterServicePriceUS : UserControl, ServicePriceContract.View
+    public partial class MasterServicePriceUS : UserControl, ServicePriceContract.View, IOnAction
     {
         ServicePricePresenter Presenter;
         MasterServicePriceViewModel ViewModel = new MasterServicePriceViewModel();
@@ -37,15 +37,15 @@ namespace Kouvee_Pet_Shop.views
             new ServicePricePresenter(this);
         }
 
-        //public void Add()
-        //{
-          //  ServicePriceFormWindow mainWindow = new ServicePriceFormWindow(null, ViewModel.MessageQueue);
-            //if (mainWindow.ShowDialog() == true)
-            //{
-             //   ViewModel.MessageQueue.Enqueue("Berhasil Menambah Item");
-               /// LoadAsync();
-            //}
-       // }
+        public void Add()
+        {
+            AddServicePriceFormWindow mainWindow = new AddServicePriceFormWindow(null, ViewModel.MessageQueue);
+            if (mainWindow.ShowDialog() == true)
+            {
+                ViewModel.MessageQueue.Enqueue("Berhasil Menambah Item");
+                LoadAsync();
+            }
+        }
 
         public void Search(String s)
         {
@@ -71,19 +71,19 @@ namespace Kouvee_Pet_Shop.views
 
         }
 
-       // private void OnEdit(object sender, MouseButtonEventArgs e)
-     //   {
-         //   ServicePrice serviceprice = (ServicePrice)((FrameworkElement)e.Source).DataContext;
+        private void OnEdit(object sender, MouseButtonEventArgs e)
+       {
+            ServicePrice serviceprice = (ServicePrice)((FrameworkElement)e.Source).DataContext;
 
-           // ServicePriceFormWindow mainWindow = new ServicePriceFormWindow(serviceprice, ViewModel.MessageQueue);
-            //if (mainWindow.ShowDialog() == true)
-           // {
-                //mainWindow.Close();
-             //   ViewModel.MessageQueue.Enqueue("Berhasil Mengubah Item");
-               // LoadAsync();
-            //}
+           ServicePriceFormWindow mainWindow = new ServicePriceFormWindow(serviceprice, ViewModel.MessageQueue);
+            if (mainWindow.ShowDialog() == true)
+           {
+                mainWindow.Close();
+                ViewModel.MessageQueue.Enqueue("Berhasil Mengubah Item");
+                LoadAsync();
+           }
 
- //       }
+        }
         private void OnDelete(object sender, MouseButtonEventArgs e)
         {
             ServicePrice serviceprice = (ServicePrice)((FrameworkElement)e.Source).DataContext;
