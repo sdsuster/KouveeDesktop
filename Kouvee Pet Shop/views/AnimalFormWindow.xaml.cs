@@ -82,16 +82,46 @@ namespace Kouvee_Pet_Shop.views
             if (res != null)
             {
                 ViewModel.AnimalTypes = res.data;
+                if (editMode)
+                {
+                    foreach (AnimalType s in res.data)
+                    {
+                        if (s.id == ViewModel.Obj.type.id)
+                        {
+                            AnimalTypeComboBox.SelectedItem = s;
+                        }
+                    }
+                }
             }
             BaseResponse<List<AnimalSize>> ress = await Presenter.LoadAnimalSize();
             if (res != null)
             {
                 ViewModel.AnimalSizes = ress.data;
+                if (editMode)
+                {
+                    foreach (AnimalSize s in ress.data)
+                    {
+                        if (s.id == ViewModel.Obj.size.id)
+                        {
+                            AnimalSizeComboBox.SelectedItem = s;
+                        }
+                    }
+                }
             }
             BaseResponse<List<User>> resss = await Presenter.LoadUser();
             if (res != null)
             {
                 ViewModel.Users = resss.data;
+                if (editMode)
+                {
+                    foreach (User s in resss.data)
+                    {
+                        if (s.id == ViewModel.Obj.user.id)
+                        {
+                            UserComboBox.SelectedItem = s;
+                        }
+                    }
+                }
             }
         }
 
@@ -131,9 +161,9 @@ namespace Kouvee_Pet_Shop.views
                 BaseResponse<Animal> animalSize = await Presenter.Update(ViewModel.Obj.id, new AnimalRequest()
                 {
                     name = ViewModel.Obj.name,
-                    type = ViewModel.Obj.type.id,
-                    size = ViewModel.Obj.size.id,
-                    user = ViewModel.Obj.user == null ? 0:ViewModel.Obj.user.id,
+                    type = ViewModel.Obj.type == null ? 0 : ViewModel.Obj.type.id,
+                    size = ViewModel.Obj.size == null ? 0 : ViewModel.Obj.size.id,
+                    user = ViewModel.Obj.user == null ? 0 : ViewModel.Obj.user.id,
                     birthDate = ViewModel.Obj.birthDate
                 }
                 );
@@ -151,8 +181,8 @@ namespace Kouvee_Pet_Shop.views
                 BaseResponse<Animal> animalSize = await Presenter.Store(new AnimalRequest()
                 {
                     name = ViewModel.Obj.name,
-                    type = ViewModel.Obj.type.id,
-                    size = ViewModel.Obj.size.id,
+                    type = ViewModel.Obj.type == null ? 0 : ViewModel.Obj.type.id,
+                    size = ViewModel.Obj.size == null ? 0 : ViewModel.Obj.size.id,
                     user = ViewModel.Obj.user == null ? 0 : ViewModel.Obj.user.id,
                     birthDate = ViewModel.Obj.birthDate
                 }
