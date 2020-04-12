@@ -116,7 +116,7 @@ namespace Kouvee_Pet_Shop.views
                 {
                     foreach (User s in resss.data)
                     {
-                        if (s.id == ViewModel.Obj.user.id)
+                        if (ViewModel.Obj.user != null && s.id == ViewModel.Obj.user.id)
                         {
                             UserComboBox.SelectedItem = s;
                         }
@@ -135,11 +135,6 @@ namespace Kouvee_Pet_Shop.views
             else if (AnimalSizeComboBox.SelectedItem == null)
             {
                 MessageBox.Show("Ukuran hewan tidak boleh kosong");
-                return;
-            }
-            else if (UserComboBox.SelectedItem == null)
-            {
-                MessageBox.Show("Pemilik hewan tidak boleh kosong");
                 return;
             }
             else if (BirthDate.SelectedDate == null)
