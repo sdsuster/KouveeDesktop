@@ -1,0 +1,62 @@
+﻿<Window x:Class="Kouvee_Pet_Shop.views.ServicePriceFormWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Kouvee_Pet_Shop.views"
+        xmlns:utils="clr-namespace:Kouvee_Pet_Shop.utils"
+        mc:Ignorable="d"
+        WindowStyle="None"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        WindowStartupLocation="CenterScreen"
+        Foreground="{DynamicResource MaterialDesignBody}"
+        Background="#FF303030"
+        ResizeMode="NoResize"
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        Title="Form Jenis Hewan" Height="163.32" Width="400">
+    <Border BorderBrush="{StaticResource MaterialDesignBodyLight}" BorderThickness="1" CornerRadius="6">
+        <Grid Margin="24 24 24 0">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0">
+                <TextBox
+                  Margin="4 12 4 4"
+                Style="{StaticResource MaterialDesignOutlinedTextFieldTextBox}"
+                VerticalAlignment="Top"
+                AcceptsReturn="True"
+                TextWrapping="Wrap"
+                MaxLength="20"
+                MaxWidth="400"
+                materialDesign:HintAssist.Hint="Harga">
+                    <Binding
+                          Path="Obj.price"
+                          UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <utils:RequiredValidationRule
+                                    ValidatesOnTargetUpdated="True"/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox>
+            </StackPanel>
+            <WrapPanel Grid.Row="1" Grid.ColumnSpan="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,15,0,0">
+                <Button  
+                Name="Submit"
+                IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolToVisConverter}}"
+                materialDesign:ButtonProgressAssist.IsIndicatorVisible="{Binding IsLoading}"
+                materialDesign:ButtonProgressAssist.Value="-1"
+                materialDesign:ButtonProgressAssist.IsIndeterminate="True"
+                Click="Submit_Click"
+                IsDefault="True"  MinWidth="60" Margin="0,0,10,0">_Simpan</Button>
+                <Button
+                IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolToVisConverter}}"
+                materialDesign:ButtonProgressAssist.IsIndicatorVisible="{Binding IsLoading}"
+                materialDesign:ButtonProgressAssist.Value="-1"
+                materialDesign:ButtonProgressAssist.IsIndeterminate="True"
+                Style="{StaticResource MaterialDesignRaisedAccentButton}" IsCancel="True" MinWidth="60">_Cancel</Button>
+            </WrapPanel>
+        </Grid>
+    </Border>
+</Window>

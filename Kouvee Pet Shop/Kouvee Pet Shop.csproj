@@ -108,10 +108,12 @@
     <Compile Include="api\AnimalService.cs" />
     <Compile Include="api\AnimalSizeService.cs" />
     <Compile Include="api\AnimalTypeService.cs" />
+    <Compile Include="api\ProcurementService.cs" />
     <Compile Include="api\FileService.cs" />
     <Compile Include="api\MemberService.cs" />
     <Compile Include="api\ProductResponse.cs" />
     <Compile Include="api\ProductService.cs" />
+    <Compile Include="api\ServicePriceService.cs" />
     <Compile Include="api\ServiceService.cs" />
     <Compile Include="api\StaffService.cs" />
     <Compile Include="api\SupplierService.cs" />
@@ -120,6 +122,8 @@
     <Compile Include="contracts\AnimalSizeContract.cs" />
     <Compile Include="contracts\AnimalTypeContract.cs" />
     <Compile Include="contracts\MemberContract.cs" />
+    <Compile Include="contracts\ProcurementContract.cs" />
+    <Compile Include="contracts\ServicePriceContract.cs" />
     <Compile Include="contracts\StaffContract.cs" />
     <Compile Include="contracts\ProductContract.cs" />
     <Compile Include="contracts\IMasterPresenter.cs" />
@@ -128,17 +132,21 @@
     <Compile Include="models\Animal.cs" />
     <Compile Include="models\AnimalSize.cs" />
     <Compile Include="models\AnimalType.cs" />
+    <Compile Include="models\Procurement.cs" />
     <Compile Include="models\Password.cs" />
     <Compile Include="models\Product.cs" />
     <Compile Include="models\Service.cs" />
+    <Compile Include="models\ServicePrice.cs" />
     <Compile Include="models\Staff.cs" />
     <Compile Include="models\Supplier.cs" />
     <Compile Include="presenters\AnimalPresenter.cs" />
     <Compile Include="presenters\AnimalSizePresenter.cs" />
     <Compile Include="presenters\AnimalTypePresenter.cs" />
+    <Compile Include="presenters\ProcurementPresenter.cs" />
     <Compile Include="presenters\MemberPresenter.cs" />
     <Compile Include="presenters\ProductPresenter.cs" />
     <Compile Include="presenters\ServicePresenter.cs" />
+    <Compile Include="presenters\ServicePricePresenter.cs" />
     <Compile Include="presenters\StaffPresenter.cs" />
     <Compile Include="presenters\SupplierPresenter.cs" />
     <Compile Include="utils\Converter.cs" />
@@ -147,6 +155,17 @@
     <Compile Include="utils\IOnAction.cs" />
     <Compile Include="utils\RangeValidator.cs" />
     <Compile Include="utils\RequiredValidationRule.cs" />
+    <Compile Include="views\AddServicePriceFormWindow.xaml.cs">
+      <DependentUpon>AddServicePriceFormWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\ServicePriceFormWindow.xaml.cs">
+      <DependentUpon>ServicePriceFormWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\MasterServicePriceUS.xaml.cs">
+      <DependentUpon>MasterServicePriceUS.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\MasterProcurementUS.xaml.cs">
+      <DependentUpon>MasterProcurementUS.xaml</DependentUpon>
     <Compile Include="views\ChangePassword.xaml.cs">
       <DependentUpon>ChangePassword.xaml</DependentUpon>
     </Compile>
@@ -161,6 +180,9 @@
     </Compile>
     <Compile Include="views\MasterProductUS .xaml.cs">
       <DependentUpon>MasterProductUS .xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\ProcurementFormWindow.xaml.cs">
+      <DependentUpon>ProcurementFormWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="views\PasswordAssitant.cs" />
     <Compile Include="views\ProductFormWindow.xaml.cs">
@@ -199,6 +221,21 @@
     <Compile Include="views\SupplierFormWindow.xaml.cs">
       <DependentUpon>SupplierFormWindow.xaml</DependentUpon>
     </Compile>
+    <Page Include="views\AddServicePriceFormWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\ServicePriceFormWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\MasterServicePriceUS.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\MasterProcurementUS.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     <Page Include="views\ChangePassword.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -216,6 +253,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="views\MasterProductUS .xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\ProcurementFormWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
