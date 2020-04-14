@@ -166,6 +166,7 @@
     </Compile>
     <Compile Include="views\MasterProcurementUS.xaml.cs">
       <DependentUpon>MasterProcurementUS.xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\ChangePassword.xaml.cs">
       <DependentUpon>ChangePassword.xaml</DependentUpon>
     </Compile>
@@ -236,6 +237,7 @@
     <Page Include="views\MasterProcurementUS.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
     <Page Include="views\ChangePassword.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

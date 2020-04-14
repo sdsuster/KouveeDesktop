@@ -53,5 +53,9 @@ namespace Kouvee_Pet_Shop.presenters
         {
             throw new NotImplementedException();
         }
+        public static void  Logout()
+        {
+            AuthService.Logout();
+        }
     }
 }
