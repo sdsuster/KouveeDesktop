@@ -37,13 +37,13 @@ namespace Kouvee_Pet_Shop.presenters
         {
             return await ServiceService.All();
         }
-        public async Task<BaseResponse<List<AnimalSize>>> LoadAnimalSize()
+        public async Task<BaseResponse<List<AnimalSize>>> LoadAnimalSize(long id, long id_type)
         {
-            return await AnimalSizeService.All();
+            return await ServicePrice.AvailableAnimalSize(id, id_type);
         }
-        public async Task<BaseResponse<List<AnimalType>>> LoadAnimalType()
+        public async Task<BaseResponse<List<AnimalType>>> LoadAnimalType(long id)
         {
-            return await AnimalTypeService.All();
+            return await ServicePrice.AvailableAnimalType(id);
         }
 
         public async Task<BaseResponse<List<ServicePrice>>> LoadData(string keyword)

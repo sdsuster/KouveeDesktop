@@ -34,7 +34,8 @@
                     Style="{StaticResource MaterialDesignFloatingHintComboBox}"
                     Padding="0 12"
                     Margin="4 12 4 4"
-                    materialDesign:HintAssist.HelperText="Search one fruit">
+                    SelectionChanged="ServiceComboBox_SelectionChanged"
+                    materialDesign:HintAssist.HelperText="Search one fruit" >
 
                 </ComboBox>
                 <ComboBox
@@ -42,6 +43,7 @@
                     materialDesign:HintAssist.Hint="Jenis Hewan"
                     DisplayMemberPath="name"
                     SelectedValuePath="name"
+                    IsEnabled="False"
                     materialDesign:TextFieldAssist.HasClearButton="True"
                     SelectedItem="{Binding Obj.type}"
                     ItemsSource="{Binding AnimalTypes}"
@@ -49,6 +51,7 @@
                     Style="{StaticResource MaterialDesignFloatingHintComboBox}"
                     Padding="0 12"
                     Margin="4 12 4 4"
+                    SelectionChanged="AnimalTypeComboBox_SelectionChanged"
                     materialDesign:HintAssist.HelperText="Search one fruit">
 
                 </ComboBox>
@@ -57,6 +60,7 @@
                     materialDesign:HintAssist.Hint="Ukuran Hewan"
                     DisplayMemberPath="name"
                     SelectedValuePath="name"
+                    IsEnabled="False"
                     materialDesign:TextFieldAssist.HasClearButton="True"
                     SelectedItem="{Binding Obj.size}"
                     ItemsSource="{Binding AnimalSizes}"
@@ -64,11 +68,14 @@
                     Style="{StaticResource MaterialDesignFloatingHintComboBox}"
                     Padding="0 12"
                     Margin="4 12 4 4"
+                    SelectionChanged="AnimalSizeComboBox_SelectionChanged"
                     materialDesign:HintAssist.HelperText="Search one fruit">
 
                 </ComboBox>
                 <TextBox
+                    Name="PriceTextBox"
                     Margin="4 12 4 4"
+                    IsEnabled="False"
                 Style="{StaticResource MaterialDesignOutlinedTextFieldTextBox}"
                 VerticalAlignment="Top"
                 AcceptsReturn="True"

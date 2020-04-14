@@ -72,22 +72,22 @@ namespace Kouvee_Pet_Shop.views
         {
             this.Presenter = presenter;
 
-            loadAnimaSizeList();
-            loadAnimalTypeList();
             loadServiceList();
+
+
         }
 
-        private async Task loadAnimaSizeList()
+        private async Task loadAnimaSizeList(long id, long id_type)
         {
-            BaseResponse<List<AnimalSize>> res = await Presenter.LoadAnimalSize();
+            BaseResponse<List<AnimalSize>> res = await Presenter.LoadAnimalSize(id, id_type);
             if (res != null)
             {
                 ViewModel.AnimalSizes = res.data;
             }
         }
-        private async Task loadAnimalTypeList()
+        private async Task loadAnimalTypeList(long id)
         {
-            BaseResponse<List<AnimalType>> res = await Presenter.LoadAnimalType();
+            BaseResponse<List<AnimalType>> res = await Presenter.LoadAnimalType(id);
             if (res != null)
             {
                 ViewModel.AnimalTypes = res.data;
@@ -161,6 +161,35 @@ namespace Kouvee_Pet_Shop.views
 
             }
             ViewModel.IsLoading = false;
+
+        }
+
+        private void ServiceComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (ViewModel.Obj.service == null) return;
+
+            loadAnimalTypeList(ViewModel.Obj.service.id);
+            ViewModel.Obj.type = null;
+            ViewModel.Obj.size = null;
+            AnimalTypeComboBox.IsEnabled = true;
+            AnimalSizeComboBox.IsEnabled = false;
+            PriceTextBox.IsEnabled = false;
+        }
+
+
+        private void AnimalTypeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (ViewModel.Obj.type == null) return;
+            loadAnimaSizeList(ViewModel.Obj.service.id, ViewModel.Obj.type.id);
+            ViewModel.Obj.size = null;
+            AnimalSizeComboBox.IsEnabled = true;
+            PriceTextBox.IsEnabled = false;
+        }
+
+        private void AnimalSizeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (ViewModel.Obj.size == null) return;
+            PriceTextBox.IsEnabled = true;
 
         }
     }
