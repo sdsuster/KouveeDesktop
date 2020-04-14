@@ -5,10 +5,12 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Kouvee_Pet_Shop.views"
+             xmlns:utils="clr-namespace:Kouvee_Pet_Shop.utils"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
+        <utils:ConvertToFullPathImage x:Key="ServerIMG"/>
     </UserControl.Resources>
     <Grid>
         <ProgressBar
@@ -49,34 +51,81 @@
                     </DataGridCheckBoxColumn.Header>
                 </DataGridCheckBoxColumn>-->
                 <!-- if you want to use the pop up style (MaterialDesignDataGridTextColumnPopupEditingStyle), you must use MaterialDataGridTextColumn -->
-                <materialDesign:DataGridTextColumn
-                    Binding="{Binding photoUrl}"
-                    Width="*"
-                    Header="Gambar"/>
+                <DataGridTemplateColumn 
+                IsReadOnly="True"
+                    Header="Gambar">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Image 
+                                Height="80"
+                                Width="80"
+                                        
+                    Source="{Binding photoUrl, Converter={StaticResource ServerIMG}}" Stretch="UniformToFill" />
+                            </Grid>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
                 <materialDesign:DataGridTextColumn
                     Binding="{Binding name}"
                     Width="*"
-                    Header="Name"/>
+                    Header="Name">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </materialDesign:DataGridTextColumn>
                 <materialDesign:DataGridTextColumn
                     Binding="{Binding email}"
                     Width="*"
-                    Header="Email"/>
+                    Header="Email">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </materialDesign:DataGridTextColumn>
                 <materialDesign:DataGridTextColumn
                     Binding="{Binding username}"
                     Width="*"
-                    Header="Username"/>
+                    Header="Username">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </materialDesign:DataGridTextColumn>
                 <materialDesign:DataGridTextColumn
                     Binding="{Binding telephone}"
                     Width="*"
-                    Header="Telepon"/>
+                    Header="Telepon">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </materialDesign:DataGridTextColumn>
                 <materialDesign:DataGridTextColumn
                     Binding="{Binding address}"
                     Width="*"
-                    Header="Alamat"/>
-                <materialDesign:DataGridTextColumn
+                    Header="Alamat">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </materialDesign:DataGridTextColumn>
+                <DataGridCheckBoxColumn
                     Binding="{Binding verified}"
                     Width="*"
-                    Header="Verikasi"/>
+                    Header="Verikasi">
+                    <DataGridCheckBoxColumn.ElementStyle>
+                        <Style TargetType="CheckBox">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridCheckBoxColumn.ElementStyle>
+                </DataGridCheckBoxColumn>
                 
                 <DataGridTemplateColumn
                     CanUserSort="True"
@@ -89,7 +138,7 @@
                                 <materialDesign:PackIcon Kind="Clock" VerticalAlignment="Center"
                                                          Height="24"
                                                          Width="24"></materialDesign:PackIcon>
-                                <StackPanel Orientation="Vertical" Margin="8 0 0 0">
+                                <StackPanel VerticalAlignment="Center" Orientation="Vertical" Margin="8 0 0 0">
                                     <TextBlock>
                                         <TextBlock Margin="0 0 4 0" Text="{Binding updated, StringFormat=hh.mm}"></TextBlock> 
                                         <Bold>WIB</Bold>
@@ -110,7 +159,7 @@
                     </DataGridTemplateColumn.HeaderStyle>
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="8">
+                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal" HorizontalAlignment="Center" Margin="8">
                                 
                                 <TextBlock
                                      Cursor="Hand"

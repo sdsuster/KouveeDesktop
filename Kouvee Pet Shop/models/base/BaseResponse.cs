@@ -13,6 +13,7 @@ namespace Kouvee_Pet_Shop.models
         public T data { get; set; }
         public Paging paging { get; set; }
         public Dictionary<String, List<String>> errors { get; set; }
+
     }
     public class Paging
     {

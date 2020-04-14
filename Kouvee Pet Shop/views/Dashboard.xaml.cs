@@ -13,6 +13,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Kouvee_Pet_Shop.api;
 using Kouvee_Pet_Shop.models;
 using Kouvee_Pet_Shop.utils;
 using MaterialDesignThemes.Wpf;
@@ -111,6 +112,19 @@ namespace Kouvee_Pet_Shop.views
                         ViewModel.CurrentUS = new MasterAnimalSizeUS();
                         break;
                     }
+                    case "Logout":
+                    {
+                        AuthService.Logout();
+                        new MainWindow().Show();
+                        this.Close();
+                        break;
+                    }
+                    case "ChangePassword":
+                        {
+                            ViewModel.Title = "Ganti Password";
+                            ViewModel.CurrentUS = new ChangePassword();
+                            break;
+                        }
                 }
             }
             else

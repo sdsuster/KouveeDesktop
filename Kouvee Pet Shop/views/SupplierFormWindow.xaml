@@ -13,7 +13,7 @@
         Background="#FF303030"
         ResizeMode="NoResize"
         FontFamily="{DynamicResource MaterialDesignFont}"
-        Title="Form Jenis Hewan" Height="300" Width="400">
+        Title="Form Jenis Hewan" Height="355" Width="400">
     <Border BorderBrush="{StaticResource MaterialDesignBodyLight}" BorderThickness="1" CornerRadius="6">
         <Grid Margin="24 24 24 0">
 
@@ -29,6 +29,7 @@
                 TextWrapping="Wrap"
                 MaxLength="20"
                 MaxWidth="400"
+                Margin="0 0 0 24"
                 materialDesign:HintAssist.Hint="Nama">
                     <TextBox.Text>
                         <Binding
@@ -48,6 +49,7 @@
                 TextWrapping="Wrap"
                 MaxLength="20"
                 MaxWidth="400"
+                Margin="0 0 0 24"    
                 materialDesign:HintAssist.Hint="No. Telp">
                     <TextBox.Text>
                         <Binding
@@ -67,6 +69,7 @@
                 TextWrapping="Wrap"
                 MaxLength="20"
                 MaxWidth="400"
+                Margin="0 0 0 5"
                 Height="90"
                 materialDesign:HintAssist.Hint="Alamat">
                     <TextBox.Text>
