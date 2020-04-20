@@ -158,6 +158,12 @@
     <Compile Include="views\AddServicePriceFormWindow.xaml.cs">
       <DependentUpon>AddServicePriceFormWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="views\ProductTransactionUS.xaml.cs">
+      <DependentUpon>ProductTransactionUS.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\ProductTransactionViewUS.xaml.cs">
+      <DependentUpon>ProductTransactionViewUS.xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\ServicePriceFormWindow.xaml.cs">
       <DependentUpon>ServicePriceFormWindow.xaml</DependentUpon>
     </Compile>
@@ -219,12 +225,26 @@
     <Compile Include="views\ServiceFormWindow.xaml.cs">
       <DependentUpon>ServiceFormWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="views\ServiceTransactionUS.xaml.cs">
+      <DependentUpon>ServiceTransactionUS.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\ServiceTransactionViewUS.xaml.cs">
+      <DependentUpon>ServiceTransactionViewUS.xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\SupplierFormWindow.xaml.cs">
       <DependentUpon>SupplierFormWindow.xaml</DependentUpon>
     </Compile>
     <Page Include="views\AddServicePriceFormWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\ProductTransactionUS.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="views\ProductTransactionViewUS.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="views\ServicePriceFormWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -331,6 +351,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="views\ServiceFormWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="views\ServiceTransactionUS.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="views\ServiceTransactionViewUS.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
