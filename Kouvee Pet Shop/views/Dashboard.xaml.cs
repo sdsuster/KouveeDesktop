@@ -112,6 +112,12 @@ namespace Kouvee_Pet_Shop.views
                         ViewModel.CurrentUS = new MasterAnimalSizeUS();
                         break;
                     }
+                    case "ProcurementMenu":
+                    {
+                        ViewModel.Title = "Master Pengadaan Produk";
+                        ViewModel.CurrentUS = new MasterProcurementUS();
+                        break;
+                    }
                     case "Logout":
                     {
                         AuthService.Logout();

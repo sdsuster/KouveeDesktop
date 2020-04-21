@@ -41,8 +41,8 @@ namespace Kouvee_Pet_Shop.models
     public class ProcurementRequest
     {
         public String noPO { get; set; }
-        public String totalProduct { get; set; }
-        public String total { get; set; }
+        public int totalProduct { get; set; }
+        public Double total { get; set; }
         public long supplier { get; set; }
     }
 }

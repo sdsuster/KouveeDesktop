@@ -30,6 +30,8 @@ namespace Kouvee_Pet_Shop.presenters
             return await User.Get(Id);
         }
 
+   
+
         public async Task<BaseResponse<List<User>>> LoadData(string keyword)
         {
             return (keyword != null && !keyword.Equals("")) ? await User.Search(keyword) : await User.All();

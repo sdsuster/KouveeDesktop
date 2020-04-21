@@ -32,6 +32,8 @@ namespace Kouvee_Pet_Shop.models
     }
     public class UserRequest
     {
+        public String name { get; set; }
+        
         public String username { get; set; }
 
         public String password { get; set; }
@@ -41,6 +43,7 @@ namespace Kouvee_Pet_Shop.models
         public String telephone { get; set; }
 
         public String address { get; set; }
+        public long role { get; internal set; }
     }
 
     public class SharedUser {

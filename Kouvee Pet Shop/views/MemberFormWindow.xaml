@@ -30,7 +30,7 @@
                 TextWrapping="Wrap"
                 MaxLength="20"
                 MaxWidth="400"
-                materialDesign:HintAssist.Hint="Nama">
+                materialDesign:HintAssist.Hint="Nama" TextChanged="TextBox_TextChanged">
                     <TextBox.Text>
                         <Binding
                           Path="Obj.name"
@@ -42,21 +42,93 @@
                         </Binding>
                     </TextBox.Text>
                 </TextBox>
-                <ComboBox
-                    Name="UserComboBox"
-                    materialDesign:HintAssist.Hint="User"
-                    DisplayMemberPath="name"
-                    SelectedValuePath="name"
-                    materialDesign:TextFieldAssist.HasClearButton="True"
-                    SelectedItem="{Binding Obj.size}"
-                    ItemsSource="{Binding AnimalSizes}"
-                    IsEditable="True"
-                    Style="{StaticResource MaterialDesignFloatingHintComboBox}"
-                    Padding="0 12"
-                    Margin="4 12 4 4"
-                    materialDesign:HintAssist.HelperText="Search one fruit">
-                    
-                </ComboBox>
+               
+                <TextBox
+                    Margin="4"
+                Style="{StaticResource MaterialDesignOutlinedTextFieldTextBox}"
+                VerticalAlignment="Top"
+                AcceptsReturn="True"
+                    IsEnabled="False"
+                TextWrapping="Wrap"
+                MaxLength="20"
+                MaxWidth="400"
+                materialDesign:HintAssist.Hint="Username" TextChanged="TextBox_TextChanged">
+                    <TextBox.Text>
+                        <Binding
+                          Path="Obj.username"
+                          UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <utils:RequiredValidationRule
+                                    ValidatesOnTargetUpdated="True"/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+
+                <TextBox
+                    Margin="4"
+                Style="{StaticResource MaterialDesignOutlinedTextFieldTextBox}"
+                VerticalAlignment="Top"
+                AcceptsReturn="True"
+                TextWrapping="Wrap"
+                IsEnabled="False"
+                MaxLength="20"
+                MaxWidth="400"
+                materialDesign:HintAssist.Hint="Email" TextChanged="TextBox_TextChanged">
+                    <TextBox.Text>
+                        <Binding
+                          Path="Obj.email"
+                          UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <utils:RequiredValidationRule
+                                    ValidatesOnTargetUpdated="True"/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+
+                <TextBox
+                    Margin="4"
+                Style="{StaticResource MaterialDesignOutlinedTextFieldTextBox}"
+                VerticalAlignment="Top"
+                AcceptsReturn="True"
+                TextWrapping="Wrap"
+                MaxLength="20"
+                MaxWidth="400"
+                materialDesign:HintAssist.Hint="No Telp" TextChanged="TextBox_TextChanged">
+                    <TextBox.Text>
+                        <Binding
+                          Path="Obj.telephone"
+                          UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <utils:RequiredValidationRule
+                                    ValidatesOnTargetUpdated="True"/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+
+                <TextBox
+                    Margin="4"
+                Style="{StaticResource MaterialDesignOutlinedTextFieldTextBox}"
+                VerticalAlignment="Top"
+                AcceptsReturn="True"
+                TextWrapping="Wrap"
+                MaxLength="20"
+                MaxWidth="400"
+                materialDesign:HintAssist.Hint="Alamat" TextChanged="TextBox_TextChanged">
+                    <TextBox.Text>
+                        <Binding
+                          Path="Obj.address"
+                          UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <utils:RequiredValidationRule
+                                    ValidatesOnTargetUpdated="True"/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+
             </StackPanel>
             <WrapPanel Grid.Row="1" Grid.ColumnSpan="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,15,0,0">
                 <Button  

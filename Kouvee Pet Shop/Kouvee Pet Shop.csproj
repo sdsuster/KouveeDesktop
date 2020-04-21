@@ -112,6 +112,7 @@
     <Compile Include="api\FileService.cs" />
     <Compile Include="api\MemberService.cs" />
     <Compile Include="api\ProductResponse.cs" />
+    <Compile Include="api\TransactionProductServcie.cs" />
     <Compile Include="api\ProductService.cs" />
     <Compile Include="api\ServicePriceService.cs" />
     <Compile Include="api\ServiceService.cs" />
@@ -123,6 +124,7 @@
     <Compile Include="contracts\AnimalTypeContract.cs" />
     <Compile Include="contracts\MemberContract.cs" />
     <Compile Include="contracts\ProcurementContract.cs" />
+    <Compile Include="contracts\TransactionProductContract.cs" />
     <Compile Include="contracts\ServicePriceContract.cs" />
     <Compile Include="contracts\StaffContract.cs" />
     <Compile Include="contracts\ProductContract.cs" />
@@ -134,6 +136,7 @@
     <Compile Include="models\AnimalType.cs" />
     <Compile Include="models\Procurement.cs" />
     <Compile Include="models\Password.cs" />
+    <Compile Include="models\TransactionProduct.cs" />
     <Compile Include="models\Product.cs" />
     <Compile Include="models\Service.cs" />
     <Compile Include="models\ServicePrice.cs" />
@@ -144,6 +147,7 @@
     <Compile Include="presenters\AnimalTypePresenter.cs" />
     <Compile Include="presenters\ProcurementPresenter.cs" />
     <Compile Include="presenters\MemberPresenter.cs" />
+    <Compile Include="presenters\TransactionProductPresenter.cs" />
     <Compile Include="presenters\ProductPresenter.cs" />
     <Compile Include="presenters\ServicePresenter.cs" />
     <Compile Include="presenters\ServicePricePresenter.cs" />
@@ -158,14 +162,17 @@
     <Compile Include="views\AddServicePriceFormWindow.xaml.cs">
       <DependentUpon>AddServicePriceFormWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="views\MasterProcurementUS.xaml.cs">
+      <DependentUpon>MasterProcurementUS.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\EditMemberFormWindow.xaml.cs">
+      <DependentUpon>EditMemberFormWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\ServicePriceFormWindow.xaml.cs">
       <DependentUpon>ServicePriceFormWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="views\MasterServicePriceUS.xaml.cs">
       <DependentUpon>MasterServicePriceUS.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="views\MasterProcurementUS.xaml.cs">
-      <DependentUpon>MasterProcurementUS.xaml</DependentUpon>
     </Compile>
     <Compile Include="views\ChangePassword.xaml.cs">
       <DependentUpon>ChangePassword.xaml</DependentUpon>
@@ -226,15 +233,19 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="views\MasterProcurementUS.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\EditMemberFormWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="views\ServicePriceFormWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
     <Page Include="views\MasterServicePriceUS.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="views\MasterProcurementUS.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

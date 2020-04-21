@@ -6,8 +6,9 @@ using System.Threading.Tasks;
 
 namespace Kouvee_Pet_Shop.models
 {
-    public class Role
+    public class Role: BaseEntity
     {
+
         public String name { get; set; }
 
         public Boolean cashier { get; set; }
@@ -17,6 +18,7 @@ namespace Kouvee_Pet_Shop.models
         public Boolean customerService { get; set; }
 
         public Boolean owner { get; set; }
+    
     }
     public class RoleRequest
     {

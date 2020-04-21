@@ -25,7 +25,7 @@ namespace Kouvee_Pet_Shop.views
     /// <summary>
     /// Interaction logic for MasterMemberUS.xaml
     /// </summary>
-    public partial class MasterMemberUS : UserControl, MemberContract.View
+    public partial class MasterMemberUS : UserControl, MemberContract.View, IOnAction
     {
         MemberPresenter Presenter;
         MasterMemberViewModel ViewModel = new MasterMemberViewModel();
@@ -67,19 +67,34 @@ namespace Kouvee_Pet_Shop.views
             
         }
 
-       //private void OnEdit(object sender, MouseButtonEventArgs e)
-        //{
-        //    Member member = (Member)((FrameworkElement)e.Source).DataContext;
-        //
-        //    MemberFormWindow mainWindow = new AnimalFormWindow(animal, ViewModel.MessageQueue);
-        //    if (mainWindow.ShowDialog() == true)
-        //    {
-        //        //mainWindow.Close();
-        //        ViewModel.MessageQueue.Enqueue("Berhasil Mengubah Item");
-        //        LoadAsync();
-        //    }
+       private void OnEdit(object sender, MouseButtonEventArgs e)
+        {
+            User user = (User)((FrameworkElement)e.Source).DataContext;
+        
+            MemberFormWindow mainWindow = new MemberFormWindow(user, ViewModel.MessageQueue);
+            if (mainWindow.ShowDialog() == true)
+           {
+               mainWindow.Close();
+                ViewModel.MessageQueue.Enqueue("Berhasil Mengubah Item");
+                LoadAsync();
+            }
 
-        //}
+        }
+
+        private void OnRole(object sender, MouseButtonEventArgs e)
+        {
+            User user = (User)((FrameworkElement)e.Source).DataContext;
+
+            EditMemberFormWindow mainWindow = new EditMemberFormWindow(user, ViewModel.MessageQueue);
+            if (mainWindow.ShowDialog() == true)
+            {
+                mainWindow.Close();
+                ViewModel.MessageQueue.Enqueue("Berhasil Mengubah Role");
+                LoadAsync();
+            }
+
+        }
+
         private void OnDelete(object sender, MouseButtonEventArgs e)
         {
             User member = (User)((FrameworkElement)e.Source).DataContext;
@@ -118,6 +133,11 @@ namespace Kouvee_Pet_Shop.views
                 ViewModel.MessageQueue.Enqueue("Gagal Menghapus Item");
             }
             ViewModel.IsLoading = false;
+        }
+
+        public void Add()
+        {
+            throw new NotImplementedException();
         }
     }
     public class MasterMemberViewModel : INotifyPropertyChanged
