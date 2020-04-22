@@ -13,7 +13,7 @@
         Background="#FF303030"
         ResizeMode="NoResize"
         FontFamily="{DynamicResource MaterialDesignFont}"
-        Title="Form Produk" Height="189.232" Width="511.333">
+        Title="Form Procurement" Height="189.232" Width="511.333">
     <Border BorderBrush="{StaticResource MaterialDesignBodyLight}" BorderThickness="1" CornerRadius="6">
         <Grid Margin="24 24 24 0">
 

@@ -231,6 +231,9 @@
     <Compile Include="views\ServiceTransactionViewUS.xaml.cs">
       <DependentUpon>ServiceTransactionViewUS.xaml</DependentUpon>
     </Compile>
+    <Compile Include="views\StaffFormWindow.xaml.cs">
+      <DependentUpon>StaffFormWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\SupplierFormWindow.xaml.cs">
       <DependentUpon>SupplierFormWindow.xaml</DependentUpon>
     </Compile>
@@ -359,6 +362,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="views\ServiceTransactionViewUS.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="views\StaffFormWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

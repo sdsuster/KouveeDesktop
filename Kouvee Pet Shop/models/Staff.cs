@@ -12,7 +12,7 @@ namespace Kouvee_Pet_Shop.models
     public class Staff : BaseEntity
     {
         public String name { get; set; }
-        //public DateTime birthDate { get; set; }
+
         public String username { get; set; }
 
         public String email { get; set; }
@@ -32,11 +32,14 @@ namespace Kouvee_Pet_Shop.models
     }
     public class StaffRequest
     {
+        public String name { get; set; }
         public String username { get; set; }
 
         public String password { get; set; }
 
         public String email { get; set; }
+
+        public Role role { get; set; }
 
         public String telephone { get; set; }
 

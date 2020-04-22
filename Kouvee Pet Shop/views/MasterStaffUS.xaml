@@ -78,6 +78,17 @@
                     </DataGridTextColumn.ElementStyle>
                 </materialDesign:DataGridTextColumn>
                 <materialDesign:DataGridTextColumn
+                    Binding="{Binding role.name}"
+                    Width="*"
+                    Header="Pangkat">
+
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </materialDesign:DataGridTextColumn>
+                <materialDesign:DataGridTextColumn
                     Binding="{Binding email}"
                     Width="*"
                     Header="Email">
@@ -166,7 +177,27 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <StackPanel VerticalAlignment="Center" Orientation="Horizontal" HorizontalAlignment="Center" Margin="8">
-                                
+                                <TextBlock
+                                     Cursor="Hand"
+                                    Margin="4 0">
+                                    <materialDesign:PackIcon
+                                    
+                                    Padding="4"
+                                    Height="18"
+                                    Width="18" 
+                                    Kind="ArrowUp" />
+                                </TextBlock>
+                                <TextBlock
+                                     Cursor="Hand"
+                                    Margin="4 0"
+                                    MouseLeftButtonUp="OnEdit">
+                                    <materialDesign:PackIcon
+                                    
+                                    Padding="4"
+                                    Height="18"
+                                    Width="18" 
+                                    Kind="Pen" />
+                                </TextBlock>
                                 <TextBlock
                                      Cursor="Hand"
                                     Margin="4 0"
