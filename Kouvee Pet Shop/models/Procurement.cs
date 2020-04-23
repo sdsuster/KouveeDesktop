@@ -11,11 +11,19 @@ namespace Kouvee_Pet_Shop.models
     public class Procurement : BaseEntity, IDataErrorInfo
     {
         public String noPO { get; set; }
-        public int totalProduct { get; set; }
-        public Double total { get; set; }
+        public long totalProduct { get; set; }
+        public double total { get; set; }
         public Boolean done { get; set; }
         public Supplier supplier { get; set; }
+
+
+
+        public List<DetailProcurement> detailProcurementList{
+            get; set;}
+
         [JsonConverter(typeof(MicrosecondEpochConverter))]
+        public Nullable<DateTime> confirmationDate { get; set; }
+        
         public string this[string columnName]
         {
             get

@@ -134,6 +134,7 @@
     <Compile Include="models\Animal.cs" />
     <Compile Include="models\AnimalSize.cs" />
     <Compile Include="models\AnimalType.cs" />
+    <Compile Include="models\DetailProcurement.cs" />
     <Compile Include="models\Procurement.cs" />
     <Compile Include="models\Password.cs" />
     <Compile Include="models\TransactionProduct.cs" />
