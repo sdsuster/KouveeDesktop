@@ -72,17 +72,8 @@
                     Header="Tanggal Lahir">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate >
-                            <StackPanel Orientation="Horizontal">
-                                <materialDesign:PackIcon Kind="Clock" VerticalAlignment="Center"
-                                                         Height="24"
-                                                         Width="24"></materialDesign:PackIcon>
-                                <StackPanel Orientation="Vertical" Margin="8 0 0 0">
-                                    <TextBlock>
-                                        <TextBlock Margin="0 0 4 0" Text="{Binding updated, StringFormat=hh.mm}"></TextBlock> 
-                                        <Bold>WIB</Bold>
-                                    </TextBlock>
-                                    <TextBlock Text="{Binding birthDate, StringFormat=dd MMM yyyy}" Opacity=".6" FontSize="11px" FontWeight="Medium"/>
-                                </StackPanel>
+                            <StackPanel Orientation="Vertical" Margin="8 0 0 0">
+                                <TextBlock Text="{Binding birthDate, StringFormat=dd MMM yyyy}" Opacity=".6" FontSize="11px" FontWeight="Medium"/>
                             </StackPanel>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
