@@ -12,7 +12,7 @@ namespace Kouvee_Pet_Shop.presenters
     public class TransactionProductPresenter : TransactionProductContract.Presenter
     {
 
-        private TransactionProductServcie Service = new TransactionProductServcie(
+        private TransactionProductService Service = new TransactionProductService(
             );
         private FileService FileService = new FileService();
         private SupplierService SupplierService = new SupplierService();

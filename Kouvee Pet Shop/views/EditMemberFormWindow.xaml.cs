@@ -26,6 +26,7 @@ namespace Kouvee_Pet_Shop.views
     /// </summary>
     public partial class EditMemberFormWindow : Window, MemberContract.View
     {
+       
         MasterEditMemberFormViewModel ViewModel;
         MemberPresenter Presenter;
         SnackbarMessageQueue MessageQueue;
@@ -68,11 +69,14 @@ namespace Kouvee_Pet_Shop.views
         {
             this.Presenter = presenter;
 
-            
+       
         }
+
+        
 
         private void Submit_Click(object sender, RoutedEventArgs e)
         {
+            string[] Roles = { "Chasier", "Owner", "Customer Service" };
             if (RoleComboBox.SelectedItem == null)
             {
                 MessageBox.Show("Role tidak boleh kosong");
@@ -85,9 +89,9 @@ namespace Kouvee_Pet_Shop.views
             ViewModel.IsLoading = true;
             if (editMode)
             {
+                string[] roles = { "Chasier", "Owner", "Customer Service" };
                 BaseResponse<User> role = await Presenter.Update(ViewModel.Obj.id, new UserRequest()
                 {
-
                     role = ViewModel.Obj.role == null ? 0 : ViewModel.Obj.role.id,
 
                 }
@@ -118,15 +122,15 @@ namespace Kouvee_Pet_Shop.views
 
         private User obj;
 
-        private List<User> users;
+        private List<Role> roles;
 
         private Boolean isLoading = false;
 
 
         public User Obj { get => obj; set { obj = value; Onpropertychanged(); } }
-        public List<User> Users { get => users; set { users = value; Onpropertychanged(); } }
+        public List<Role> Roles { get => roles; set { roles = value; Onpropertychanged(); } }
         public Boolean IsLoading { get => isLoading; set { isLoading = value; Onpropertychanged(); } }
-
+        
         protected void Onpropertychanged([CallerMemberName] string name = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));

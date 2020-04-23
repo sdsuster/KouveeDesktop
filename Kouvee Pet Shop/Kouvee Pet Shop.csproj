@@ -112,7 +112,7 @@
     <Compile Include="api\FileService.cs" />
     <Compile Include="api\MemberService.cs" />
     <Compile Include="api\ProductResponse.cs" />
-    <Compile Include="api\TransactionProductServcie.cs" />
+    <Compile Include="api\TransactionProductService.cs" />
     <Compile Include="api\ProductService.cs" />
     <Compile Include="api\ServicePriceService.cs" />
     <Compile Include="api\ServiceService.cs" />

@@ -27,11 +27,11 @@
                 <ComboBox
                     x:Name="RoleComboBox"
                     materialDesign:HintAssist.Hint="Role"
-                    DisplayMemberPath="name"
-                    SelectedValuePath="name"
+                    DisplayMemberPath="role"
+                    SelectedValuePath="role"
                     materialDesign:TextFieldAssist.HasClearButton="True"
                     SelectedIndex="{Binding Obj.role}"
-                    ItemsSource="{Binding Users}"
+                    ItemsSource="{Binding Roles}"
                     IsEditable="True"
                      
                     Style="{StaticResource MaterialDesignFloatingHintComboBox}"

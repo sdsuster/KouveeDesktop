@@ -29,7 +29,7 @@ namespace Kouvee_Pet_Shop.views
     {
         ProcurementPresenter Presenter;
         MasterProcurementViewModel ViewModel = new MasterProcurementViewModel();
-
+        
         public MasterProcurementUS()
         {
             InitializeComponent();

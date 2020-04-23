@@ -43,7 +43,7 @@ namespace Kouvee_Pet_Shop.models
         public String telephone { get; set; }
 
         public String address { get; set; }
-        public long role { get; internal set; }
+        public long role { get;  set; }
     }
 
     public class SharedUser {

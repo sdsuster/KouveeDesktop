@@ -7,7 +7,7 @@ using Kouvee_Pet_Shop.models;
 
 namespace Kouvee_Pet_Shop.api
 {
-    class TransactionProductServcie : BaseService<TransactionProduct, TransactionProductRequest>
+    class TransactionProductService : BaseService<TransactionProduct, TransactionProductRequest>
     {
         public override string path { get => "/kouvee/api/transaction/product"; set { } }
 
