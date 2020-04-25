@@ -18,8 +18,7 @@ namespace Kouvee_Pet_Shop.models
 
 
 
-        public List<DetailProcurement> detailProcurementList{
-            get; set;}
+        public List<DetailProcurement> detailProcurementList{get; set;}
 
         [JsonConverter(typeof(MicrosecondEpochConverter))]
         public Nullable<DateTime> confirmationDate { get; set; }
@@ -44,6 +43,21 @@ namespace Kouvee_Pet_Shop.models
         public string Error
         {
             get { return null; }
+        }
+
+        public void CalcSubtotal()
+        {
+            foreach(DetailProcurement detailProcurement in detailProcurementList)
+            {
+                if(detailProcurement.priceAtTime == null)
+                {
+                    detailProcurement.subTotal = detailProcurement.totalItem * detailProcurement.product.price;
+                }
+                else
+                {
+                    detailProcurement.subTotal = detailProcurement.totalItem * detailProcurement.priceAtTime.GetValueOrDefault();
+                }
+            }
         }
     }
     public class ProcurementRequest

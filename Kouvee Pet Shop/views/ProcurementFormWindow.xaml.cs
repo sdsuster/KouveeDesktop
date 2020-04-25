@@ -138,6 +138,11 @@ namespace Kouvee_Pet_Shop.views
         {
 
         }
+
+        private void AddItem_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 
     public class MasterProcurementFormViewModel : INotifyPropertyChanged

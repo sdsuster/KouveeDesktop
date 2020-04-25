@@ -9,9 +9,19 @@ namespace Kouvee_Pet_Shop.models
     public class DetailProcurement: BaseEntity
     {
         public long totalItem { get; set; }
-        public Double priceAtTime { get; set; }
+        public double subTotal{ get; set; }
+        public Nullable<Double> priceAtTime { get; set; }
 
         public Product product { get; set; }
+
+    }
+
+    public class DetailProcurementRequest
+    {
+        public long procurement { get; set; }
+        public long totalItem { get; set; }
+
+        public long product { get; set; }
 
     }
 }

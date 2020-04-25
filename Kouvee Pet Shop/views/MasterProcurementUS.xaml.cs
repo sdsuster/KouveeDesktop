@@ -79,7 +79,7 @@ namespace Kouvee_Pet_Shop.views
         {
             Procurement procurement = (Procurement)((FrameworkElement)e.Source).DataContext;
 
-            ProcurementFormWindow mainWindow = new ProcurementFormWindow(procurement, ViewModel.MessageQueue);
+            ProcurementEditFormWindow mainWindow = new ProcurementEditFormWindow(procurement, ViewModel.MessageQueue);
             if (mainWindow.ShowDialog() == true)
             {
                 mainWindow.Close();

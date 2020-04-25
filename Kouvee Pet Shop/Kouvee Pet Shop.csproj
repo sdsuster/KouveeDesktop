@@ -107,7 +107,9 @@
     </ApplicationDefinition>
     <Compile Include="api\AnimalService.cs" />
     <Compile Include="api\AnimalSizeService.cs" />
+    <Compile Include="api\DetailProcurementService.cs" />
     <Compile Include="api\AnimalTypeService.cs" />
+    <Compile Include="api\ReportService.cs" />
     <Compile Include="api\ProcurementService.cs" />
     <Compile Include="api\FileService.cs" />
     <Compile Include="api\MemberService.cs" />
@@ -157,17 +159,29 @@
     <Compile Include="utils\Converter.cs" />
     <Compile Include="utils\ConvertToFullPathImage.cs" />
     <Compile Include="utils\Formatting.cs" />
+    <Compile Include="utils\ProcurementSubtotalConverter.cs" />
+    <Compile Include="utils\StringIsEmptyVisibilityConverter.cs" />
+    <Compile Include="utils\InverseStringIsEmptyVisibilityConverter.cs" />
     <Compile Include="utils\IOnAction.cs" />
     <Compile Include="utils\RangeValidator.cs" />
     <Compile Include="utils\RequiredValidationRule.cs" />
     <Compile Include="views\AddServicePriceFormWindow.xaml.cs">
       <DependentUpon>AddServicePriceFormWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="views\AddProductProcurementTotalItemDialog.xaml.cs">
+      <DependentUpon>AddProductProcurementTotalItemDialog.xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\MasterProcurementUS.xaml.cs">
       <DependentUpon>MasterProcurementUS.xaml</DependentUpon>
     </Compile>
     <Compile Include="views\EditMemberFormWindow.xaml.cs">
       <DependentUpon>EditMemberFormWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\ProcurementEditFormWindow.xaml.cs">
+      <DependentUpon>ProcurementEditFormWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\AddProductProcurementDialog.xaml.cs">
+      <DependentUpon>AddProductProcurementDialog.xaml</DependentUpon>
     </Compile>
     <Compile Include="views\ServicePriceFormWindow.xaml.cs">
       <DependentUpon>ServicePriceFormWindow.xaml</DependentUpon>
@@ -234,11 +248,23 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="views\AddProductProcurementTotalItemDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="views\MasterProcurementUS.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
     <Page Include="views\EditMemberFormWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\ProcurementEditFormWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\AddProductProcurementDialog.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
