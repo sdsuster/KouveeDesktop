@@ -107,11 +107,14 @@
     </ApplicationDefinition>
     <Compile Include="api\AnimalService.cs" />
     <Compile Include="api\AnimalSizeService.cs" />
+    <Compile Include="api\DetailProcurementService.cs" />
     <Compile Include="api\AnimalTypeService.cs" />
+    <Compile Include="api\ReportService.cs" />
     <Compile Include="api\ProcurementService.cs" />
     <Compile Include="api\FileService.cs" />
     <Compile Include="api\MemberService.cs" />
     <Compile Include="api\ProductResponse.cs" />
+    <Compile Include="api\TransactionProductService.cs" />
     <Compile Include="api\ProductService.cs" />
     <Compile Include="api\ServicePriceService.cs" />
     <Compile Include="api\ServiceService.cs" />
@@ -123,6 +126,7 @@
     <Compile Include="contracts\AnimalTypeContract.cs" />
     <Compile Include="contracts\MemberContract.cs" />
     <Compile Include="contracts\ProcurementContract.cs" />
+    <Compile Include="contracts\TransactionProductContract.cs" />
     <Compile Include="contracts\ServicePriceContract.cs" />
     <Compile Include="contracts\StaffContract.cs" />
     <Compile Include="contracts\ProductContract.cs" />
@@ -132,8 +136,10 @@
     <Compile Include="models\Animal.cs" />
     <Compile Include="models\AnimalSize.cs" />
     <Compile Include="models\AnimalType.cs" />
+    <Compile Include="models\DetailProcurement.cs" />
     <Compile Include="models\Procurement.cs" />
     <Compile Include="models\Password.cs" />
+    <Compile Include="models\TransactionProduct.cs" />
     <Compile Include="models\Product.cs" />
     <Compile Include="models\Service.cs" />
     <Compile Include="models\ServicePrice.cs" />
@@ -144,6 +150,7 @@
     <Compile Include="presenters\AnimalTypePresenter.cs" />
     <Compile Include="presenters\ProcurementPresenter.cs" />
     <Compile Include="presenters\MemberPresenter.cs" />
+    <Compile Include="presenters\TransactionProductPresenter.cs" />
     <Compile Include="presenters\ProductPresenter.cs" />
     <Compile Include="presenters\ServicePresenter.cs" />
     <Compile Include="presenters\ServicePricePresenter.cs" />
@@ -152,12 +159,29 @@
     <Compile Include="utils\Converter.cs" />
     <Compile Include="utils\ConvertToFullPathImage.cs" />
     <Compile Include="utils\Formatting.cs" />
+    <Compile Include="utils\ProcurementSubtotalConverter.cs" />
+    <Compile Include="utils\StringIsEmptyVisibilityConverter.cs" />
+    <Compile Include="utils\InverseStringIsEmptyVisibilityConverter.cs" />
     <Compile Include="utils\IOnAction.cs" />
     <Compile Include="utils\RangeValidator.cs" />
     <Compile Include="utils\RequiredValidationRule.cs" />
     <Compile Include="views\AddServicePriceFormWindow.xaml.cs">
       <DependentUpon>AddServicePriceFormWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="views\AddProductProcurementTotalItemDialog.xaml.cs">
+      <DependentUpon>AddProductProcurementTotalItemDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\MasterProcurementUS.xaml.cs">
+      <DependentUpon>MasterProcurementUS.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\EditMemberFormWindow.xaml.cs">
+      <DependentUpon>EditMemberFormWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\ProcurementEditFormWindow.xaml.cs">
+      <DependentUpon>ProcurementEditFormWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\AddProductProcurementDialog.xaml.cs">
+      <DependentUpon>AddProductProcurementDialog.xaml</DependentUpon>
     <Compile Include="views\ProductTransactionUS.xaml.cs">
       <DependentUpon>ProductTransactionUS.xaml</DependentUpon>
     </Compile>
@@ -169,9 +193,6 @@
     </Compile>
     <Compile Include="views\MasterServicePriceUS.xaml.cs">
       <DependentUpon>MasterServicePriceUS.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="views\MasterProcurementUS.xaml.cs">
-      <DependentUpon>MasterProcurementUS.xaml</DependentUpon>
     </Compile>
     <Compile Include="views\ChangePassword.xaml.cs">
       <DependentUpon>ChangePassword.xaml</DependentUpon>
@@ -241,6 +262,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="views\AddProductProcurementTotalItemDialog.xaml">
     <Page Include="views\ProductTransactionUS.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -253,11 +275,27 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="views\MasterServicePriceUS.xaml">
+    <Page Include="views\MasterProcurementUS.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="views\MasterProcurementUS.xaml">
+    <Page Include="views\EditMemberFormWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\ProcurementEditFormWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\AddProductProcurementDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\ServicePriceFormWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\MasterServicePriceUS.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -114,7 +114,7 @@ namespace Kouvee_Pet_Shop.views
                     }
                     case "ProcurementMenu":
                     {
-                        ViewModel.Title = "Daftar Pengadaan";
+                        ViewModel.Title = "Master Pengadaan Produk";
                         ViewModel.CurrentUS = new MasterProcurementUS();
                         break;
                     }

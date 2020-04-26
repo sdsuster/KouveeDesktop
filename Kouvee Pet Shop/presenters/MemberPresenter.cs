@@ -13,6 +13,7 @@ namespace Kouvee_Pet_Shop.presenters
     {
 
         private MemberService User = new MemberService();
+       
         private MemberContract.View View;
         public MemberPresenter(MemberContract.View view)
         {
@@ -28,6 +29,16 @@ namespace Kouvee_Pet_Shop.presenters
         public async Task<BaseResponse<User>> Get(long Id)
         {
             return await User.Get(Id);
+        }
+
+        public async Task<BaseResponse<List<Role>>> LoadRole(long id, String role)
+        {
+            return await User.All(id, role);
+        }
+
+        public async Task<BaseResponse<List<User>>> LoadMember()
+        {
+            return await User.All();
         }
 
         public async Task<BaseResponse<List<User>>> LoadData(string keyword)
@@ -49,5 +60,7 @@ namespace Kouvee_Pet_Shop.presenters
         {
             return await User.Update(Id, req);
         }
+
+        
     }
 }

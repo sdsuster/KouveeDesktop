@@ -23,13 +23,13 @@ using MaterialDesignThemes.Wpf;
 namespace Kouvee_Pet_Shop.views
 {
     /// <summary>
-    /// Interaction logic for MasterProcurementUS.xaml
+    /// Interaction logic for MasterMemberUS.xaml
     /// </summary>
     public partial class MasterProcurementUS : UserControl, ProcurementContract.View, IOnAction
     {
         ProcurementPresenter Presenter;
         MasterProcurementViewModel ViewModel = new MasterProcurementViewModel();
-
+        
         public MasterProcurementUS()
         {
             InitializeComponent();
@@ -62,9 +62,13 @@ namespace Kouvee_Pet_Shop.views
         private async Task LoadAsync()
         {
             ViewModel.IsLoading = true;
+
+
+
             BaseResponse<List<Procurement>> response = await this.Presenter.LoadData(ViewModel.Keyword);
             if (response != null)
             {
+
                 ViewModel.List = response.data;
                 ViewModel.IsLoading = false;
             }
@@ -75,15 +79,16 @@ namespace Kouvee_Pet_Shop.views
         {
             Procurement procurement = (Procurement)((FrameworkElement)e.Source).DataContext;
 
-            ProcurementFormWindow mainWindow = new ProcurementFormWindow(procurement, ViewModel.MessageQueue);
+            ProcurementEditFormWindow mainWindow = new ProcurementEditFormWindow(procurement, ViewModel.MessageQueue);
             if (mainWindow.ShowDialog() == true)
             {
-                //mainWindow.Close();
+                mainWindow.Close();
                 ViewModel.MessageQueue.Enqueue("Berhasil Mengubah Item");
                 LoadAsync();
             }
 
         }
+
         private void OnDelete(object sender, MouseButtonEventArgs e)
         {
             Procurement procurement = (Procurement)((FrameworkElement)e.Source).DataContext;
@@ -91,7 +96,7 @@ namespace Kouvee_Pet_Shop.views
                     "Konfirmasi",
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Question,
-                    MessageBoxResult.No);
+                    MessageBoxResult.No); ;
             if (result == MessageBoxResult.Yes)
             {
                 onDeleteAsync(procurement);

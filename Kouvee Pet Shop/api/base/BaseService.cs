@@ -23,15 +23,22 @@ namespace Kouvee_Pet_Shop.api
         {
             BaseResponse<List<T>> res = null;
 
-            HttpResponseMessage response = await httpClient.GetAsync(path);
 
-            if (response.IsSuccessStatusCode)
+            try
             {
-                res = await response.Content.ReadAsAsync<BaseResponse<List<T>>>();
+                HttpResponseMessage response = await httpClient.GetAsync(path);
+                if (response.IsSuccessStatusCode)
+                {
+                    res = await response.Content.ReadAsAsync<BaseResponse<List<T>>>();
+                }
+                else
+                {
+                    Console.WriteLine(response.ToString());
+                }
             }
-            else
+            catch (Exception e)
             {
-                Console.WriteLine(response.ToString());
+                Console.WriteLine(e.Message);
             }
             return res;
         }
@@ -41,13 +48,19 @@ namespace Kouvee_Pet_Shop.api
 
             HttpResponseMessage response = await httpClient.GetAsync($"{path}/{id}");
 
-            if (response.IsSuccessStatusCode)
+            try
             {
-                res = await response.Content.ReadAsAsync<BaseResponse<T>>();
-            }
-            else
+                if (response.IsSuccessStatusCode)
+                {
+                    res = await response.Content.ReadAsAsync<BaseResponse<T>>();
+                }
+                else
+                {
+                    Console.WriteLine(response.ToString());
+                }
+            }catch(Exception e)
             {
-                Console.WriteLine(response.ToString());
+                Console.WriteLine(e.Message);
             }
             return res;
         }
@@ -105,15 +118,21 @@ namespace Kouvee_Pet_Shop.api
         {
             BaseResponse<List<T>> res = null;
 
-            HttpResponseMessage response = await httpClient.GetAsync(path+"/search/"+ Keyword);
 
-            if (response.IsSuccessStatusCode)
+            try
             {
-                res = await response.Content.ReadAsAsync<BaseResponse<List<T>>>();
-            }
-            else
+                HttpResponseMessage response = await httpClient.GetAsync(path + "/search/" + Keyword);
+                if (response.IsSuccessStatusCode)
+                {
+                    res = await response.Content.ReadAsAsync<BaseResponse<List<T>>>();
+                }
+                else
+                {
+                    Console.WriteLine(response.ToString());
+                }
+            }catch(Exception e)
             {
-                Console.WriteLine(response.ToString());
+                Console.WriteLine(e.StackTrace);
             }
             return res;
         }

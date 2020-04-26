@@ -11,11 +11,18 @@ namespace Kouvee_Pet_Shop.models
     public class Procurement : BaseEntity, IDataErrorInfo
     {
         public String noPO { get; set; }
-        public int totalProduct { get; set; }
-        public Double total { get; set; }
+        public long totalProduct { get; set; }
+        public double total { get; set; }
         public Boolean done { get; set; }
         public Supplier supplier { get; set; }
+
+
+
+        public List<DetailProcurement> detailProcurementList{get; set;}
+
         [JsonConverter(typeof(MicrosecondEpochConverter))]
+        public Nullable<DateTime> confirmationDate { get; set; }
+        
         public string this[string columnName]
         {
             get
@@ -37,12 +44,27 @@ namespace Kouvee_Pet_Shop.models
         {
             get { return null; }
         }
+
+        public void CalcSubtotal()
+        {
+            foreach(DetailProcurement detailProcurement in detailProcurementList)
+            {
+                if(detailProcurement.priceAtTime == null)
+                {
+                    detailProcurement.subTotal = detailProcurement.totalItem * detailProcurement.product.price;
+                }
+                else
+                {
+                    detailProcurement.subTotal = detailProcurement.totalItem * detailProcurement.priceAtTime.GetValueOrDefault();
+                }
+            }
+        }
     }
     public class ProcurementRequest
     {
         public String noPO { get; set; }
-        public String totalProduct { get; set; }
-        public String total { get; set; }
+        public int totalProduct { get; set; }
+        public Double total { get; set; }
         public long supplier { get; set; }
     }
 }

@@ -77,11 +77,6 @@ namespace Kouvee_Pet_Shop.views
         }
         private void Submit_Click(object sender, RoutedEventArgs e)
         {
-            if (UserComboBox.SelectedItem == null)
-            {
-                MessageBox.Show("Jenis hewan tidak boleh kosong");
-                return;
-            }
             SubmitAsync();
         }
         private async Task SubmitAsync()
@@ -93,8 +88,7 @@ namespace Kouvee_Pet_Shop.views
                 {
                     
                 
-                    email = ViewModel.Obj.email,
-                    username = ViewModel.Obj.username,
+                    name = ViewModel.Obj.name,
                     telephone = ViewModel.Obj.telephone,
                     address = ViewModel.Obj.address,
 
@@ -110,29 +104,13 @@ namespace Kouvee_Pet_Shop.views
                     MessageQueue.Enqueue("Gagal Mengubah Item");
                 }
             }
-            else
-            {
-                BaseResponse<User> member = await Presenter.Store(new UserRequest()
-                {
-
-                    email = ViewModel.Obj.email,
-                    username = ViewModel.Obj.username,
-                    telephone = ViewModel.Obj.telephone,
-                    address = ViewModel.Obj.address,
-
-                }
-                );
-                if (member != null)
-                {
-                    this.DialogResult = true;
-                }
-                else
-                {
-                    MessageQueue.Enqueue("Gagal Menambah Item");
-                }
-
-            }
+        
             ViewModel.IsLoading = false;
+
+        }
+
+        private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
 
         }
     }

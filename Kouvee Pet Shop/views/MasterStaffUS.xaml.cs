@@ -25,7 +25,7 @@ namespace Kouvee_Pet_Shop.views
     /// <summary>
     /// Interaction logic for MasterStaffUS.xaml
     /// </summary>
-    public partial class MasterStaffUS : UserControl, StaffContract.View
+    public partial class MasterStaffUS : UserControl, StaffContract.View, IOnAction
     {
         StaffPresenter Presenter;
         MasterStaffViewModel ViewModel = new MasterStaffViewModel();
@@ -37,7 +37,10 @@ namespace Kouvee_Pet_Shop.views
             new StaffPresenter(this);
         }
 
-        
+        public void Add()
+        {
+            throw new NotImplementedException();
+        }
 
         public void Search(String s)
         {

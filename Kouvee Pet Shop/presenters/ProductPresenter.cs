@@ -46,6 +46,11 @@ namespace Kouvee_Pet_Shop.presenters
             return (keyword != null && !keyword.Equals("")) ? await Service.Search(keyword) : await Service.All();
         }
 
+        public async Task<BaseResponse<List<Product>>> LoadData(Supplier supplier)
+        {
+            return await Service.GetBySupplier(supplier);
+        }
+
         public void Start()
         {
 

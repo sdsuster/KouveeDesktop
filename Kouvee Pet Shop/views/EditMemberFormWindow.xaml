@@ -1,0 +1,69 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Kouvee_Pet_Shop.views"
+        xmlns:utils="clr-namespace:Kouvee_Pet_Shop.utils"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:System="clr-namespace:System;assembly=mscorlib" x:Class="Kouvee_Pet_Shop.views.EditMemberFormWindow"
+        mc:Ignorable="d"
+        WindowStyle="None"
+        WindowStartupLocation="CenterScreen"
+        Foreground="{DynamicResource MaterialDesignBody}"
+        Background="#FF303030"
+        ResizeMode="NoResize"
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        Title="Form Produk" Height="189.232" Width="511.333">
+    <Border BorderBrush="{StaticResource MaterialDesignBodyLight}" BorderThickness="1" CornerRadius="6">
+        <Grid Margin="24 24 24 0">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Orientation="Vertical">
+
+                <ComboBox
+                    x:Name="RoleComboBox"
+                    materialDesign:HintAssist.Hint="Role"
+                    DisplayMemberPath="role"
+                    SelectedValuePath="role"
+                    materialDesign:TextFieldAssist.HasClearButton="True"
+                    SelectedIndex="{Binding Obj.role}"
+                    ItemsSource="{Binding Roles}"
+                    IsEditable="True"
+                     
+                    Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                    Padding="0 12"
+                    Margin="28,12,31,4"
+                    materialDesign:HintAssist.HelperText="Search Role">
+                    <ComboBoxItem IsSelected="True">Cashier</ComboBoxItem>
+                    <ComboBoxItem IsSelected="True">Owner</ComboBoxItem>
+                    <ComboBoxItem IsSelected="True">Customer Service</ComboBoxItem>
+                </ComboBox>
+                
+
+            </StackPanel>
+            <WrapPanel Grid.Row="1" Grid.ColumnSpan="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,-53">
+                <Button  
+                x:Name="Submit"
+                IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolToVisConverter}}"
+                materialDesign:ButtonProgressAssist.IsIndicatorVisible="{Binding IsLoading}"
+                materialDesign:ButtonProgressAssist.Value="-1"
+                materialDesign:ButtonProgressAssist.IsIndeterminate="True"
+                Click="Submit_Click"
+                IsDefault="True"  MinWidth="60" Margin="0,0,10,0" Content="_Simpan"/>
+                <Button
+                IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolToVisConverter}}"
+                materialDesign:ButtonProgressAssist.IsIndicatorVisible="{Binding IsLoading}"
+                materialDesign:ButtonProgressAssist.Value="-1"
+                materialDesign:ButtonProgressAssist.IsIndeterminate="True"
+                Style="{StaticResource MaterialDesignRaisedAccentButton}" IsCancel="True" MinWidth="60" Content="_Cancel"/>
+
+            </WrapPanel>
+
+
+        </Grid>
+    </Border>
+</Window>
