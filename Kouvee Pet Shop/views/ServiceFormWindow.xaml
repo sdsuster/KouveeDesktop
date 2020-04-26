@@ -13,7 +13,7 @@
         Background="#FF303030"
         ResizeMode="NoResize"
         FontFamily="{DynamicResource MaterialDesignFont}"
-        Title="Form Jenis Hewan" Height="163.32" Width="400">
+        Title="Form Layanan" Height="163.32" Width="400">
     <Border BorderBrush="{StaticResource MaterialDesignBodyLight}" BorderThickness="1" CornerRadius="6">
         <Grid Margin="24 24 24 0">
 
