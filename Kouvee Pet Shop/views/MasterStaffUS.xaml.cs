@@ -66,19 +66,19 @@ namespace Kouvee_Pet_Shop.views
 
         }
 
-       //private void OnEdit(object sender, MouseButtonEventArgs e)
-        //{
-        //    Member member = (Member)((FrameworkElement)e.Source).DataContext;
-        //
-        //    MemberFormWindow mainWindow = new AnimalFormWindow(animal, ViewModel.MessageQueue);
-        //    if (mainWindow.ShowDialog() == true)
-        //    {
-        //        //mainWindow.Close();
-        //        ViewModel.MessageQueue.Enqueue("Berhasil Mengubah Item");
-        //        LoadAsync();
-        //    }
+        private void OnEdit(object sender, MouseButtonEventArgs e)
+        {
+            Staff staff = (Staff)((FrameworkElement)e.Source).DataContext;
 
-        //}
+            StaffFormWindow mainwindow = new StaffFormWindow(staff, ViewModel.MessageQueue);
+            if (mainwindow.ShowDialog() == true)
+            {
+                //mainwindow.close();
+                ViewModel.MessageQueue.Enqueue("Berhasil Mengubah Item");
+                LoadAsync();
+            }
+
+        }
         private void OnDelete(object sender, MouseButtonEventArgs e)
         {
             Staff staff = (Staff)((FrameworkElement)e.Source).DataContext;

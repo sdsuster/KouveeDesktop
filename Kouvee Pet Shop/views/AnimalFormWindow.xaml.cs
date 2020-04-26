@@ -82,7 +82,7 @@ namespace Kouvee_Pet_Shop.views
             if (res != null)
             {
                 ViewModel.AnimalTypes = res.data;
-                if (editMode)
+                if (editMode && ViewModel.Obj.type != null)
                 {
                     foreach (AnimalType s in res.data)
                     {
@@ -97,7 +97,7 @@ namespace Kouvee_Pet_Shop.views
             if (res != null)
             {
                 ViewModel.AnimalSizes = ress.data;
-                if (editMode)
+                if (editMode && ViewModel.Obj.size != null)
                 {
                     foreach (AnimalSize s in ress.data)
                     {
@@ -147,6 +147,7 @@ namespace Kouvee_Pet_Shop.views
         private void setBirthDate(Nullable<DateTime> dateTime)
         {
             BirthDate.SelectedDate = dateTime;
+            BirthDate.Text = ViewModel.Obj.birthDate.ToString();
         }
         private async Task SubmitAsync()
         {
