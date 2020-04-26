@@ -182,6 +182,7 @@
     </Compile>
     <Compile Include="views\AddProductProcurementDialog.xaml.cs">
       <DependentUpon>AddProductProcurementDialog.xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\ProductTransactionUS.xaml.cs">
       <DependentUpon>ProductTransactionUS.xaml</DependentUpon>
     </Compile>
@@ -263,6 +264,9 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="views\AddProductProcurementTotalItemDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="views\ProductTransactionUS.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
