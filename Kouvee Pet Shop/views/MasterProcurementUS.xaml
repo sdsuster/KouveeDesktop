@@ -13,6 +13,7 @@
         <utils:InverseStringIsEmptyVisibilityConverter x:Key="InverseSV"/>
         <utils:StringIsEmptyVisibilityConverter x:Key="StringVisibility"/>
         <utils:ConvertToFullPathImage x:Key="ServerIMG"/>
+        <utils:InverseBoolConverter x:Key="InverseBoolConverter"/>
     </UserControl.Resources>
     <Grid>
         <ProgressBar
@@ -76,7 +77,7 @@
                 <materialDesign:DataGridTextColumn
                     Binding="{Binding total, StringFormat={}{0:C0}.00, ConverterCulture=id}"
                     Width="*"
-                    Header="Harga">
+                    Header="Harga (Saat Transaksi)">
                     <DataGridTextColumn.ElementStyle>
                         <Style TargetType="TextBlock">
                             <Setter Property="VerticalAlignment" Value="Center" />
@@ -175,10 +176,12 @@
                                         Kind="Eye" />
                                 </TextBlock>
                                 <TextBlock
+                                    Name="Done"
                                     Visibility="{Binding noPO, Converter={StaticResource StringIsEmptyVisibilityConverter}}"
+                                    IsEnabled="{Binding done, Converter={StaticResource InverseBoolConverter}}"
                                     Cursor="Hand"
                                     Margin="4 0"
-                                    MouseLeftButtonUp="OnEdit">
+                                    MouseLeftButtonUp="Done_MouseLeftButtonUp">
                                     
                                     <materialDesign:PackIcon
                                     Padding="4"

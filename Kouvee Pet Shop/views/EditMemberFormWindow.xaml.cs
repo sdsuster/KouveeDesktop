@@ -76,7 +76,7 @@ namespace Kouvee_Pet_Shop.views
 
         private void Submit_Click(object sender, RoutedEventArgs e)
         {
-            string[] Roles = { "Chasier", "Owner", "Customer Service" };
+            string[] Roles = { "Cashier", "Owner", "Customer Service" };
             if (RoleComboBox.SelectedItem == null)
             {
                 MessageBox.Show("Role tidak boleh kosong");
@@ -89,13 +89,8 @@ namespace Kouvee_Pet_Shop.views
             ViewModel.IsLoading = true;
             if (editMode)
             {
-                string[] roles = { "Chasier", "Owner", "Customer Service" };
-                BaseResponse<User> role = await Presenter.Update(ViewModel.Obj.id, new UserRequest()
-                {
-                    role = ViewModel.Obj.role == null ? 0 : ViewModel.Obj.role.id,
-
-                }
-                );
+                string[] roles = { "Cashier", "Owner", "Customer Service" };
+                var role = await Presenter.SetRole(ViewModel.Obj.id, ViewModel.SelectedRole);
                 if (role != null)
                 {
                     this.DialogResult = true;
@@ -122,13 +117,15 @@ namespace Kouvee_Pet_Shop.views
 
         private User obj;
 
-        private List<Role> roles;
+        private string[] roles = { "Cashier", "Owner", "Customer Service" };
+        private string selectedRole = "";
 
         private Boolean isLoading = false;
 
 
         public User Obj { get => obj; set { obj = value; Onpropertychanged(); } }
-        public List<Role> Roles { get => roles; set { roles = value; Onpropertychanged(); } }
+        public string[] Roles { get => roles; set { roles = value; Onpropertychanged(); } }
+        public string SelectedRole { get => selectedRole; set { selectedRole = value; Onpropertychanged(); } }
         public Boolean IsLoading { get => isLoading; set { isLoading = value; Onpropertychanged(); } }
         
         protected void Onpropertychanged([CallerMemberName] string name = null)

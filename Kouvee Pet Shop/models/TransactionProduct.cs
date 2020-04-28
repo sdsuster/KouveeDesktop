@@ -8,62 +8,58 @@ using Newtonsoft.Json;
 
 namespace Kouvee_Pet_Shop.models
 {
-    public class TransactionProduct : BaseEntity, IDataErrorInfo
+    public class Transaction : BaseEntity
     {
-        public String name { get; set; }
-        public Double price { get; set; }
-        public int totalSold { get; set; }
-        public int stock{ get; set; }
-        public String unit { get; set; }
-        public int minimum { get; set; }
-        public Supplier supplier { get; set; }
-        [JsonConverter(typeof(MicrosecondEpochConverter))]
-        public string this[string columnName]
-        {
-            get
-            {
-                if (columnName == "name")
-                {
-                    // Validate property and return a string if there is an error
-                    if (string.IsNullOrEmpty(name))
-                        return "Name tidak boleh kosong";
-                }
-                else if (columnName == "price")
-                {
-                    // Validate property and return a string if there is an error
-                    //if (type == null)
-                    //    return "Jenis hewan tidak boleh kosong";
-                }
-                else if (columnName == "stock")
-                {
-                    // Validate property and return a string if there is an error
-                    //if (size == null)
-                    //    return "Ukuran hewan tidak boleh kosong";
-                }
-                else if (columnName == "unit")
-                {
-                    // Validate property and return a string if there is an error
-                    // Optional
-                    if (unit == null)
-                        return "Pemilik hewan tidak boleh kosong";
-                }
-                else if (columnName == "supplier")
-                {
-                    // Validate property and return a string if there is an error
-                    //if (supplier == null)
-                    //    return "Jenis hewan tidak boleh kosong";
-                }
 
-                // If there's no error, null gets returned
-                return null;
+        public double totalDiscount { get; set; }
+
+        public double totalPayment { get; set; }
+
+        public String no { get; set; }
+
+        public String name { get; set; }
+
+        public String address { get; set; }
+
+        public String telp { get; set; }
+        [JsonConverter(typeof(MicrosecondEpochConverter))]
+        public Nullable<DateTime> birthDate { get; set; }
+
+        public Animal animal { get; set; }
+
+        public User member { get; set; }
+
+        public User cashier { get; set; }
+
+        public User customerService { get; set; }
+        public double total { get; set; }
+
+
+    }
+    public class ProductTransaction : Transaction
+    {
+
+        public List<DetailProductTransaction> detailProductTransactionList { get; set; }
+        public void CalcSubtotal()
+        {
+            foreach (DetailProductTransaction detail in detailProductTransactionList)
+            {
+                detail.subTotal = detail.totalItem * detail.product.price;
             }
         }
 
+    }
+    public class DetailProductTransaction : BaseEntity
+    {
 
-        public string Error
-        {
-            get { return null; }
-        }
+        public long totalItem { get; set; }
+
+        public double subTotal { get; set; }
+
+        public ProductTransaction productTransaction { get; set; }
+
+        public Product product { get; set; }
+
     }
     public class TransactionProductRequest
     {

@@ -79,6 +79,19 @@ namespace Kouvee_Pet_Shop.views
             }
 
         }
+        private void OnRole(object sender, MouseButtonEventArgs e)
+        {
+            Staff user = (Staff)((FrameworkElement)e.Source).DataContext;
+
+            EditStaffFormWindow mainWindow = new EditStaffFormWindow(user, ViewModel.MessageQueue);
+            if (mainWindow.ShowDialog() == true)
+            {
+                mainWindow.Close();
+                ViewModel.MessageQueue.Enqueue("Berhasil Mengubah Role");
+                LoadAsync();
+            }
+
+        }
         private void OnDelete(object sender, MouseButtonEventArgs e)
         {
             Staff staff = (Staff)((FrameworkElement)e.Source).DataContext;

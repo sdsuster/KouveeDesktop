@@ -161,6 +161,8 @@
                 Orientation="Horizontal"
                 VerticalAlignment="Bottom"
                 HorizontalAlignment="Right">
+                <TextBlock VerticalAlignment="Center" FontSize="16" Text="Total: "/>
+                <TextBlock VerticalAlignment="Center" Margin="8 0" FontSize="16" FontWeight="Bold" Foreground="Red" Text="{Binding Total, StringFormat={}{0:C0}.00, ConverterCulture=id}"/>
                 <Button  
                 Name="AddItem"
                 materialDesign:ButtonProgressAssist.IsIndicatorVisible="{Binding IsLoading}"

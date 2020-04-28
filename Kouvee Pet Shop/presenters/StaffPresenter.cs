@@ -32,7 +32,7 @@ namespace Kouvee_Pet_Shop.presenters
 
         public async Task<BaseResponse<List<Staff>>> LoadData(string keyword)
         {
-            return (keyword != null && !keyword.Equals("")) ? await Staff.Search(keyword) : await Staff.All();
+            return (keyword != null && !keyword.Equals("")) ? await Staff.All(keyword) : await Staff.All();
         }
 
         public void Start()

@@ -180,7 +180,7 @@
                                     Padding="4"
                                     Height="18"
                                     Width="18" 
-                                    Kind="AccountAdd" />
+                                    Kind="ArrowUp" />
                                 </TextBlock>
                                 <TextBlock
                                      Cursor="Hand"

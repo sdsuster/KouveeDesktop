@@ -71,6 +71,7 @@ namespace Kouvee_Pet_Shop.views
 
                 ViewModel.List = response.data;
                 ViewModel.IsLoading = false;
+                Table.Items.Refresh();
             }
 
         }
@@ -114,7 +115,7 @@ namespace Kouvee_Pet_Shop.views
         {
 
             ViewModel.IsLoading = true;
-            var obj = Presenter.Delete(procurement.id);
+            var obj = await Presenter.Delete(procurement.id);
             if (obj != null)
             {
                 ViewModel.List.Remove(procurement);
@@ -127,6 +128,38 @@ namespace Kouvee_Pet_Shop.views
                 ViewModel.MessageQueue.Enqueue("Gagal Menghapus Item");
             }
             ViewModel.IsLoading = false;
+        }
+        private async Task setDoneAsync(Procurement procurement)
+        {
+
+            ViewModel.IsLoading = true;
+            var obj = await Presenter.SetDone(procurement.id);
+            if (obj != null)
+            {
+                LoadAsync();
+                ViewModel.MessageQueue.Enqueue("Berhasil Mengubah Item");
+
+            }
+            else
+            {
+                ViewModel.MessageQueue.Enqueue("Gagal Mengubah Item");
+                ViewModel.IsLoading = false;
+            }
+        }
+
+        private void Done_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            Procurement procurement = (Procurement)((FrameworkElement)e.Source).DataContext;
+            MessageBoxResult result = MessageBox.Show(String.Format("Apakah Anda yakin pemesanan telah datang? No PO: {0}", procurement.noPO),
+                    "Konfirmasi",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question,
+                    MessageBoxResult.No); ;
+            if (result == MessageBoxResult.Yes)
+            {
+                setDoneAsync(procurement);
+            }
+
         }
     }
     public class MasterProcurementViewModel : INotifyPropertyChanged

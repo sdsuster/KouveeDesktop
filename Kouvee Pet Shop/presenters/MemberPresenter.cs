@@ -31,11 +31,12 @@ namespace Kouvee_Pet_Shop.presenters
             return await User.Get(Id);
         }
 
-        public async Task<BaseResponse<List<Role>>> LoadRole(long id, String role)
-        {
-            return await User.All(id, role);
-        }
 
+
+        public async Task<BaseResponse<User>> SetRole(long id, string role)
+        {
+            return await User.SetRole(id, role);
+        }
         public async Task<BaseResponse<List<User>>> LoadMember()
         {
             return await User.All();
@@ -43,7 +44,7 @@ namespace Kouvee_Pet_Shop.presenters
 
         public async Task<BaseResponse<List<User>>> LoadData(string keyword)
         {
-            return (keyword != null && !keyword.Equals("")) ? await User.Search(keyword) : await User.All();
+            return (keyword != null && !keyword.Equals("")) ? await User.All(keyword) : await User.All();
         }
 
         public void Start()

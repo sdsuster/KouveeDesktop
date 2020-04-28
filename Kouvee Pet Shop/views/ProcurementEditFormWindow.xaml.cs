@@ -97,13 +97,21 @@ namespace Kouvee_Pet_Shop.views
                 {
                     Submit.IsEnabled = true;
                 }
+
                 if (res.data.noPO == null || res.data.noPO == "")
                 {
                     AddItem.IsEnabled = true;
+                    ViewModel.total = res.data.total;
+                    
                 }
                 else
                 {
                     AddItem.IsEnabled = false;
+                    ViewModel.Total = 0;
+                    foreach (DetailProcurement detailProcurement in ViewModel.Obj.detailProcurementList)
+                    {
+                        ViewModel.Total += detailProcurement.subTotal;
+                    }
                 }
             }
         }
@@ -233,7 +241,7 @@ namespace Kouvee_Pet_Shop.views
             }
             else
             {
-                MessageQueue.Enqueue("Gagal Menambah Item");
+                MessageQueue.Enqueue("Gagal Menghapus Item");
                 ViewModel.IsLoading = false;
             }
         }
@@ -250,11 +258,14 @@ namespace Kouvee_Pet_Shop.views
 
         private Boolean isLoading = false;
         public List<DetailProcurement> detailList;
+        public double total;
+
 
 
         public Procurement Obj { get => obj; set { obj = value; Onpropertychanged(); } }
         public List<Supplier> Suppliers { get => suppliers; set { suppliers = value; Onpropertychanged(); } }
         public List<DetailProcurement> DetailList { get => detailList; set { detailList = value; Onpropertychanged(); } }
+        public double Total { get => total; set { total = value; Onpropertychanged(); } }
         public Boolean IsLoading { get => isLoading; set { isLoading = value; Onpropertychanged(); } }
 
         protected void Onpropertychanged([CallerMemberName] string name = null)

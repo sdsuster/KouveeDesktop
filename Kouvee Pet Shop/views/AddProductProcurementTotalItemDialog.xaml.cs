@@ -84,7 +84,7 @@ namespace Kouvee_Pet_Shop.views
                 System.Windows.MessageBox.Show("Total item tidak valid");
                 return;
             }
-            else if(ViewModel.TotalItem == 0)
+            else if(ViewModel.TotalItem <= 0)
             {
                 System.Windows.MessageBox.Show("Total item tidak boleh 0");
                 return;

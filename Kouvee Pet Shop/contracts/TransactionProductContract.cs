@@ -13,9 +13,14 @@ namespace Kouvee_Pet_Shop.contracts
 
         }
 
-        public interface Presenter : IMasterPresenter<TransactionProduct, TransactionProductRequest>
+        public interface Presenter : IMasterPresenter<ProductTransaction, TransactionProductRequest>
         {
             Task<BaseResponse<List<Supplier>>> LoadSupplier();
+            Task<BaseResponse<List<Animal>>> LoadAnimal();
+
+            Task<BaseResponse<ProductCart>> SaveAnimal(Animal animal);
+            Task<BaseResponse<ProductCart>> SaveNonCustomer(User user);
+
         }
     }
 

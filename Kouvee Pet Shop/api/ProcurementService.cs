@@ -27,6 +27,22 @@ namespace Kouvee_Pet_Shop.api
             }
             return res;
         }
+        public async Task<BaseResponse<Procurement>> SetDone(long id)
+        {
+            BaseResponse<Procurement> res = null;
+
+            HttpResponseMessage response = await httpClient.PutAsJsonAsync<Procurement>($"{path}/done/{id}", null);
+
+            if (response.IsSuccessStatusCode)
+            {
+                res = await response.Content.ReadAsAsync<BaseResponse<Procurement>>();
+            }
+            else
+            {
+                Console.WriteLine(response.ToString());
+            }
+            return res;
+        }
 
     }
 }

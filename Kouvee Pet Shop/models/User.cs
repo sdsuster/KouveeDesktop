@@ -26,6 +26,8 @@ namespace Kouvee_Pet_Shop.models
         public String telephone { get; set; }
 
         public Boolean verified { get; set; }
+        [JsonConverter(typeof(MicrosecondEpochConverter))]
+        public Nullable<DateTime> birthDate { get; set; }
 
         [JsonConverter(typeof(MicrosecondEpochConverter))]
         public Nullable<DateTime> deletedAt { get; set; }

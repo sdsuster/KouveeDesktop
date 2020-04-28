@@ -27,20 +27,15 @@
                 <ComboBox
                     x:Name="RoleComboBox"
                     materialDesign:HintAssist.Hint="Role"
-                    DisplayMemberPath="role"
-                    SelectedValuePath="role"
                     materialDesign:TextFieldAssist.HasClearButton="True"
-                    SelectedIndex="{Binding Obj.role}"
+                    SelectedItem="{Binding SelectedRole}"
                     ItemsSource="{Binding Roles}"
-                    IsEditable="True"
+                    IsEditable="False"
                      
                     Style="{StaticResource MaterialDesignFloatingHintComboBox}"
                     Padding="0 12"
                     Margin="28,12,31,4"
                     materialDesign:HintAssist.HelperText="Search Role">
-                    <ComboBoxItem IsSelected="True">Cashier</ComboBoxItem>
-                    <ComboBoxItem IsSelected="True">Owner</ComboBoxItem>
-                    <ComboBoxItem IsSelected="True">Customer Service</ComboBoxItem>
                 </ComboBox>
                 
 

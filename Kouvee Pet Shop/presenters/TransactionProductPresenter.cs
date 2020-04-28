@@ -15,30 +15,46 @@ namespace Kouvee_Pet_Shop.presenters
         private TransactionProductService Service = new TransactionProductService(
             );
         private FileService FileService = new FileService();
+        private ProductCartService ProductCartService= new ProductCartService();
         private SupplierService SupplierService = new SupplierService();
+        private AnimalService AnimalService = new AnimalService();
         private TransactionProductContract.View View;
         public TransactionProductPresenter(TransactionProductContract.View view)
         {
             this.View = view;
+            if(this.View == null)
+            {
+                return;
+            }
             view.SetPresenter(this);
         }
 
-        public async Task<BaseResponse<TransactionProduct>> Delete(long Id)
+        public async Task<BaseResponse<ProductTransaction>> Delete(long Id)
         {
             return await Service.Delete(Id);
         }
 
-        public async Task<BaseResponse<TransactionProduct>> Get(long Id)
+        public async Task<BaseResponse<ProductTransaction>> Get(long Id)
         {
             return await Service.Get(Id);
         }
+        public async Task<BaseResponse<ProductCart>> GetCart()
+        {
+            return await ProductCartService.GetCart();
+        }
+
 
         public async Task<BaseResponse<List<Supplier>>> LoadSupplier()
         {
             return await SupplierService.All();
         }
+        public async Task<BaseResponse<List<Animal>>> LoadAnimal()
+        {
+            return await AnimalService.All();
+        }
 
-        public async Task<BaseResponse<List<TransactionProduct>>> LoadData(string keyword)
+
+        public async Task<BaseResponse<List<ProductTransaction>>> LoadData(string keyword)
         {
             return (keyword != null && !keyword.Equals("")) ? await Service.Search(keyword) : await Service.All();
         }
@@ -48,14 +64,42 @@ namespace Kouvee_Pet_Shop.presenters
 
         }
 
-        public async Task<BaseResponse<TransactionProduct>> Store(TransactionProductRequest req)
+        public async Task<BaseResponse<ProductTransaction>> Store(TransactionProductRequest req)
         {
             return await Service.Post(req);
         }
 
-        public async Task<BaseResponse<TransactionProduct>> Update(long Id, TransactionProductRequest req)
+        public async Task<BaseResponse<ProductTransaction>> Update(long Id, TransactionProductRequest req)
         {
             return await Service.Update(Id, req);
         }
+
+        public async Task<BaseResponse<ProductCart>> SaveAnimal(Animal animal)
+        {
+            return await ProductCartService.SaveAnimal(animal.id);
+        }
+
+        public async Task<BaseResponse<ProductCart>> SaveNonCustomer(User user)
+        {
+            return await ProductCartService.SaveNonCustomer(user);
+        }
+        public async Task<BaseResponse<ProductCart>> AddProduct(long id, long total)
+        {
+            return await ProductCartService.AddProduct(id, total);
+        }
+
+        public async Task<BaseResponse<ProductCart>> EditProduct(long id, long total)
+        {
+            return await ProductCartService.EditProduct(id, total);
+        }
+        public async Task<BaseResponse<ProductCart>> DeleteProduct(long id)
+        {
+            return await ProductCartService.DeleteProduct(id);
+        }
+        public async Task<BaseResponse<ProductTransaction>> Confirm()
+        {
+            return await ProductCartService.ToTransaction();
+        }
+
     }
 }

@@ -109,6 +109,7 @@
     <Compile Include="api\AnimalSizeService.cs" />
     <Compile Include="api\DetailProcurementService.cs" />
     <Compile Include="api\AnimalTypeService.cs" />
+    <Compile Include="api\ProductCartService.cs" />
     <Compile Include="api\ReportService.cs" />
     <Compile Include="api\ProcurementService.cs" />
     <Compile Include="api\FileService.cs" />
@@ -139,6 +140,7 @@
     <Compile Include="models\DetailProcurement.cs" />
     <Compile Include="models\Procurement.cs" />
     <Compile Include="models\Password.cs" />
+    <Compile Include="models\ProductCart.cs" />
     <Compile Include="models\TransactionProduct.cs" />
     <Compile Include="models\Product.cs" />
     <Compile Include="models\Service.cs" />
@@ -157,25 +159,44 @@
     <Compile Include="presenters\StaffPresenter.cs" />
     <Compile Include="presenters\SupplierPresenter.cs" />
     <Compile Include="utils\Converter.cs" />
+    <Compile Include="utils\ZeroNumberToBool.cs" />
+    <Compile Include="utils\InverseNullableVisibilityConverter.cs" />
+    <Compile Include="utils\TotalPaymentToStatusTransaction.cs" />
     <Compile Include="utils\ConvertToFullPathImage.cs" />
     <Compile Include="utils\Formatting.cs" />
+    <Compile Include="utils\InverseBoolConverter.cs" />
     <Compile Include="utils\ProcurementSubtotalConverter.cs" />
     <Compile Include="utils\StringIsEmptyVisibilityConverter.cs" />
     <Compile Include="utils\InverseStringIsEmptyVisibilityConverter.cs" />
     <Compile Include="utils\IOnAction.cs" />
     <Compile Include="utils\RangeValidator.cs" />
     <Compile Include="utils\RequiredValidationRule.cs" />
+    <Compile Include="views\AddProductTransactionTotalItemDialog.xaml.cs">
+      <DependentUpon>AddProductTransactionTotalItemDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\AddProductTransactionDialog.xaml.cs">
+      <DependentUpon>AddProductTransactionDialog.xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\AddServicePriceFormWindow.xaml.cs">
       <DependentUpon>AddServicePriceFormWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="views\AddProductProcurementTotalItemDialog.xaml.cs">
       <DependentUpon>AddProductProcurementTotalItemDialog.xaml</DependentUpon>
     </Compile>
+    <Compile Include="views\EditStaffFormWindow .xaml.cs">
+      <DependentUpon>EditStaffFormWindow .xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\MasterProcurementUS.xaml.cs">
       <DependentUpon>MasterProcurementUS.xaml</DependentUpon>
     </Compile>
     <Compile Include="views\EditMemberFormWindow.xaml.cs">
       <DependentUpon>EditMemberFormWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\ProductTransactionCartWindow.xaml.cs">
+      <DependentUpon>ProductTransactionCartWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\ProductTransactionEditFormWindow.xaml.cs">
+      <DependentUpon>ProductTransactionEditFormWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="views\ProcurementEditFormWindow.xaml.cs">
       <DependentUpon>ProcurementEditFormWindow.xaml</DependentUpon>
@@ -259,11 +280,31 @@
     <Compile Include="views\SupplierFormWindow.xaml.cs">
       <DependentUpon>SupplierFormWindow.xaml</DependentUpon>
     </Compile>
+    <Page Include="views\AddProductTransactionTotalItemDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\AddProductTransactionDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="views\AddServicePriceFormWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
     <Page Include="views\AddProductProcurementTotalItemDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\EditStaffFormWindow .xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\ProductTransactionCartWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\ProductTransactionEditFormWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -292,10 +333,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="views\AddProductProcurementDialog.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="views\ServicePriceFormWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

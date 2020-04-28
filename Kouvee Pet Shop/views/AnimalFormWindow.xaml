@@ -87,7 +87,7 @@
                 <DatePicker
                     Name="BirthDate"
                     Margin="4"
-                    Style="{StaticResource MaterialDesignFloatingHintDatePicker}"
+                    Style="{StaticResource MaterialDesignOutlinedDatePicker}"
                     VerticalAlignment="Top"
                     SelectedDateFormat="Long"
                     MaxWidth="400"

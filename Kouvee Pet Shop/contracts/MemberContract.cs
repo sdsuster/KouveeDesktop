@@ -15,7 +15,7 @@ namespace Kouvee_Pet_Shop.contracts
 
         public interface Presenter : IMasterPresenter<User, UserRequest>
         {
-            Task<BaseResponse<List<Role>>> LoadRole(long id, String role);
+            Task<BaseResponse<User>> SetRole(long id, String role);
         }
 
 
