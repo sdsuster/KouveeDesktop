@@ -10,7 +10,6 @@ namespace Kouvee_Pet_Shop.models
 {
     public class ProductCart : BaseEntity
     {
-        public long id { get; set; }
 
         public List<DetailProductCart> productCarts { get; set; }
 
@@ -34,8 +33,9 @@ namespace Kouvee_Pet_Shop.models
 
         }
     }
-    public class DetailProductCart : BaseEntity
+    public class DetailProductCart
     {
+        public long? id { get; set; }
 
         public long totalItem { get; set; }
         public double subTotal { get; set; }
