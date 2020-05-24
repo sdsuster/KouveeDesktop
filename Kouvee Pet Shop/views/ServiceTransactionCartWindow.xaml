@@ -1,0 +1,288 @@
+﻿<Window x:Class="Kouvee_Pet_Shop.views.ServiceTransactionCartWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Kouvee_Pet_Shop.views"
+        xmlns:utils="clr-namespace:Kouvee_Pet_Shop.utils"
+        mc:Ignorable="d"
+        WindowStyle="None"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        WindowStartupLocation="CenterScreen"
+        Foreground="{DynamicResource MaterialDesignBody}"
+        Background="#FF303030"
+        ResizeMode="NoResize"
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        Title="Form Produk" Height="630.232" Width="1426.181">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+        <utils:InverseNullableToBoolConverter x:Key="INullToVis"/>
+        <utils:ConvertToFullPathImage x:Key="ServerIMG"/>
+        <utils:ProcurementSubtotalConverter x:Key="ProcurementSubtotal"/>
+    </Window.Resources>
+    <Border BorderBrush="{StaticResource MaterialDesignBodyLight}" BorderThickness="1" CornerRadius="6">
+        <Grid Margin="24 24 24 24">
+
+            <StackPanel
+                HorizontalAlignment="Left"
+                Width="260">
+                <TextBlock Margin="0 0 0 20" Text="Data Pembeli"/>
+                <ComboBox
+                    Name="AnimalComboBox"
+                    materialDesign:HintAssist.Hint="Hewan"
+                    DisplayMemberPath="name"
+                    SelectedValuePath="name"
+                    materialDesign:TextFieldAssist.HasClearButton="True"
+                    SelectedItem="{Binding Obj.animal, Mode=TwoWay}"
+                    ItemsSource="{Binding Animals}"
+                    SelectionChanged="AnimalComboBox_SelectionChanged" 
+                    IsEditable="True"
+                    Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                    Padding="0 12"
+                    Margin="4 12 4 4"
+                    materialDesign:HintAssist.HelperText="Cari hewan">
+                </ComboBox>
+
+                <StackPanel
+                    Visibility="{Binding Obj.animal, Converter={StaticResource NullableToVisibilityConverter}}">
+                    <TextBox
+                        Name="Name"
+                        IsEnabled="{Binding Obj.animal.user, Converter={StaticResource INullToVis}}"
+                    Margin="0 12"
+                    Style="{StaticResource MaterialDesignOutlinedTextFieldTextBox}"
+                    AcceptsReturn="True"
+                    TextWrapping="Wrap"
+                    MaxLength="20"
+                    MaxWidth="400"
+                    materialDesign:HintAssist.Hint="Nama Pembeli">
+                        <TextBox.Text>
+                            <Binding
+                          Path="Obj.name"
+                          UpdateSourceTrigger="PropertyChanged"
+                                Mode="TwoWay">
+                                <Binding.ValidationRules>
+                                    <utils:RequiredValidationRule
+                                    ValidatesOnTargetUpdated="True"/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
+
+                    <TextBox
+                        Name="Telephone"
+                        IsEnabled="{Binding Obj.animal.user, Converter={StaticResource INullToVis}}"
+                    Margin="0 12"
+                    Style="{StaticResource MaterialDesignOutlinedTextFieldTextBox}"
+                    AcceptsReturn="True"
+                    TextWrapping="Wrap"
+                    MaxLength="20"
+                    MaxWidth="400"
+                    materialDesign:HintAssist.Hint="Telepon Pembeli">
+                        <TextBox.Text>
+                            <Binding
+                          Path="Obj.telephone"
+                          UpdateSourceTrigger="PropertyChanged"
+                                Mode="TwoWay">
+                                <Binding.ValidationRules>
+                                    <utils:RequiredValidationRule
+                                    ValidatesOnTargetUpdated="True"/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
+                    <TextBox
+                        Name="Address"
+                        IsEnabled="{Binding Obj.animal.user, Converter={StaticResource INullToVis}}"
+                    Margin="0 12"
+                    Style="{StaticResource MaterialDesignOutlinedTextFieldTextBox}"
+                    AcceptsReturn="True"
+                    TextWrapping="Wrap"
+                    MaxLength="20"
+                    MaxWidth="400"
+                    materialDesign:HintAssist.Hint="Alamat Pembeli">
+                        <TextBox.Text>
+                            <Binding
+                          Path="Obj.address"
+                                Mode="TwoWay">
+                                <Binding.ValidationRules>
+                                    <utils:RequiredValidationRule
+                                    ValidatesOnTargetUpdated="True"/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
+                    <DatePicker
+                        IsEnabled="{Binding Obj.animal.user, Converter={StaticResource INullToVis}}"
+                    Name="BirthDate"
+                    Margin="0 12"
+                    SelectedDate="{Binding Obj.birthDate, Mode=TwoWay}"
+                    Style="{StaticResource MaterialDesignOutlinedDatePicker}"
+                    VerticalAlignment="Top"
+                    SelectedDateFormat="Long"
+                    MaxWidth="400"
+                    materialDesign:HintAssist.Hint="Tanggal Lahir" 
+                    />
+                    <Button  
+                    Name="SaveCustomer"
+                    materialDesign:ButtonProgressAssist.IsIndicatorVisible="{Binding IsLoading}"
+                    materialDesign:ButtonProgressAssist.Value="-1"
+                    materialDesign:ButtonProgressAssist.IsIndeterminate="True"
+                    Click="SaveCustomer_Click"
+                    IsDefault="True"  MinWidth="60" Margin="0,0,0,0">_Simpan</Button>
+                </StackPanel>
+            </StackPanel>
+            <Grid Margin="280 0 0 40">
+                <StackPanel Orientation="Horizontal" >
+                    <TextBlock Text="Daftar Produk "/>
+                </StackPanel>
+                <Grid Margin="0 22">
+                    <ProgressBar
+            
+                    VerticalAlignment="Top"
+                    Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}"
+                    IsIndeterminate="True"
+                    Height="3px" />
+                    <DataGrid
+                    Margin="0,8,0,0"
+                    ItemsSource="{Binding Obj.serviceCarts}"
+                    CanUserSortColumns="True"
+                    CanUserAddRows="False"
+                    Name="Table"
+                    IsReadOnly="True"
+                    AutoGenerateColumns="False"
+                    materialDesign:DataGridAssist.CellPadding="13 8 8 8"
+                    materialDesign:DataGridAssist.ColumnHeaderPadding="8">
+
+
+                        <DataGrid.Columns>
+                            
+
+                            <materialDesign:DataGridTextColumn
+                            Binding="{Binding service.name}"
+                            Width="*"
+                            Header="Nama">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </materialDesign:DataGridTextColumn>
+                            <materialDesign:DataGridTextColumn
+                            Binding="{Binding animalType.name}"
+                            Width="*"
+                            Header="Jenis Hewan">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </materialDesign:DataGridTextColumn>
+                            <materialDesign:DataGridTextColumn
+                            Binding="{Binding animalSize.name}"
+                            Width="*"
+                            Header="Ukuran Hewan">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </materialDesign:DataGridTextColumn>
+
+                            <materialDesign:DataGridTextColumn
+                            Binding="{Binding servicePrice.price, StringFormat={}{0:C0}.00, ConverterCulture=id}"
+                            Width="*"
+                                
+                            Header="Harga">
+
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </materialDesign:DataGridTextColumn>
+                           
+
+                            <DataGridTemplateColumn
+                            Width="*"
+                            Header="Aksi">
+                                <DataGridTemplateColumn.HeaderStyle>
+                                    <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource MaterialDesignDataGridColumnHeader}">
+                                        <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                    </Style>
+                                </DataGridTemplateColumn.HeaderStyle>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel VerticalAlignment="Center" Orientation="Horizontal" HorizontalAlignment="Center" Margin="8">
+                                            <TextBlock
+                                                x:Name="Edit"
+                                     Cursor="Hand"
+                                    Margin="4 0"
+                                    MouseLeftButtonUp="Edit_MouseLeftButtonUp">
+                                    <materialDesign:PackIcon
+                                    
+                                    Padding="4"
+                                    Height="18"
+                                    Width="18" 
+                                    Kind="Pen" />
+                                            </TextBlock>
+                                            <TextBlock
+                                                x:Name="Delete"
+                                     Cursor="Hand"
+                                    Margin="4 0"
+                                    MouseLeftButtonUp="Delete_MouseLeftButtonUp">
+                                    <materialDesign:PackIcon
+                                    
+                                    Padding="4"
+                                    Height="18"
+                                    Width="18" 
+                                    Kind="Bin" />
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                </Grid>
+
+                <!--<TextBlock Margin="4" Text="Belum ada item" Visibility="{Binding Obj.detailProcurementList, Converter={StaticResource NullableToVisibilityConverter}, ElementName=dgProjects}" />-->
+
+            </Grid>
+            <StackPanel
+                Orientation="Horizontal"
+                VerticalAlignment="Bottom"
+                HorizontalAlignment="Right">
+                <TextBlock VerticalAlignment="Center" FontSize="16" Text="Total: "/>
+                <TextBlock VerticalAlignment="Center" Margin="8 0" FontSize="16" FontWeight="Bold" Foreground="Red" Text="{Binding Total, StringFormat={}{0:C0}.00, ConverterCulture=id}"/>
+
+                <Button  
+                Name="AddItem"
+                materialDesign:ButtonProgressAssist.IsIndicatorVisible="{Binding IsLoading}"
+                materialDesign:ButtonProgressAssist.Value="-1"
+                materialDesign:ButtonProgressAssist.IsIndeterminate="True"
+                Click="AddItem_Click"
+                IsDefault="True"  MinWidth="60" Margin="0,0,10,0" Background="#FFEC6868" BorderBrush="#FFEC6868">_Tambah Produk</Button>
+                <Button  
+                Name="Submit"
+                materialDesign:ButtonProgressAssist.IsIndicatorVisible="{Binding IsLoading}"
+                materialDesign:ButtonProgressAssist.Value="-1"
+                materialDesign:ButtonProgressAssist.IsIndeterminate="True"
+                IsEnabled="False"
+                Click="Submit_Click"
+                IsDefault="True"  MinWidth="60" Margin="0,0,10,0">_Pesan</Button>
+                <Button
+                    Name="Close"
+                Click="Close_Click"
+                IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolToVisConverter}}"
+                materialDesign:ButtonProgressAssist.IsIndicatorVisible="{Binding IsLoading}"
+                materialDesign:ButtonProgressAssist.Value="-1"
+                materialDesign:ButtonProgressAssist.IsIndeterminate="True"
+                Style="{StaticResource MaterialDesignRaisedAccentButton}" IsCancel="True" MinWidth="60">_Tutup</Button>
+            </StackPanel>
+            <materialDesign:Snackbar
+                MessageQueue="{Binding MessageQueue}"
+                x:Name="SnackbarThree" />
+        </Grid>
+    </Border>
+</Window>

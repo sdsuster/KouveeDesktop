@@ -109,12 +109,14 @@
     <Compile Include="api\AnimalSizeService.cs" />
     <Compile Include="api\DetailProcurementService.cs" />
     <Compile Include="api\AnimalTypeService.cs" />
+    <Compile Include="api\ServiceCartService.cs" />
     <Compile Include="api\ProductCartService.cs" />
     <Compile Include="api\ReportService.cs" />
     <Compile Include="api\ProcurementService.cs" />
     <Compile Include="api\FileService.cs" />
     <Compile Include="api\MemberService.cs" />
     <Compile Include="api\ProductResponse.cs" />
+    <Compile Include="api\TransactionServiceService.cs" />
     <Compile Include="api\TransactionProductService.cs" />
     <Compile Include="api\ProductService.cs" />
     <Compile Include="api\ServicePriceService.cs" />
@@ -127,6 +129,7 @@
     <Compile Include="contracts\AnimalTypeContract.cs" />
     <Compile Include="contracts\MemberContract.cs" />
     <Compile Include="contracts\ProcurementContract.cs" />
+    <Compile Include="contracts\TransactionServiceContract.cs" />
     <Compile Include="contracts\TransactionProductContract.cs" />
     <Compile Include="contracts\ServicePriceContract.cs" />
     <Compile Include="contracts\StaffContract.cs" />
@@ -140,7 +143,9 @@
     <Compile Include="models\DetailProcurement.cs" />
     <Compile Include="models\Procurement.cs" />
     <Compile Include="models\Password.cs" />
+    <Compile Include="models\ServiceCart.cs" />
     <Compile Include="models\ProductCart.cs" />
+    <Compile Include="models\TransactionService.cs" />
     <Compile Include="models\TransactionProduct.cs" />
     <Compile Include="models\Product.cs" />
     <Compile Include="models\Service.cs" />
@@ -152,6 +157,7 @@
     <Compile Include="presenters\AnimalTypePresenter.cs" />
     <Compile Include="presenters\ProcurementPresenter.cs" />
     <Compile Include="presenters\MemberPresenter.cs" />
+    <Compile Include="presenters\TransactionServicePresenter.cs" />
     <Compile Include="presenters\TransactionProductPresenter.cs" />
     <Compile Include="presenters\ProductPresenter.cs" />
     <Compile Include="presenters\ServicePresenter.cs" />
@@ -171,6 +177,12 @@
     <Compile Include="utils\IOnAction.cs" />
     <Compile Include="utils\RangeValidator.cs" />
     <Compile Include="utils\RequiredValidationRule.cs" />
+    <Compile Include="views\AddServiceTransactionDialog.xaml.cs">
+      <DependentUpon>AddServiceTransactionDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\AddServiceTransactionTotalItemDialog.xaml.cs">
+      <DependentUpon>AddServiceTransactionTotalItemDialog.xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\AddProductTransactionTotalItemDialog.xaml.cs">
       <DependentUpon>AddProductTransactionTotalItemDialog.xaml</DependentUpon>
     </Compile>
@@ -191,6 +203,12 @@
     </Compile>
     <Compile Include="views\EditMemberFormWindow.xaml.cs">
       <DependentUpon>EditMemberFormWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\ServiceTransactionEditFormWindow.xaml.cs">
+      <DependentUpon>ServiceTransactionEditFormWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\ServiceTransactionCartWindow.xaml.cs">
+      <DependentUpon>ServiceTransactionCartWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="views\ProductTransactionCartWindow.xaml.cs">
       <DependentUpon>ProductTransactionCartWindow.xaml</DependentUpon>
@@ -280,6 +298,14 @@
     <Compile Include="views\SupplierFormWindow.xaml.cs">
       <DependentUpon>SupplierFormWindow.xaml</DependentUpon>
     </Compile>
+    <Page Include="views\AddServiceTransactionDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\AddServiceTransactionTotalItemDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="views\AddProductTransactionTotalItemDialog.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -297,6 +323,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="views\EditStaffFormWindow .xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\ServiceTransactionEditFormWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\ServiceTransactionCartWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
