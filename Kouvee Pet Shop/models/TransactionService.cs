@@ -34,7 +34,7 @@ namespace Kouvee_Pet_Shop.models
         public User customerService { get; set; }
         public double total { get; set; }
 
-
+        public AnimalSize animalSize { get; set; }
     }
     public class ServiceTransaction : TransactionService
     {
@@ -60,6 +60,9 @@ namespace Kouvee_Pet_Shop.models
 
         public ServicePrice servicePrice { get; set; }
 
+        public AnimalType animalType { get; set; }
+
+        public AnimalSize animalSize { get; set; }
     }
     public class TransactionServiceRequest
     {

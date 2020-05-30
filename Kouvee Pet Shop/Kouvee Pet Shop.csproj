@@ -155,6 +155,7 @@
     <Compile Include="presenters\AnimalPresenter.cs" />
     <Compile Include="presenters\AnimalSizePresenter.cs" />
     <Compile Include="presenters\AnimalTypePresenter.cs" />
+    <Compile Include="presenters\ReportPresenter.cs" />
     <Compile Include="presenters\ProcurementPresenter.cs" />
     <Compile Include="presenters\MemberPresenter.cs" />
     <Compile Include="presenters\TransactionServicePresenter.cs" />
@@ -194,6 +195,12 @@
     </Compile>
     <Compile Include="views\AddProductProcurementTotalItemDialog.xaml.cs">
       <DependentUpon>AddProductProcurementTotalItemDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\MasterReportUS.xaml.cs">
+      <DependentUpon>MasterReportUS.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\ReportFormWindow.xaml.cs">
+      <DependentUpon>ReportFormWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="views\EditStaffFormWindow .xaml.cs">
       <DependentUpon>EditStaffFormWindow .xaml</DependentUpon>
@@ -319,6 +326,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="views\AddProductProcurementTotalItemDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\MasterReportUS.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\ReportFormWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

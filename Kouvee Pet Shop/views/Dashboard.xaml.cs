@@ -58,6 +58,12 @@ namespace Kouvee_Pet_Shop.views
 
                 switch (item.Name)
                 {
+                    case "LaporanMenu":
+                    {
+                        ViewModel.Title = "Master Laporan";
+                        ViewModel.CurrentUS = new MasterReportUS();
+                        break;
+                    }
                     case "SupplierMenu":
                     {
                         ViewModel.Title = "Master Supplier";

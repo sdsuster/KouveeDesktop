@@ -1,0 +1,82 @@
+﻿<UserControl x:Class="Kouvee_Pet_Shop.views.MasterReportUS"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Kouvee_Pet_Shop.views"
+        xmlns:utils="clr-namespace:Kouvee_Pet_Shop.utils"
+        mc:Ignorable="d"
+        
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+     
+        Foreground="{DynamicResource MaterialDesignBody}"
+        Background="#FF303030"
+        d:DesignHeight="450" d:DesignWidth="800"
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        >
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+        <utils:ConvertToFullPathImage x:Key="ServerIMG"/>
+        <utils:ProcurementSubtotalConverter x:Key="ProcurementSubtotal"/>
+    </UserControl.Resources>
+    <Border BorderBrush="{StaticResource MaterialDesignBodyLight}" BorderThickness="1" CornerRadius="6">
+        <Grid Margin="24,9,-1,24">
+            <DatePicker
+                    Name="ReportDate"
+                    Margin="-182,0,190,0"
+                    Style="{StaticResource MaterialDesignOutlinedDatePicker}"
+                    VerticalAlignment="Top"
+                    SelectedDateFormat="Long"
+                    MaxWidth="400"
+                    materialDesign:HintAssist.Hint="Tanggal Laporan"
+                    />
+            <Button  
+                Name="Submit"
+                materialDesign:ButtonProgressAssist.IsIndicatorVisible="{Binding IsLoading}"
+                materialDesign:ButtonProgressAssist.Value="-1"
+                materialDesign:ButtonProgressAssist.IsIndeterminate="True"
+                Click="Submit_Click"
+                IsDefault="True"  MinWidth="60" Margin="0,110,546,273">_Cetak Produk Terpopuler</Button>
+            <Button  
+                Name="CetakServicePopular"
+                materialDesign:ButtonProgressAssist.IsIndicatorVisible="{Binding IsLoading}"
+                materialDesign:ButtonProgressAssist.Value="-1"
+                materialDesign:ButtonProgressAssist.IsIndeterminate="True"
+                Click="Service_Click"
+                IsDefault="True"  MinWidth="60" Margin="0,147,546,236">_Cetak Layanan Terpopuler</Button>
+            <Button  
+                Name="CetakTahunan"
+                materialDesign:ButtonProgressAssist.IsIndicatorVisible="{Binding IsLoading}"
+                materialDesign:ButtonProgressAssist.Value="-1"
+                materialDesign:ButtonProgressAssist.IsIndeterminate="True"
+                Click="Tahunan_Click"
+                IsDefault="True"  MinWidth="60" Margin="0,184,546,199">_Cetak Pendapatan Tahunan</Button>
+            <Button  
+                x:Name="CetakBulanan"
+                materialDesign:ButtonProgressAssist.IsIndicatorVisible="{Binding IsLoading}"
+                materialDesign:ButtonProgressAssist.Value="-1"
+                materialDesign:ButtonProgressAssist.IsIndeterminate="True"
+                Click="Bulanan_Click"
+                IsDefault="True"  MinWidth="60" Margin="0,221,546,162">_Cetak Pendapatan Bulanan</Button>
+            <Button  
+                Name="CetakPengadaanBulanan"
+                materialDesign:ButtonProgressAssist.IsIndicatorVisible="{Binding IsLoading}"
+                materialDesign:ButtonProgressAssist.Value="-1"
+                materialDesign:ButtonProgressAssist.IsIndeterminate="True"
+                Click="PengadaanBulanan_Click"
+                IsDefault="True"  MinWidth="60" Margin="0,257,546,126">_Cetak Pengadaan Bulanan</Button>
+            <Button  
+                Name="CetakPengadaanTahunan"
+                Click="PengadaanTahunan_Click"
+                materialDesign:ButtonProgressAssist.IsIndicatorVisible="{Binding IsLoading}"
+                materialDesign:ButtonProgressAssist.Value="-1"
+                materialDesign:ButtonProgressAssist.IsIndeterminate="True"
+
+                IsDefault="True"  MinWidth="60" Margin="0,294,546,89">_Cetak Pengadaan Tahunan</Button>
+
+            <materialDesign:Snackbar
+                MessageQueue="{Binding MessageQueue}"
+                x:Name="SnackbarThree" />
+        </Grid>
+    </Border>
+</UserControl>
