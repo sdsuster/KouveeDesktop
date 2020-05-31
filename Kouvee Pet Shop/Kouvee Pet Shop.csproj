@@ -195,6 +195,9 @@
     <Compile Include="views\ProductTransactionCartWindow.xaml.cs">
       <DependentUpon>ProductTransactionCartWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="views\ProductPaymentEditFormWindow.xaml.cs">
+      <DependentUpon>ProductPaymentEditFormWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\ProductTransactionEditFormWindow.xaml.cs">
       <DependentUpon>ProductTransactionEditFormWindow.xaml</DependentUpon>
     </Compile>
@@ -203,6 +206,9 @@
     </Compile>
     <Compile Include="views\AddProductProcurementDialog.xaml.cs">
       <DependentUpon>AddProductProcurementDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\ProductPaymentUS.xaml.cs">
+      <DependentUpon>ProductPaymentUS.xaml</DependentUpon>
     </Compile>
     <Compile Include="views\ProductTransactionUS.xaml.cs">
       <DependentUpon>ProductTransactionUS.xaml</DependentUpon>
@@ -304,7 +310,15 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="views\ProductPaymentEditFormWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="views\ProductTransactionEditFormWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\ProductPaymentUS.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
