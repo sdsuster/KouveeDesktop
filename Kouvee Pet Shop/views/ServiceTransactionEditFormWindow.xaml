@@ -66,7 +66,7 @@
                                 </DataGridTextColumn.ElementStyle>
                             </materialDesign:DataGridTextColumn>
                             <materialDesign:DataGridTextColumn
-                            Binding="{Binding AnimalTypes.name}"
+                            Binding="{Binding servicePrice.type.name}"
                             Width="*"
                             Header="Jenis Hewan">
                                 <DataGridTextColumn.ElementStyle>
@@ -76,7 +76,7 @@
                                 </DataGridTextColumn.ElementStyle>
                             </materialDesign:DataGridTextColumn>
                             <materialDesign:DataGridTextColumn
-                            Binding="{Binding animalSize.name }"
+                            Binding="{Binding servicePrice.size.name }"
                             Width="*"
                             Header="Ukuran Hewan">
                                 <DataGridTextColumn.ElementStyle>

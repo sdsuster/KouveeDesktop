@@ -162,7 +162,9 @@ namespace Kouvee_Pet_Shop.views
             {
 
                 this.MessageQueue.Enqueue("Berhasil melakukan pemesanan.");
+                ViewModel.IsLoading = false;
 
+                this.DialogResult = true;
             }
             else
             {

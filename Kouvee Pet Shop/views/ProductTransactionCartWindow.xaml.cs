@@ -163,6 +163,7 @@ namespace Kouvee_Pet_Shop.views
 
                 this.MessageQueue.Enqueue("Berhasil melakukan pemesanan.");
 
+                this.DialogResult = true;
             }
             else
             {

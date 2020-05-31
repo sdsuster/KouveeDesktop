@@ -72,7 +72,7 @@ namespace Kouvee_Pet_Shop.views
         private async Task loadServiceList()
         {
             ViewModel.IsLoading = true;
-            BaseResponse<List<ServicePrice>> res = await Presenter.LoadData("");
+            BaseResponse<List<ServicePrice>> res = await Presenter.LoadByAnimal(ViewModel.Obj.animal.id, "");
             if (res != null)
             {
                 ViewModel.ServicePrices = res.data;

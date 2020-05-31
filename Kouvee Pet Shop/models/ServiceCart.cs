@@ -34,7 +34,7 @@ namespace Kouvee_Pet_Shop.models
 
         }
     }
-    public class DetailServiceCart : BaseEntity
+    public class DetailServiceCart
     {
 
         public long totalItem { get; set; }

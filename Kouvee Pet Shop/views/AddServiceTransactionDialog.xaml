@@ -37,7 +37,7 @@
                     Height="3px" />
                     <DataGrid
                     Margin="0,8,0,0"
-                    ItemsSource="{Binding Products}"
+                    ItemsSource="{Binding ServicePrices}"
                     CanUserSortColumns="True"
                     CanUserAddRows="False"
                     Name="Table"
@@ -50,8 +50,9 @@
                         <DataGrid.Columns>
                             
 
+                            
                             <materialDesign:DataGridTextColumn
-                    Binding="{Binding name}"
+                    Binding="{Binding service.name}"
                     Width="*"
                     Header="Name">
                                 <DataGridTextColumn.ElementStyle>
@@ -60,36 +61,7 @@
                                     </Style>
                                 </DataGridTextColumn.ElementStyle>
                             </materialDesign:DataGridTextColumn>
-                            <materialDesign:DataGridTextColumn
-                    Binding="{Binding name}"
-                    Width="*"
-                    Header="Name">
-                                <DataGridTextColumn.ElementStyle>
-                                    <Style TargetType="TextBlock">
-                                        <Setter Property="VerticalAlignment" Value="Center" />
-                                    </Style>
-                                </DataGridTextColumn.ElementStyle>
-                            </materialDesign:DataGridTextColumn>
-                            <materialDesign:DataGridTextColumn
-                    Binding="{Binding name}"
-                    Width="*"
-                    Header="Name">
-                                <DataGridTextColumn.ElementStyle>
-                                    <Style TargetType="TextBlock">
-                                        <Setter Property="VerticalAlignment" Value="Center" />
-                                    </Style>
-                                </DataGridTextColumn.ElementStyle>
-                            </materialDesign:DataGridTextColumn>
-                            <materialDesign:DataGridTextColumn
-                    Binding="{Binding supplier.name}"
-                    Width="*"
-                    Header="Supplier">
-                                <DataGridTextColumn.ElementStyle>
-                                    <Style TargetType="TextBlock">
-                                        <Setter Property="VerticalAlignment" Value="Center" />
-                                    </Style>
-                                </DataGridTextColumn.ElementStyle>
-                            </materialDesign:DataGridTextColumn>
+                            
                             <materialDesign:DataGridTextColumn
 
                             Binding="{Binding price, StringFormat={}{0:C0}.00, ConverterCulture=id}"
@@ -103,9 +75,9 @@
                                 </DataGridTextColumn.ElementStyle>
                             </materialDesign:DataGridTextColumn>
                             <materialDesign:DataGridTextColumn
-                    Binding="{Binding stock, FallbackValue='-'}"
+                    Binding="{Binding size.name, FallbackValue='-'}"
                     Width="*"
-                    Header="Stock">
+                    Header="Ukuran Hewan">
 
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock">
@@ -115,9 +87,9 @@
                             </materialDesign:DataGridTextColumn>
                             
                             <materialDesign:DataGridTextColumn
-                    Binding="{Binding unit, FallbackValue='-'}"
+                    Binding="{Binding type.name, FallbackValue='-'}"
                     Width="*"
-                    Header="Unit">
+                    Header="Jenis Hewan">
 
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock">
