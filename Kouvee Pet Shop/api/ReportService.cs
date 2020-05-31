@@ -43,9 +43,10 @@ namespace Kouvee_Pet_Shop.api
         public async Task<String> PopularService(DateTime? date)
         {
 
+            String d = DateTime.Now.ToString("yyyy");
             try
             {
-                byte[] response = await httpClient.GetByteArrayAsync($"{path}/transaction/service/popular");
+                byte[] response = await httpClient.GetByteArrayAsync($"{path}/transaction/service/popular?year={d}");
                 System.IO.Directory.CreateDirectory("Reports");
                 String f = DateTime.Today.ToString("MM dd yyyy HH-mm-ss");
                 if (response != null)
@@ -69,9 +70,10 @@ namespace Kouvee_Pet_Shop.api
         public async Task<String> PopularProduct(DateTime? date)
         {
 
+            String d = DateTime.Now.ToString("yyyy");
             try
             {
-                byte[] response = await httpClient.GetByteArrayAsync($"{path}/transaction/product/popular");
+                byte[] response = await httpClient.GetByteArrayAsync($"{path}/transaction/product/popular?year={d}");
                 System.IO.Directory.CreateDirectory("Reports");
                 String f = DateTime.Today.ToString("MM dd yyyy HH-mm-ss");
                 if (response != null)
@@ -95,9 +97,10 @@ namespace Kouvee_Pet_Shop.api
         public async Task<String> YearIncome(DateTime? date)
         {
 
+            String d = DateTime.Now.ToString("yyyy");
             try
             {
-                byte[] response = await httpClient.GetByteArrayAsync($"{path}/transaction/yearly");
+                byte[] response = await httpClient.GetByteArrayAsync($"{path}/transaction/yearly?year={d}");
                 System.IO.Directory.CreateDirectory("Reports");
                 String f = DateTime.Now.ToString("MM dd yyyy HH-mm-ss");
                 if (response != null)
@@ -121,14 +124,15 @@ namespace Kouvee_Pet_Shop.api
         public async Task<String> MonthlyIncome(DateTime? date)
         {
 
+            String d = DateTime.Now.ToString("yyyy-MM-dd");
             try
             {
-                byte[] response = await httpClient.GetByteArrayAsync($"{path}/transaction/monthly/{date}");
+                byte[] response = await httpClient.GetByteArrayAsync($"{path}/transaction/monthly?date={d}");
                 System.IO.Directory.CreateDirectory("Reports");
-                String f = DateTime.Now.ToString("MM dd yyyy HH-mm-ss");
+                String f = DateTime.Now.ToString("yyyy-MM-dd");
                 if (response != null)
                 {
-                    File.WriteAllBytes($"Reports/MonnthlyIncome {f}.pdf", response);
+                    File.WriteAllBytes($"Reports/MonthlyIncome {f}.pdf", response);
                     return $"{System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetEntryAssembly().Location)}\\Reports\\MonthlyIncome {f}.pdf";
                 }
                 else
@@ -147,9 +151,10 @@ namespace Kouvee_Pet_Shop.api
         public async Task<String> ProcurementYearIncome(DateTime? date)
         {
 
+            String d = DateTime.Now.ToString("yyyy");
             try
             {
-                byte[] response = await httpClient.GetByteArrayAsync($"{path}/procurement/yearly");
+                byte[] response = await httpClient.GetByteArrayAsync($"{path}/procurement/yearly?year={d}");
                 System.IO.Directory.CreateDirectory("Reports");
                 String f = DateTime.Now.ToString("MM dd yyyy HH-mm-ss");
                 if (response != null)
@@ -173,9 +178,10 @@ namespace Kouvee_Pet_Shop.api
         public async Task<String> ProcurementMonthIncome(DateTime? date)
         {
 
+            String d = DateTime.Now.ToString("yyyy-MM-dd");
             try
             {
-                byte[] response = await httpClient.GetByteArrayAsync($"{path}/procurement/monthly");
+                byte[] response = await httpClient.GetByteArrayAsync($"{path}/procurement/monthly?date={d}");
                 System.IO.Directory.CreateDirectory("Reports");
                 String f = DateTime.Now.ToString("MM dd yyyy HH-mm-ss");
                 if (response != null)

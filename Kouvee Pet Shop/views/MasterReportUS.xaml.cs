@@ -30,14 +30,13 @@ namespace Kouvee_Pet_Shop.views
     {
         ReportPresenter Presenter;
         MasterReportViewModel ViewModel;
-        SnackbarMessageQueue MessageQueue;
         Boolean editMode = false;
         public MasterReportUS()
         {
             InitializeComponent();
-
+            ViewModel = new MasterReportViewModel();
             this.DataContext = ViewModel;
-            new ReportPresenter(this);
+            Presenter = new ReportPresenter(this);
             
         
         }
@@ -131,14 +130,14 @@ namespace Kouvee_Pet_Shop.views
                 String path = await Presenter.GetReportPopularProduct(ViewModel.ReportDate);
                 if (path != null)
                 {
-                    this.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
+                    ViewModel.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
                     ViewModel.IsLoading = false;
                     DateTime? reportDate = ViewModel.ReportDate;
                     System.Diagnostics.Process.Start(path);
                 }
                 else
                 {
-                    this.MessageQueue.Enqueue("Berhasil melakukan konfirmasi, namun gagal mencetak dokumen");
+                    ViewModel.MessageQueue.Enqueue("Berhasil melakukan konfirmasi, namun gagal mencetak dokumen");
                     ViewModel.IsLoading = false;
                 }
             }
@@ -147,7 +146,7 @@ namespace Kouvee_Pet_Shop.views
                 String path = await Presenter.GetReportPopularProduct(ViewModel.ReportDate);
                 if (path != null)
                 {
-                    this.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
+                    ViewModel.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
                     ViewModel.IsLoading = false;
                     try
                     {
@@ -161,7 +160,7 @@ namespace Kouvee_Pet_Shop.views
                 }
                 else
                 {
-                    this.MessageQueue.Enqueue("Gagal mencetak dokumen");
+                    ViewModel.MessageQueue.Enqueue("Gagal mencetak dokumen");
                     ViewModel.IsLoading = false;
                 }
             }
@@ -178,14 +177,14 @@ namespace Kouvee_Pet_Shop.views
                 String path = await Presenter.GetReportPopularService(ViewModel.ReportDate);
                 if (path != null)
                 {
-                    this.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
+                    ViewModel.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
                     ViewModel.IsLoading = false;
                     DateTime? reportDate = ViewModel.ReportDate;
                     System.Diagnostics.Process.Start(path);
                 }
                 else
                 {
-                    this.MessageQueue.Enqueue("Berhasil melakukan konfirmasi, namun gagal mencetak dokumen");
+                    ViewModel.MessageQueue.Enqueue("Berhasil melakukan konfirmasi, namun gagal mencetak dokumen");
                     ViewModel.IsLoading = false;
                 }
             }
@@ -194,7 +193,7 @@ namespace Kouvee_Pet_Shop.views
                 String path = await Presenter.GetReportPopularService(ViewModel.ReportDate);
                 if (path != null)
                 {
-                    this.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
+                    ViewModel.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
                     ViewModel.IsLoading = false;
                     try
                     {
@@ -208,7 +207,7 @@ namespace Kouvee_Pet_Shop.views
                 }
                 else
                 {
-                    this.MessageQueue.Enqueue("Gagal mencetak dokumen");
+                    ViewModel.MessageQueue.Enqueue("Gagal mencetak dokumen");
                     ViewModel.IsLoading = false;
                 }
             }
@@ -225,14 +224,14 @@ namespace Kouvee_Pet_Shop.views
                 String path = await Presenter.GetReportYearIncome(ViewModel.ReportDate);
                 if (path != null)
                 {
-                    this.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
+                    ViewModel.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
                     ViewModel.IsLoading = false;
                     DateTime? reportDate = ViewModel.ReportDate;
                     System.Diagnostics.Process.Start(path);
                 }
                 else
                 {
-                    this.MessageQueue.Enqueue("Berhasil melakukan konfirmasi, namun gagal mencetak dokumen");
+                    ViewModel.MessageQueue.Enqueue("Berhasil melakukan konfirmasi, namun gagal mencetak dokumen");
                     ViewModel.IsLoading = false;
                 }
             }
@@ -241,7 +240,7 @@ namespace Kouvee_Pet_Shop.views
                 String path = await Presenter.GetReportYearIncome(ViewModel.ReportDate);
                 if (path != null)
                 {
-                    this.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
+                    ViewModel.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
                     ViewModel.IsLoading = false;
                     try
                     {
@@ -255,7 +254,7 @@ namespace Kouvee_Pet_Shop.views
                 }
                 else
                 {
-                    this.MessageQueue.Enqueue("Gagal mencetak dokumen");
+                    ViewModel.MessageQueue.Enqueue("Gagal mencetak dokumen");
                     ViewModel.IsLoading = false;
                 }
             }
@@ -272,14 +271,14 @@ namespace Kouvee_Pet_Shop.views
                 String path = await Presenter.GetReportMonthlyIncome(ViewModel.ReportDate);
                 if (path != null)
                 {
-                    this.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
+                    ViewModel.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
                     ViewModel.IsLoading = false;
                     DateTime? reportDate = ViewModel.ReportDate;
                     System.Diagnostics.Process.Start(path);
                 }
                 else
                 {
-                    this.MessageQueue.Enqueue("Berhasil melakukan konfirmasi, namun gagal mencetak dokumen");
+                    ViewModel.MessageQueue.Enqueue("Berhasil melakukan konfirmasi, namun gagal mencetak dokumen");
                     ViewModel.IsLoading = false;
                 }
             }
@@ -288,7 +287,7 @@ namespace Kouvee_Pet_Shop.views
                 String path = await Presenter.GetReportMonthlyIncome(ViewModel.ReportDate);
                 if (path != null)
                 {
-                    this.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
+                    ViewModel.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
                     ViewModel.IsLoading = false;
                     try
                     {
@@ -302,7 +301,7 @@ namespace Kouvee_Pet_Shop.views
                 }
                 else
                 {
-                    this.MessageQueue.Enqueue("Gagal mencetak dokumen");
+                    ViewModel.MessageQueue.Enqueue("Gagal mencetak dokumen");
                     ViewModel.IsLoading = false;
                 }
             }
@@ -319,14 +318,14 @@ namespace Kouvee_Pet_Shop.views
                 String path = await Presenter.GetReportProcurementMonthIncome(ViewModel.ReportDate);
                 if (path != null)
                 {
-                    this.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
+                    ViewModel.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
                     ViewModel.IsLoading = false;
                     DateTime? reportDate = ViewModel.ReportDate;
                     System.Diagnostics.Process.Start(path);
                 }
                 else
                 {
-                    this.MessageQueue.Enqueue("Berhasil melakukan konfirmasi, namun gagal mencetak dokumen");
+                    ViewModel.MessageQueue.Enqueue("Berhasil melakukan konfirmasi, namun gagal mencetak dokumen");
                     ViewModel.IsLoading = false;
                 }
             }
@@ -335,7 +334,7 @@ namespace Kouvee_Pet_Shop.views
                 String path = await Presenter.GetReportProcurementMonthIncome(ViewModel.ReportDate);
                 if (path != null)
                 {
-                    this.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
+                    ViewModel.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
                     ViewModel.IsLoading = false;
                     try
                     {
@@ -349,7 +348,7 @@ namespace Kouvee_Pet_Shop.views
                 }
                 else
                 {
-                    this.MessageQueue.Enqueue("Gagal mencetak dokumen");
+                    ViewModel.MessageQueue.Enqueue("Gagal mencetak dokumen");
                     ViewModel.IsLoading = false;
                 }
             }
@@ -366,14 +365,14 @@ namespace Kouvee_Pet_Shop.views
                 String path = await Presenter.GetReportProcurementYearIncome(ViewModel.ReportDate);
                 if (path != null)
                 {
-                    this.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
+                    ViewModel.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
                     ViewModel.IsLoading = false;
                     DateTime? reportDate = ViewModel.ReportDate;
                     System.Diagnostics.Process.Start(path);
                 }
                 else
                 {
-                    this.MessageQueue.Enqueue("Berhasil melakukan konfirmasi, namun gagal mencetak dokumen");
+                    ViewModel.MessageQueue.Enqueue("Berhasil melakukan konfirmasi, namun gagal mencetak dokumen");
                     ViewModel.IsLoading = false;
                 }
             }
@@ -382,7 +381,7 @@ namespace Kouvee_Pet_Shop.views
                 String path = await Presenter.GetReportProcurementYearIncome(ViewModel.ReportDate);
                 if (path != null)
                 {
-                    this.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
+                    ViewModel.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
                     ViewModel.IsLoading = false;
                     try
                     {
@@ -396,7 +395,7 @@ namespace Kouvee_Pet_Shop.views
                 }
                 else
                 {
-                    this.MessageQueue.Enqueue("Gagal mencetak dokumen");
+                    ViewModel.MessageQueue.Enqueue("Gagal mencetak dokumen");
                     ViewModel.IsLoading = false;
                 }
             }
