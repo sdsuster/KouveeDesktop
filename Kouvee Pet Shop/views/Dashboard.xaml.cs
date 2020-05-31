@@ -136,6 +136,12 @@ namespace Kouvee_Pet_Shop.views
                         ViewModel.CurrentUS = new ServiceTransactionUS();
                         break;
                     }
+                    case "ServicePaymentMenu":
+                    {
+                        ViewModel.Title = "Pembayaran Layanan";
+                        ViewModel.CurrentUS = new ServicePaymentUS();
+                        break;
+                    }
                     case "Logout":
                     {
                         AuthService.Logout();

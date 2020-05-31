@@ -211,6 +211,12 @@
     <Compile Include="views\EditMemberFormWindow.xaml.cs">
       <DependentUpon>EditMemberFormWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="views\ServicePaymentFormWindow.xaml.cs">
+      <DependentUpon>ServicePaymentFormWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\ServicePaymentUS.xaml.cs">
+      <DependentUpon>ServicePaymentUS.xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\ServiceTransactionEditFormWindow.xaml.cs">
       <DependentUpon>ServiceTransactionEditFormWindow.xaml</DependentUpon>
     </Compile>
@@ -334,6 +340,14 @@
     <Page Include="views\EditStaffFormWindow .xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\ServicePaymentFormWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="views\ServicePaymentUS.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="views\ServiceTransactionEditFormWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
