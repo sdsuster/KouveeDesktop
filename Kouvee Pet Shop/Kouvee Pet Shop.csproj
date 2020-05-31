@@ -232,9 +232,6 @@
     <Compile Include="views\ProductTransactionUS.xaml.cs">
       <DependentUpon>ProductTransactionUS.xaml</DependentUpon>
     </Compile>
-    <Compile Include="views\ProductTransactionViewUS.xaml.cs">
-      <DependentUpon>ProductTransactionViewUS.xaml</DependentUpon>
-    </Compile>
     <Compile Include="views\ServicePriceFormWindow.xaml.cs">
       <DependentUpon>ServicePriceFormWindow.xaml</DependentUpon>
     </Compile>
@@ -296,9 +293,6 @@
     <Compile Include="views\ServiceTransactionUS.xaml.cs">
       <DependentUpon>ServiceTransactionUS.xaml</DependentUpon>
     </Compile>
-    <Compile Include="views\ServiceTransactionViewUS.xaml.cs">
-      <DependentUpon>ServiceTransactionViewUS.xaml</DependentUpon>
-    </Compile>
     <Compile Include="views\StaffFormWindow.xaml.cs">
       <DependentUpon>StaffFormWindow.xaml</DependentUpon>
     </Compile>
@@ -358,10 +352,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="views\ProductTransactionUS.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="views\ProductTransactionViewUS.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -486,10 +476,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="views\ServiceTransactionUS.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="views\ServiceTransactionViewUS.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
