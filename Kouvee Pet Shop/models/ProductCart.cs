@@ -42,6 +42,12 @@ namespace Kouvee_Pet_Shop.models
 
         public Product product { get; set; }
     }
+
+    public class DetailProductCartRequest
+    {
+        public long totalItem { get; set; }
+        public Product product { get; set; }
+    }
     //public class ProductRequest
     //{
     //    public String name { get; set; }

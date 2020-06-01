@@ -181,6 +181,12 @@
                             <TextBlock VerticalAlignment="Center" Margin="12 0 0 0">Produk</TextBlock>
                         </StackPanel>
                     </ListViewItem>
+                    <ListViewItem Name="StockProductMenu"  Padding="12" Height="50" >
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Cube" Width="48" Height="24"/>
+                            <TextBlock VerticalAlignment="Center" Margin="12 0 0 0">Sisa Stock Produk</TextBlock>
+                        </StackPanel>
+                    </ListViewItem>
                     <ListViewItem Name="ServiceMenu" Padding="12" Height="50" >
                         <StackPanel Orientation="Horizontal">
                             <materialDesign:PackIcon Kind="RoomService" Width="48" Height="24"/>
@@ -271,7 +277,7 @@
                             </Hyperlink>
                         </TextBlock>
                     </ListViewItem>
-                    <ListViewItem Name="ProductPayment" Padding="12" Height="50" >
+                    <ListViewItem Name="ProductPaymentMenu" Padding="12" Height="50" >
                         <StackPanel Orientation="Horizontal">
                             <materialDesign:PackIcon Kind="CartArrowRight" Width="48" Height="24"/>
                             <TextBlock VerticalAlignment="Center" Margin="12 0 0 0">Pembayaran Produk</TextBlock>

@@ -34,5 +34,48 @@ namespace Kouvee_Pet_Shop.api
             }
             return res;
         }
+        public async Task<BaseResponse<List<Product>>> AllMinimum()
+        {
+            BaseResponse<List<Product>> res = null;
+
+            HttpResponseMessage response = await httpClient.GetAsync($"{path}/minimum");
+
+              if (response.IsSuccessStatusCode)
+                {
+                    res = await response.Content.ReadAsAsync<BaseResponse<List<Product>>>();
+                }
+                else
+                {
+                    Console.WriteLine(response.ToString());
+                }
+            
+            return res;
+        }
+
+        public async Task<BaseResponse<List<Product>>> SearchMinimum(String Keyword)
+        {
+            BaseResponse<List<Product>> res = null;
+
+
+            try
+            {
+                HttpResponseMessage response = await httpClient.GetAsync(path + "/search/" + Keyword);
+                if (response.IsSuccessStatusCode)
+                {
+                    res = await response.Content.ReadAsAsync<BaseResponse<List<Product>>>();
+                }
+                else
+                {
+                    Console.WriteLine(response.ToString());
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.StackTrace);
+            }
+            return res;
+        }
+
+
     }
 }

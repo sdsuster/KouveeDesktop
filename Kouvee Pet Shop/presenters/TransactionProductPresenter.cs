@@ -88,10 +88,16 @@ namespace Kouvee_Pet_Shop.presenters
             return await ProductCartService.AddProduct(id, total);
         }
 
+        public async Task<BaseResponse<ProductCart>> ProductPayment(long id, long total)
+        {
+            return await ProductCartService.AddProduct(id, total);
+        }
+
         public async Task<BaseResponse<ProductCart>> EditProduct(long id, long total)
         {
             return await ProductCartService.EditProduct(id, total);
         }
+        
         public async Task<BaseResponse<ProductCart>> DeleteProduct(long id)
         {
             return await ProductCartService.DeleteProduct(id);

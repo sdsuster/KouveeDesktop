@@ -42,14 +42,14 @@
                     Height="3px" />
                     <DataGrid
                     Margin="0,8,0,0"
-                    ItemsSource="{Binding Obj.detailProcurementList}"
+                    ItemsSource="{Binding Products}"
                     CanUserSortColumns="True"
                     CanUserAddRows="False"
                     Name="Table"
                     IsReadOnly="True"
                     AutoGenerateColumns="False"
                     materialDesign:DataGridAssist.CellPadding="13 8 8 8"
-                    materialDesign:DataGridAssist.ColumnHeaderPadding="8" SelectionChanged="Table_SelectionChanged">
+                    materialDesign:DataGridAssist.ColumnHeaderPadding="8" >
 
 
                         <DataGrid.Columns>
@@ -124,10 +124,9 @@
                                     </Style>
                                 </DataGridTextColumn.ElementStyle>
                             </materialDesign:DataGridTextColumn>
-                            
                             <DataGridTemplateColumn
-                    Width="*"
-                    Header="Aksi">
+                            Width="*"
+                            Header="Aksi">
                                 <DataGridTemplateColumn.HeaderStyle>
                                     <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource MaterialDesignDataGridColumnHeader}">
                                         <Setter Property="HorizontalContentAlignment" Value="Center" />
@@ -135,16 +134,25 @@
                                 </DataGridTemplateColumn.HeaderStyle>
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <StackPanel
-                                                Orientation="Horizontal"
-                                                VerticalAlignment="Bottom"
-                                                HorizontalAlignment="Right">
-                                        
-                                            
+                                        <StackPanel VerticalAlignment="Center" Orientation="Horizontal" HorizontalAlignment="Center" Margin="8">
+                                            <TextBlock
+                                                x:Name="Edit"
+                                     Cursor="Hand"
+                                    Margin="4 0"
+                                    MouseLeftButtonUp="Edit_MouseLeftButtonUp">
+                                    <materialDesign:PackIcon
+                                    
+                                    Padding="4"
+                                    Height="18"
+                                    Width="18" 
+                                    Kind="Pen" />
+                                            </TextBlock>
+
                                         </StackPanel>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
+                            
 
 
                         </DataGrid.Columns>
@@ -155,6 +163,7 @@
                 <!--<TextBlock Margin="4" Text="Belum ada item" Visibility="{Binding Obj.detailProcurementList, Converter={StaticResource NullableToVisibilityConverter}, ElementName=dgProjects}" />-->
 
             </Grid>
+
             <StackPanel
                 Orientation="Horizontal"
                 VerticalAlignment="Bottom"
@@ -162,7 +171,7 @@
                 
                 <TextBlock VerticalAlignment="Center" FontSize="16" Text="Total: "/>
                 <TextBlock VerticalAlignment="Center" Margin="8 0" FontSize="16" FontWeight="Bold" Foreground="Red" Text="{Binding Total, StringFormat={}{0:C0}.00, ConverterCulture=id}"/>
-
+                
                 <Button
                     Name="Close"
                 Click="Close_Click"

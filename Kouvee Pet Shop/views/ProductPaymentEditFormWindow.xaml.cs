@@ -24,13 +24,13 @@ namespace Kouvee_Pet_Shop.views
     /// <summary>
     /// Interaction logic for ProcurementFormWindow.xaml
     /// </summary>
-    public partial class ProductTransactionEditFormWindow : Window, TransactionProductContract.View
+    public partial class ProductPaymentEditFormWindow : Window, TransactionProductContract.View
     {
-        MasterProductTransactionEditFormWindowViewModel ViewModel;
+        MasterProductPaymentEditFormWindowViewModel ViewModel;
         TransactionProductPresenter Presenter;
         SnackbarMessageQueue MessageQueue;
         Boolean editMode = false;
-        public ProductTransactionEditFormWindow(ProductTransaction productTransaction, SnackbarMessageQueue messageQueue)
+        public ProductPaymentEditFormWindow(ProductTransaction productTransaction, SnackbarMessageQueue messageQueue)
         {
             InitializeComponent();
 
@@ -38,7 +38,7 @@ namespace Kouvee_Pet_Shop.views
             this.MessageQueue = messageQueue;
             if (productTransaction == null)
             {
-                ViewModel = new MasterProductTransactionEditFormWindowViewModel()
+                ViewModel = new MasterProductPaymentEditFormWindowViewModel()
                 {
                     Obj = new ProductTransaction()
                 };
@@ -47,7 +47,7 @@ namespace Kouvee_Pet_Shop.views
             {
 
 
-                ViewModel = new MasterProductTransactionEditFormWindowViewModel()
+                ViewModel = new MasterProductPaymentEditFormWindowViewModel()
                 {
                     Obj = productTransaction
                 };
@@ -67,11 +67,12 @@ namespace Kouvee_Pet_Shop.views
             this.Presenter = presenter;
 
             ViewModel.IsLoading = true;
-            loadProcurementList();
+            loadProductList();
         }
 
-        private async Task loadProcurementList()
+        private async Task loadProductList()
         {
+
             ViewModel.IsLoading = true;
             BaseResponse<ProductTransaction> res = await Presenter.Get(ViewModel.Obj.id);
             if (res != null)
@@ -91,6 +92,7 @@ namespace Kouvee_Pet_Shop.views
                 //}
                 ViewModel.Total = res.data.total;
             }
+
         }
 
         private void Submit_Click(object sender, RoutedEventArgs e)
@@ -180,16 +182,16 @@ namespace Kouvee_Pet_Shop.views
         private void Edit_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
 
-            DetailProcurement detailProcurement = (DetailProcurement)((FrameworkElement)e.Source).DataContext;
+            DetailProductTransaction detailProduct = (DetailProductTransaction)((FrameworkElement)e.Source).DataContext;
 
-            AddProductProcurementTotalItemDialog mainWindow = new AddProductProcurementTotalItemDialog(ViewModel.Obj.id,detailProcurement.id, detailProcurement.product, detailProcurement.totalItem, true, this.MessageQueue);
+            AddProductPaymentTotalItemDialog mainWindow = new AddProductPaymentTotalItemDialog(ViewModel.Obj.id, detailProduct.id, detailProduct.product, detailProduct.totalItem, true, this.MessageQueue);
             if (mainWindow.ShowDialog() == true)
             {
-                loadProcurementList();
+                loadProductList();
             }
             else
             {
-                loadProcurementList();
+                loadProductList();
             }
         }
 
@@ -225,21 +227,24 @@ namespace Kouvee_Pet_Shop.views
     }
 
 
-    public class MasterProductTransactionEditFormWindowViewModel : INotifyPropertyChanged
+    public class MasterProductPaymentEditFormWindowViewModel : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler PropertyChanged;
 
         private ProductTransaction obj;
-
+        List<Product> products = new List<Product>();
         private List<Supplier> suppliers;
 
         private Boolean isLoading = false;
         public List<DetailProductTransaction> detailList;
 
+        SnackbarMessageQueue messageQueue = new SnackbarMessageQueue();
 
         public double total;
-        public double Total { get => total; set { total = value; Onpropertychanged(); } }
         public ProductTransaction Obj { get => obj; set { obj = value; Onpropertychanged(); } }
+        public double Total { get => total; set { total = value; Onpropertychanged(); } }
+        public SnackbarMessageQueue MessageQueue { get => messageQueue; set { messageQueue = value; Onpropertychanged(); } }
+        public List<Product> Products { get => products; set { products = value; Onpropertychanged(); } }
         public List<Supplier> Suppliers { get => suppliers; set { suppliers = value; Onpropertychanged(); } }
         public List<DetailProductTransaction> DetailList { get => detailList; set { detailList = value; Onpropertychanged(); } }
         public Boolean IsLoading { get => isLoading; set { isLoading = value; Onpropertychanged(); } }

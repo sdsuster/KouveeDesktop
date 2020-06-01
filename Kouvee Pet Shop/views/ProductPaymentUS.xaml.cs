@@ -25,11 +25,12 @@ namespace Kouvee_Pet_Shop.views
     /// <summary>
     /// Interaction logic for ProductTransactionUS.xaml
     /// </summary>
-    public partial class ProductPaymentUS : UserControl, TransactionProductContract.View
+    public partial class ProductPaymentUS : UserControl, TransactionProductContract.View, IOnAction
     {
         TransactionProductPresenter Presenter;
         MasterProductPaymentViewModel ViewModel = new MasterProductPaymentViewModel();
-        private Animal animal;
+
+        public SnackbarMessageQueue MessageQueue { get; private set; }
 
         public ProductPaymentUS()
         {
@@ -38,10 +39,7 @@ namespace Kouvee_Pet_Shop.views
             new TransactionProductPresenter(this);
         }
 
-        private void InitializeComponent()
-        {
-            throw new NotImplementedException();
-        }
+        
 
         public void Search(String s)
         {
@@ -87,9 +85,21 @@ namespace Kouvee_Pet_Shop.views
 
         private void OnPay(object sender, MouseButtonEventArgs e)
         {
-            ProductTransaction productPayment = (ProductTransaction)((FrameworkElement)e.Source).DataContext;
+            DetailProductTransaction detailProduct = (DetailProductTransaction)((FrameworkElement)e.Source).DataContext;
 
-            
+            AddPaymentProductDialog mainWindow = new AddPaymentProductDialog(ViewModel.Obj.id, detailProduct.id, detailProduct.product, detailProduct.totalItem, true, this.MessageQueue);
+            if (mainWindow.ShowDialog() == true)
+            {
+                //mainWindow.Close();
+                //this.MessageQueue.Enqueue("Berhasil Mengubah Item");
+                //LoadAsync();
+                //loadProductList();
+            }
+            else
+            {
+
+            }
+
 
         }
 
@@ -105,14 +115,6 @@ namespace Kouvee_Pet_Shop.views
             {
                 onDeleteAsync(transactionProduct);
             }
-            AnimalFormWindow mainWindow = new AnimalFormWindow(animal, ViewModel.MessageQueue);
-            if (mainWindow.ShowDialog() == true)
-            {
-                mainWindow.Close();
-                ViewModel.MessageQueue.Enqueue("Berhasil Mengubah Item");
-                LoadAsync();
-            }
-
         }
         private async Task onDeleteAsync(ProductTransaction transaction)
         {
@@ -138,6 +140,11 @@ namespace Kouvee_Pet_Shop.views
 
         }
 
+        public void Add()
+        {
+            throw new NotImplementedException();
+        }
+
         //private void Done_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         //{
         //    Procurement procurement = (Procurement)((FrameworkElement)e.Source).DataContext;
@@ -156,7 +163,7 @@ namespace Kouvee_Pet_Shop.views
     public class MasterProductPaymentViewModel : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler PropertyChanged;
-
+        private ProductTransaction obj;
         private List<ProductTransaction> list;
         private String keyword = "";
 
@@ -164,6 +171,7 @@ namespace Kouvee_Pet_Shop.views
         SnackbarMessageQueue messageQueue = new SnackbarMessageQueue();
 
 
+        public ProductTransaction Obj { get => obj; set { obj = value; Onpropertychanged(); } }
         public List<ProductTransaction> List { get => list; set { list = value; Onpropertychanged(); } }
         public SnackbarMessageQueue MessageQueue { get => messageQueue; set { messageQueue = value; Onpropertychanged(); } }
         public Boolean IsLoading { get => isLoading; set { isLoading = value; Onpropertychanged(); } }
