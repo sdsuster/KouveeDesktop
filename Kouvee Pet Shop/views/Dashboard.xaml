@@ -252,14 +252,24 @@
                             <TextBlock VerticalAlignment="Center" Margin="12 0 0 0">Produk</TextBlock>
                         </StackPanel>
                     </ListViewItem>
-                    
+                    <!--<ListViewItem Name="ProductTransactionViewMenu" Padding="12" Height="50" >
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Eye" Width="48"  Height="24"/>
+                            <TextBlock VerticalAlignment="Center" Margin="12 0 0 0">List Produk</TextBlock>
+                        </StackPanel>
+                    </ListViewItem>-->
                     <ListViewItem Name="ServiceTransactionMenu" Padding="12" Height="50" >
                         <StackPanel Orientation="Horizontal">
                             <materialDesign:PackIcon Kind="CartArrowRight" Width="48" Height="24"/>
                             <TextBlock VerticalAlignment="Center" Margin="12 0 0 0">Layanan</TextBlock>
                         </StackPanel>
                     </ListViewItem>
-                    
+                    <!--<ListViewItem Name="ServiceTransactionViewMenu"  Padding="12" Height="50" >
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Eye" Width="48" Height="24"/>
+                            <TextBlock VerticalAlignment="Center" Margin="12 0 0 0">List Layanan</TextBlock>
+                        </StackPanel>
+                    </ListViewItem>-->
                     <ListViewItem  Padding= "8 12" IsEnabled="False">
                         <TextBlock  >
                             <Hyperlink

@@ -36,6 +36,7 @@ namespace Kouvee_Pet_Shop.models
     }
     public class DetailProductCart
     {
+        public long? id { get; set; }
 
         public long totalItem { get; set; }
         public double subTotal { get; set; }
