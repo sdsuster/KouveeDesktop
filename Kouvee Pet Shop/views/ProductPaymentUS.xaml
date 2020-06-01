@@ -1,0 +1,175 @@
+﻿<UserControl x:Class="Kouvee_Pet_Shop.views.ProductPaymentUS"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Kouvee_Pet_Shop.views"
+             xmlns:utils="clr-namespace:Kouvee_Pet_Shop.utils"
+            xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <utils:TotalPaymentToStatusTransaction x:Key="TotalPaymentToStatus"/>
+    </UserControl.Resources>
+    <Grid>
+        <ProgressBar
+            
+            VerticalAlignment="Top"
+            Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}"
+            IsIndeterminate="True"
+            Height="3px" />
+        <DataGrid
+            Margin="12 8 0 0"
+            ItemsSource="{Binding List, FallbackValue='-'}"
+            CanUserSortColumns="True"
+            CanUserAddRows="False"
+            Name="Table"
+            IsReadOnly="True"
+            AutoGenerateColumns="False"
+            materialDesign:DataGridAssist.CellPadding="13 8 8 8"
+            materialDesign:DataGridAssist.ColumnHeaderPadding="8" SelectionChanged="Table_SelectionChanged">
+
+            <DataGrid.Columns>
+                <!--<DataGridCheckBoxColumn
+                    Binding="{Binding IsSelected}"
+                    ElementStyle="{StaticResource MaterialDesignDataGridCheckBoxColumnStyle}"
+                    EditingElementStyle="{StaticResource MaterialDesignDataGridCheckBoxColumnEditingStyle}">
+                    <DataGridCheckBoxColumn.Header>
+                        -->
+                <!--padding to allow hit test to pass thru for sorting -->
+                <!--
+                        <Border
+                            Background="Transparent"
+                            Padding="6 0 6 0"
+                            HorizontalAlignment="Center">
+                            <CheckBox
+                                HorizontalAlignment="Center"
+                                DataContext="{Binding RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}, Path=DataContext}"
+                                IsChecked="{Binding IsAllItems3Selected}" />
+                        </Border>
+                    </DataGridCheckBoxColumn.Header>
+                </DataGridCheckBoxColumn>-->
+                <!-- if you want to use the pop up style (MaterialDesignDataGridTextColumnPopupEditingStyle), you must use MaterialDataGridTextColumn -->
+                <materialDesign:DataGridTextColumn
+                    Binding="{Binding no}"
+                    Width="*"
+                    Header="No.Transaksi">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </materialDesign:DataGridTextColumn>
+                <materialDesign:DataGridTextColumn
+                    Binding="{Binding totalPayment, Converter={StaticResource TotalPaymentToStatus}}"
+                    Width="*"
+                    Header="Status">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </materialDesign:DataGridTextColumn>
+                <materialDesign:DataGridTextColumn
+                    Binding="{Binding total, StringFormat={}{0:C0}.00, ConverterCulture=id}"
+                    Width="*"
+                    Header="Total (Tidak Update)">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </materialDesign:DataGridTextColumn>
+                <materialDesign:DataGridTextColumn
+                    Binding="{Binding customerService.name}"
+                    Width="*"
+                    Header="CS">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </materialDesign:DataGridTextColumn>
+                
+
+                <DataGridTemplateColumn
+                    CanUserSort="True"
+                    SortMemberPath="created"
+                    Width="*"
+                    Header="Dibuat Tanggal">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate >
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="Clock" VerticalAlignment="Center"
+                                                         Height="24"
+                                                         Width="24"></materialDesign:PackIcon>
+                                <StackPanel VerticalAlignment="Center" Orientation="Vertical" Margin="8 0 0 0">
+                                    <TextBlock>
+                                        <TextBlock Margin="0 0 4 0" Text="{Binding updated, StringFormat=hh.mm}"></TextBlock> 
+                                        <Bold>WIB</Bold>
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding updated, StringFormat=dd MMM yyyy}" Opacity=".6" FontSize="11px" FontWeight="Medium"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn
+                    Width="*"
+                    Header="Aksi">
+                    <DataGridTemplateColumn.HeaderStyle>
+                        <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource MaterialDesignDataGridColumnHeader}">
+                            <Setter Property="HorizontalContentAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTemplateColumn.HeaderStyle>
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal" HorizontalAlignment="Center" Margin="8">
+
+                                
+                                <TextBlock
+                                    Cursor="Hand"
+                                    Margin="4 0"
+                                    MouseLeftButtonUp="OnEdit">
+                                    
+                                    <materialDesign:PackIcon
+                                        Padding="4"
+                                        Height="18"
+                                        Width="18" 
+                                        Kind="Pen" />
+                                </TextBlock>
+                                <TextBlock
+                                     Cursor="Hand"
+                                    Margin="4 0"
+                                    MouseLeftButtonUp="OnPay">
+                                    <materialDesign:PackIcon
+                                    
+                                    Padding="4"
+                                    Height="18"
+                                    Width="18" 
+                                    Kind="wallet" />
+                                </TextBlock>
+                                <TextBlock
+                                     Cursor="Hand"
+                                    Margin="4 0"
+                                    MouseLeftButtonUp="OnDelete">
+                                    <materialDesign:PackIcon
+                                    
+                                    Padding="4"
+                                    Height="18"
+                                    Width="18" 
+                                    Kind="Cancel" />
+                                </TextBlock>
+                                
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <materialDesign:Snackbar
+          MessageQueue="{Binding MessageQueue}"
+          x:Name="SnackbarThree" />
+    </Grid>
+</UserControl>

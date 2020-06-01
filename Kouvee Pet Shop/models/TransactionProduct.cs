@@ -49,6 +49,18 @@ namespace Kouvee_Pet_Shop.models
         }
 
     }
+
+    public class ProductPayment: Transaction
+    {
+        public List<DetailProductTransaction> detailProductTransactionList { get; set; }
+        public void CalcSubtotal()
+        {
+            foreach (DetailProductTransaction detail in detailProductTransactionList)
+            {
+                totalPayment = detail.subTotal - totalDiscount;
+            }
+        }
+    }
     public class DetailProductTransaction : BaseEntity
     {
 
@@ -63,6 +75,8 @@ namespace Kouvee_Pet_Shop.models
     }
     public class TransactionProductRequest
     {
+        
+        
         public String name { get; set; }
         public long supplier { get; set; }
         public Double price { get; set; }
