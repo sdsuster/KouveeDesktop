@@ -70,6 +70,12 @@ namespace Kouvee_Pet_Shop.views
                         ViewModel.CurrentUS = new MasterProductUS();
                         break;
                     }
+                    case "StockProductMenu":
+                        {
+                            ViewModel.Title = "Produk Hampir Habis";
+                            ViewModel.CurrentUS = new MasterStockProductUS();
+                            break;
+                        }
                     case "ServiceMenu":
                     {
                         ViewModel.Title = "Master Layanan";
@@ -140,6 +146,12 @@ namespace Kouvee_Pet_Shop.views
                     {
                         ViewModel.Title = "Daftar Transaksi Layanan";
                         ViewModel.CurrentUS = new ServiceTransactionViewUS();
+                        break;
+                    }
+                    case "ProductPaymentMenu":
+                    {
+                        ViewModel.Title = "Pembayaran Produk";
+                        ViewModel.CurrentUS = new ProductPaymentUS();
                         break;
                     }
                     case "Logout":
