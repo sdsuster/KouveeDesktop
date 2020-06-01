@@ -89,60 +89,38 @@ namespace Kouvee_Pet_Shop.views
 
         }
 
-        //private void OnDelete(object sender, MouseButtonEventArgs e)
-        //{
-        //    ProductTransaction transactionProduct = (ProductTransaction)((FrameworkElement)e.Source).DataContext;
-        //    MessageBoxResult result = MessageBox.Show(String.Format("Apakah Anda yakin ingin menghapus {0}", transactionProduct.no),
-        //            "Konfirmasi",
-        //            MessageBoxButton.YesNo,
-        //            MessageBoxImage.Question,
-        //            MessageBoxResult.No); ;
-        //    if (result == MessageBoxResult.Yes)
-        //    {
-        //        onDeleteAsync(transactionProduct);
-        //    }
-        //    //AnimalFormWindow mainWindow = new AnimalFormWindow(animal, ViewModel.MessageQueue);
-        //    //if (mainWindow.ShowDialog() == true)
-        //    //{
-        //    //    mainWindow.Close();
-        //    //    ViewModel.MessageQueue.Enqueue("Berhasil Mengubah Item");
-        //    //    LoadAsync();
-        //    //}
+        private async Task setDoneAsync(ServiceTransaction serviceTransaction)
+        {
 
-        //}
-        //private async Task onDeleteAsync(ProductTransaction transaction)
-        //{
+            ViewModel.IsLoading = true;
+            var obj = await Presenter.SetDone(serviceTransaction.id);
+            if (obj != null)
+            {
+                LoadAsync();
+                ViewModel.MessageQueue.Enqueue("Berhasil Mengubah Item");
 
-        //    ViewModel.IsLoading = true;
-        //    var obj = await Presenter.Delete(transaction.id);
-        //    if (obj != null)
-        //    {
-        //        ViewModel.List.Remove(transaction);
-        //        Table.Items.Refresh();
-        //        ViewModel.MessageQueue.Enqueue("Berhasil Menghapus Item");
+            }
+            else
+            {
+                ViewModel.MessageQueue.Enqueue("Gagal Mengubah Item");
+                ViewModel.IsLoading = false;
+            }
+        }
 
-        //    }
-        //    else
-        //    {
-        //        ViewModel.MessageQueue.Enqueue("Gagal Menghapus Item");
-        //    }
-        //    ViewModel.IsLoading = false;
-        //}
+        private void Done_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            ServiceTransaction serviceTransaction = (ServiceTransaction)((FrameworkElement)e.Source).DataContext;
+            MessageBoxResult result = MessageBox.Show(String.Format("Apakah Anda yakin layanan telah selesai? No Transaksi: {0}", serviceTransaction.no),
+                    "Konfirmasi",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question,
+                    MessageBoxResult.No); ;
+            if (result == MessageBoxResult.Yes)
+            {
+                setDoneAsync(serviceTransaction);
+            }
 
-        //private void Done_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
-        //{
-        //    Procurement procurement = (Procurement)((FrameworkElement)e.Source).DataContext;
-        //    MessageBoxResult result = MessageBox.Show(String.Format("Apakah Anda yakin pemesanan telah datang? No PO: {0}", procurement.noPO),
-        //            "Konfirmasi",
-        //            MessageBoxButton.YesNo,
-        //            MessageBoxImage.Question,
-        //            MessageBoxResult.No); ;
-        //    if (result == MessageBoxResult.Yes)
-        //    {
-        //        setDoneAsync(procurement);
-        //    }
-
-        //}
+        }
     }
     public class MasterServiceTransactionViewModel : INotifyPropertyChanged
     {

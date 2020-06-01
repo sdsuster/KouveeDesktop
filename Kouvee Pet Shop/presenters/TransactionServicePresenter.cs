@@ -52,6 +52,14 @@ namespace Kouvee_Pet_Shop.presenters
         {
             return await AnimalService.All();
         }
+        public async Task<BaseResponse<ServiceTransaction>> Confirm(long id)
+        {
+            return await Service.Confirm(id);
+        }
+        public async Task<BaseResponse<ServiceTransaction>> SetDone(long id)
+        {
+            return await Service.SetDone(id);
+        }
 
 
         public async Task<BaseResponse<List<ServiceTransaction>>> LoadData(string keyword)

@@ -10,6 +10,7 @@
              d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Resources>
         <utils:TotalPaymentToStatusTransaction x:Key="TotalPaymentToStatus"/>
+        <utils:InverseBoolConverter x:Key="InverseBoolConverter"/>
     </UserControl.Resources>
     <Grid>
         <ProgressBar
@@ -100,6 +101,18 @@
                         </Style>
                     </DataGridTextColumn.ElementStyle>
                 </materialDesign:DataGridTextColumn>
+                <DataGridCheckBoxColumn
+                    Binding="{Binding done}"
+                    Width="*"
+                    Header="Selesai">
+                    <DataGridCheckBoxColumn.ElementStyle>
+                        <Style TargetType="CheckBox">
+
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                            <Setter Property="IsEnabled" Value="False"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.ElementStyle>
+                </DataGridCheckBoxColumn>
 
 
                 <DataGridTemplateColumn
@@ -146,6 +159,21 @@
                                         Height="18"
                                         Width="18" 
                                         Kind="Eye" />
+                                </TextBlock>
+                                <TextBlock
+                                    Name="Done"
+                                    Visibility="{Binding no, Converter={StaticResource StringIsEmptyVisibilityConverter}}"
+                                    IsEnabled="{Binding done, Converter={StaticResource InverseBoolConverter}}"
+                                    Cursor="Hand"
+                                    Margin="4 0"
+                                    MouseLeftButtonUp="Done_MouseLeftButtonUp">
+                                    
+                                    <materialDesign:PackIcon
+                                    Padding="4"
+                                    Height="18"
+                                    Width="18" 
+                                    ToolTip="Layanan Sudah Selesai?"
+                                    Kind="Check" />
                                 </TextBlock>
 
                             </StackPanel>
