@@ -104,6 +104,14 @@ namespace Kouvee_Pet_Shop.presenters
         {
             return await ServiceCartService.DeleteService(id);
         }
+        public async Task<BaseResponse<ServiceTransaction>> Pay(long id,double totalPayment, double discount)
+        {
+            return await ServiceCartService.Pay(id, totalPayment, discount);
+        }
+        public async Task<String> Nota(long id)
+        {
+            return await ServiceCartService.Nota(id);
+        }
         public async Task<BaseResponse<ServiceTransaction>> Confirm()
         {
             return await ServiceCartService.ToTransaction();

@@ -83,7 +83,6 @@ namespace Kouvee_Pet_Shop.views
             if (mainWindow.ShowDialog() == true)
             {
                 mainWindow.Close();
-                ViewModel.MessageQueue.Enqueue("Berhasil Mengubah Item");
                 LoadAsync();
             }
 

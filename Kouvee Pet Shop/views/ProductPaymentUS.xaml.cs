@@ -71,23 +71,9 @@ namespace Kouvee_Pet_Shop.views
 
         private void OnEdit(object sender, MouseButtonEventArgs e)
         {
-            ProductTransaction productPayment = (ProductTransaction)((FrameworkElement)e.Source).DataContext;
+            ProductTransaction detailProduct = (ProductTransaction)((FrameworkElement)e.Source).DataContext;
 
-            ProductPaymentEditFormWindow mainWindow = new ProductPaymentEditFormWindow(productPayment, ViewModel.MessageQueue);
-            if (mainWindow.ShowDialog() == true)
-            {
-                mainWindow.Close();
-                ViewModel.MessageQueue.Enqueue("Berhasil Mengubah Item");
-                LoadAsync();
-            }
-
-        }
-
-        private void OnPay(object sender, MouseButtonEventArgs e)
-        {
-            DetailProductTransaction detailProduct = (DetailProductTransaction)((FrameworkElement)e.Source).DataContext;
-
-            AddPaymentProductDialog mainWindow = new AddPaymentProductDialog(ViewModel.Obj.id, detailProduct.id, detailProduct.product, detailProduct.totalItem, true, this.MessageQueue);
+            ProductTransactionEditWindow mainWindow = new ProductTransactionEditWindow(detailProduct, ViewModel.MessageQueue);
             if (mainWindow.ShowDialog() == true)
             {
                 //mainWindow.Close();
@@ -98,6 +84,20 @@ namespace Kouvee_Pet_Shop.views
             else
             {
 
+            }
+
+        }
+
+        private void OnPay(object sender, MouseButtonEventArgs e)
+        {
+            ProductTransaction productPayment = (ProductTransaction)((FrameworkElement)e.Source).DataContext;
+
+            ProductPaymentEditFormWindow mainWindow = new ProductPaymentEditFormWindow(productPayment, ViewModel.MessageQueue);
+            if (mainWindow.ShowDialog() == true)
+            {
+                mainWindow.Close();
+                ViewModel.MessageQueue.Enqueue("Berhasil Mengubah Item");
+                LoadAsync();
             }
 
 

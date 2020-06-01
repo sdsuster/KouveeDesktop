@@ -10,6 +10,7 @@
              d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Resources>
         <utils:TotalPaymentToStatusTransaction x:Key="TotalPaymentToStatus"/>
+        <utils:ZeroNumberToBoolInversed x:Key="ZeroNumberToBoolInversed"/>
     </UserControl.Resources>
     <Grid>
         <ProgressBar
@@ -135,10 +136,9 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <StackPanel VerticalAlignment="Center" Orientation="Horizontal" HorizontalAlignment="Center" Margin="8">
-
-
                                 <TextBlock
                                     Cursor="Hand"
+                                    IsEnabled="{Binding totalPayment, Converter={StaticResource ZeroNumberToBoolInversed}}"
                                     Margin="4 0"
                                     MouseLeftButtonUp="OnEdit">
                                     <materialDesign:PackIcon
@@ -150,6 +150,7 @@
 
                                 <TextBlock
                                     Cursor="Hand"
+                                    IsEnabled="{Binding totalPayment, Converter={StaticResource ZeroNumberToBoolInversed}}"
                                     Margin="4 0"
                                     MouseLeftButtonUp="OnDelete">
                                     <materialDesign:PackIcon

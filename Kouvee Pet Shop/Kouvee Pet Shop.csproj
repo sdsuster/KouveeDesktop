@@ -83,6 +83,7 @@
     <Reference Include="System.Data.SQLite.Linq, Version=1.0.112.0, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Data.SQLite.Linq.1.0.112.0\lib\net46\System.Data.SQLite.Linq.dll</HintPath>
     </Reference>
+    <Reference Include="System.Drawing" />
     <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.7\lib\net45\System.Net.Http.Formatting.dll</HintPath>
     </Reference>
@@ -179,6 +180,9 @@
     <Compile Include="utils\IOnAction.cs" />
     <Compile Include="utils\RangeValidator.cs" />
     <Compile Include="utils\RequiredValidationRule.cs" />
+    <Compile Include="views\EditProductTransactionTotalItemDialog.xaml.cs">
+      <DependentUpon>EditProductTransactionTotalItemDialog.xaml</DependentUpon>
+    </Compile>
     <Compile Include="views\AddServiceTransactionDialog.xaml.cs">
       <DependentUpon>AddServiceTransactionDialog.xaml</DependentUpon>
     </Compile>
@@ -205,6 +209,9 @@
     </Compile>
     <Compile Include="views\MasterReportUS.xaml.cs">
       <DependentUpon>MasterReportUS.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="views\ProductTransactionEditWindow.xaml.cs">
+      <DependentUpon>ProductTransactionEditWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="views\ReportFormWindow.xaml.cs">
       <DependentUpon>ReportFormWindow.xaml</DependentUpon>
@@ -321,6 +328,10 @@
     <Compile Include="views\SupplierFormWindow.xaml.cs">
       <DependentUpon>SupplierFormWindow.xaml</DependentUpon>
     </Compile>
+    <Page Include="views\EditProductTransactionTotalItemDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="views\AddServiceTransactionDialog.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -357,6 +368,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="views\ProductTransactionEditWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="views\ReportFormWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -365,10 +380,6 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="views\ServicePaymentFormWindow.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="views\MasterStockProductUS.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -376,6 +387,10 @@
     <Page Include="views\ProductTransactionCartWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="views\ServicePaymentFormWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="views\ServicePaymentUS.xaml">
       <SubType>Designer</SubType>

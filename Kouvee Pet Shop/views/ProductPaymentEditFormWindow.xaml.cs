@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -26,232 +27,102 @@ namespace Kouvee_Pet_Shop.views
     /// </summary>
     public partial class ProductPaymentEditFormWindow : Window, TransactionProductContract.View
     {
-        MasterProductPaymentEditFormWindowViewModel ViewModel;
+        ProductTransaction serviceTransaction;
+        SnackbarMessageQueue messageQueue;
         TransactionProductPresenter Presenter;
-        SnackbarMessageQueue MessageQueue;
-        Boolean editMode = false;
-        public ProductPaymentEditFormWindow(ProductTransaction productTransaction, SnackbarMessageQueue messageQueue)
+        ServicePaymentFormViewModel ViewModel = new ServicePaymentFormViewModel();
+        public ProductPaymentEditFormWindow(ProductTransaction serviceTransaction, SnackbarMessageQueue messageQueue)
         {
             InitializeComponent();
-
-
-            this.MessageQueue = messageQueue;
-            if (productTransaction == null)
+            this.serviceTransaction = serviceTransaction;
+            this.messageQueue = messageQueue;
+            this.DataContext = ViewModel;
+            ViewModel.ServiceTransaction = serviceTransaction;
+            if (serviceTransaction.member == null)
             {
-                ViewModel = new MasterProductPaymentEditFormWindowViewModel()
-                {
-                    Obj = new ProductTransaction()
-                };
+                TotalDiscount_.Visibility = Visibility.Hidden;
+            }
+            new TransactionProductPresenter(this);
+        }
+        public class ServicePaymentFormViewModel : INotifyPropertyChanged
+        {
+            public event PropertyChangedEventHandler PropertyChanged;
+
+            private double totalDiscount;
+            private double totalPayment;
+            private String keyword = "";
+            private ProductTransaction serviceTransaction = new ProductTransaction();
+
+            private Boolean isLoading = false;
+
+
+            public double TotalDiscount { get => totalDiscount; set { totalDiscount = value; Onpropertychanged(); } }
+            public double TotalPayment { get => totalPayment; set { totalPayment = value; Onpropertychanged(); } }
+            public ProductTransaction ServiceTransaction { get => serviceTransaction; set { serviceTransaction = value; Onpropertychanged(); } }
+
+            public Boolean IsLoading { get => isLoading; set { isLoading = value; Onpropertychanged(); } }
+            public String Keyword { get => keyword; set { keyword = value; } }
+
+            public void Onpropertychanged([CallerMemberName] string name = null)
+            {
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+            }
+        }
+        private async Task downloadNotaAsync()
+        {
+            ViewModel.IsLoading = true;
+            String path = await Presenter.Nota(serviceTransaction.id);
+            if (path != null)
+            {
+                messageQueue.Enqueue("Berhasil mencetak dokumen, disimpan pada : " + path);
+                ViewModel.IsLoading = false;
+                System.Diagnostics.Process.Start(path);
             }
             else
             {
-
-
-                ViewModel = new MasterProductPaymentEditFormWindowViewModel()
-                {
-                    Obj = productTransaction
-                };
-                editMode = true;
-            }
-
-            DataContext = ViewModel;
-            Name.Text = ViewModel.Obj.name;
-            Telp.Text = ViewModel.Obj.telp;
-
-            new TransactionProductPresenter(this);
-
-        }
-
-        public void SetPresenter(TransactionProductPresenter presenter)
-        {
-            this.Presenter = presenter;
-
-            ViewModel.IsLoading = true;
-            loadProductList();
-        }
-
-        private async Task loadProductList()
-        {
-
-            ViewModel.IsLoading = true;
-            BaseResponse<ProductTransaction> res = await Presenter.Get(ViewModel.Obj.id);
-            if (res != null)
-            {
-                ViewModel.Obj.detailProductTransactionList = res.data.detailProductTransactionList;
-                ViewModel.Obj.CalcSubtotal();
-                Table.ItemsSource = null;
-                Table.ItemsSource = ViewModel.Obj.detailProductTransactionList;
+                messageQueue.Enqueue("gagal mencetak nota");
                 ViewModel.IsLoading = false;
-                //if (res.data.noPO == null || res.data.noPO == "")
-                //{
-                //    AddItem.IsEnabled = true;
-                //}
-                //else
-                //{
-                //    AddItem.IsEnabled = false;
-                //}
-                ViewModel.Total = res.data.total;
             }
+
 
         }
 
         private void Submit_Click(object sender, RoutedEventArgs e)
         {
-            //if (SupplierComboBox.SelectedItem == null)
-            //{
-            //    MessageBox.Show("Supplier tidak boleh kosong");
-            //    return;
-            //}
-            SubmitAsync();
-        }
-        private async Task SubmitAsync()
-        {
-            //ViewModel.IsLoading = true;
-            //if (ViewModel.Obj.no == null || ViewModel.Obj.no == "")
-            //{
-            //    BaseResponse<Procurement> res = await Presenter.Confirm(ViewModel.Obj.id);
-            //    if (res != null)
-            //    {
-            //        String path = await Presenter.GetReport(ViewModel.Obj.id);
-            //        if (path != null)
-            //        {
-            //            this.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
-            //            ViewModel.IsLoading = false;
-            //            System.Diagnostics.Process.Start(path);
-            //        }
-            //        else
-            //        {
-            //            this.MessageQueue.Enqueue("Berhasil melakukan konfirmasi, namun gagal mencetak dokumen");
-            //            ViewModel.IsLoading = false;
-            //        }
-
-            //    }
-            //    else
-            //    {
-            //        this.MessageQueue.Enqueue("Gagal melakukan konfirmasi");
-
-            //        ViewModel.IsLoading = false;
-            //    }
-            //}
-            //else
-            //{
-            //    String path = await Presenter.GetReport(ViewModel.Obj.id);
-            //    if (path != null)
-            //    {
-            //        this.MessageQueue.Enqueue("Berhasil mencetak dokumen, disimpah pada : " + path);
-            //        ViewModel.IsLoading = false;
-            //        try
-            //        {
-            //            System.Diagnostics.Process.Start(path);
-            //        }catch(Exception e)
-            //        {
-            //            Console.WriteLine(e.Message);
-            //        }
-            //    }
-            //    else
-            //    {
-            //        this.MessageQueue.Enqueue("Gagal mencetak dokumen");
-            //        ViewModel.IsLoading = false;
-            //    }
-            //}
-
-        }
-
-
-        private void Close_Click(object sender, RoutedEventArgs e)
-        {
-            this.Close();
-        }
-
-        private void AddItem_Click(object sender, RoutedEventArgs e)
-        {
-            //AddProductProcurementDialog mainWindow = new AddProductProcurementDialog(ViewModel.Obj, this.MessageQueue);
-            //if (mainWindow.ShowDialog() == true)
-            //{
-            //    //mainWindow.Close();
-            //    //this.MessageQueue.Enqueue("Berhasil Mengubah Item");
-            //    loadProcurementList();
-            //}
-            //else
-            //{
-            //    loadProcurementList();
-            //}
-        }
-
-
-        private void Edit_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
-        {
-
-            DetailProductTransaction detailProduct = (DetailProductTransaction)((FrameworkElement)e.Source).DataContext;
-
-            AddProductPaymentTotalItemDialog mainWindow = new AddProductPaymentTotalItemDialog(ViewModel.Obj.id, detailProduct.id, detailProduct.product, detailProduct.totalItem, true, this.MessageQueue);
-            if (mainWindow.ShowDialog() == true)
+            if (ViewModel.TotalDiscount + ViewModel.TotalPayment < serviceTransaction.total)
             {
-                loadProductList();
+                CultureInfo culture = CultureInfo.CreateSpecificCulture("id-ID");
+                MessageBox.Show("Jumlah total diskon dan total pembayaran harus melebihi total transaksi " + String.Format(culture, "{0:C}", serviceTransaction.total), "Gagal!");
             }
             else
             {
-                loadProductList();
+
+                submitAsync();
+
             }
         }
-
-        private void Delete_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        private async Task submitAsync()
         {
-            DetailProcurement detailProcurement = (DetailProcurement)((FrameworkElement)e.Source).DataContext;
-            MessageBoxResult result = MessageBox.Show(String.Format("Apakah Anda yakin ingin menghapus {0} dari transaksi", detailProcurement.product.name),
-                    "Konfirmasi",
-                    MessageBoxButton.YesNo,
-                    MessageBoxImage.Question,
-                    MessageBoxResult.No);
-            if (result == MessageBoxResult.Yes)
+            ViewModel.IsLoading = true;
+            BaseResponse<ProductTransaction> t = await Presenter.Pay(serviceTransaction.id, ViewModel.TotalPayment, ViewModel.TotalDiscount);
+            if (t != null)
             {
-                DeleteAsync(detailProcurement);
+                downloadNotaAsync();
+                CultureInfo culture = CultureInfo.CreateSpecificCulture("id-ID");
+                MessageBox.Show("Pembayaran berhasil, total kembalian: " + String.Format(culture, "{0:C}", ViewModel.TotalPayment + ViewModel.TotalDiscount - serviceTransaction.total), "Berhasil!");
+
+                messageQueue.Enqueue("Berhasil Membayar");
+                this.DialogResult = true;
+            }
+            else
+            {
+                messageQueue.Enqueue("Gagal Membayar");
             }
         }
-        private async Task DeleteAsync(DetailProcurement detailProcurement)
+
+        public void SetPresenter(TransactionProductPresenter presenter)
         {
-            //ViewModel.IsLoading = true;
-            //BaseResponse<DetailProcurement> res = await Presenter.DeleteItem(detailProcurement.id);
-            //if (res != null)
-            //{
-            //    MessageQueue.Enqueue("Berhasil Menghapus Item");
-            //    loadProcurementList();
-            //    ViewModel.IsLoading = false;
-            //}
-            //else
-            //{
-            //    MessageQueue.Enqueue("Gagal Menambah Item");
-            //    ViewModel.IsLoading = false;
-            //}
+            Presenter = presenter;
         }
     }
-
-
-    public class MasterProductPaymentEditFormWindowViewModel : INotifyPropertyChanged
-    {
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        private ProductTransaction obj;
-        List<Product> products = new List<Product>();
-        private List<Supplier> suppliers;
-
-        private Boolean isLoading = false;
-        public List<DetailProductTransaction> detailList;
-
-        SnackbarMessageQueue messageQueue = new SnackbarMessageQueue();
-
-        public double total;
-        public ProductTransaction Obj { get => obj; set { obj = value; Onpropertychanged(); } }
-        public double Total { get => total; set { total = value; Onpropertychanged(); } }
-        public SnackbarMessageQueue MessageQueue { get => messageQueue; set { messageQueue = value; Onpropertychanged(); } }
-        public List<Product> Products { get => products; set { products = value; Onpropertychanged(); } }
-        public List<Supplier> Suppliers { get => suppliers; set { suppliers = value; Onpropertychanged(); } }
-        public List<DetailProductTransaction> DetailList { get => detailList; set { detailList = value; Onpropertychanged(); } }
-        public Boolean IsLoading { get => isLoading; set { isLoading = value; Onpropertychanged(); } }
-
-        protected void Onpropertychanged([CallerMemberName] string name = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-        }
-    }
-}
+ }
