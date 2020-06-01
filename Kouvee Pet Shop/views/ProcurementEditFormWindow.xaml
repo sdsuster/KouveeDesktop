@@ -176,7 +176,7 @@
                 materialDesign:ButtonProgressAssist.IsIndicatorVisible="{Binding IsLoading}"
                 materialDesign:ButtonProgressAssist.Value="-1"
                 materialDesign:ButtonProgressAssist.IsIndeterminate="True"
-                IsEnabled="False"
+                
                 Click="Submit_Click"
                 IsDefault="True"  MinWidth="60" Margin="0,0,10,0">_Cetak Pemesanan</Button>
                 <Button

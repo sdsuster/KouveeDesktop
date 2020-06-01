@@ -58,6 +58,12 @@ namespace Kouvee_Pet_Shop.views
 
                 switch (item.Name)
                 {
+                    case "LaporanMenu":
+                    {
+                        ViewModel.Title = "Master Laporan";
+                        ViewModel.CurrentUS = new MasterReportUS();
+                        break;
+                    }
                     case "SupplierMenu":
                     {
                         ViewModel.Title = "Master Supplier";
@@ -130,22 +136,16 @@ namespace Kouvee_Pet_Shop.views
                         ViewModel.CurrentUS = new ProductTransactionUS();
                         break;
                     }
-                    case "ProductTransactionViewMenu":
-                    {
-                        ViewModel.Title = "Daftar Transaksi Produk";
-                        ViewModel.CurrentUS = new ProductTransactionViewUS();
-                        break;
-                    }
                     case "ServiceTransactionMenu":
                     {
                         ViewModel.Title = "Transaksi Layanan";
                         ViewModel.CurrentUS = new ServiceTransactionUS();
                         break;
                     }
-                    case "ServiceTransactionViewMenu":
+                    case "ServicePaymentMenu":
                     {
-                        ViewModel.Title = "Daftar Transaksi Layanan";
-                        ViewModel.CurrentUS = new ServiceTransactionViewUS();
+                        ViewModel.Title = "Pembayaran Layanan";
+                        ViewModel.CurrentUS = new ServicePaymentUS();
                         break;
                     }
                     case "ProductPaymentMenu":

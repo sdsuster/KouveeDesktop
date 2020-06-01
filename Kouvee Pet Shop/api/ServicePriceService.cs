@@ -43,5 +43,21 @@ namespace Kouvee_Pet_Shop.api
             }
             return res;
         }
+        public async Task<BaseResponse<List<ServicePrice>>> LoadByAnimalId(long id, string search)
+        {
+            BaseResponse<List<ServicePrice>> res = null;
+
+            HttpResponseMessage response = await httpClient.GetAsync(path + "/animal/" + id + "?keyword="+search);
+
+            if (response.IsSuccessStatusCode)
+            {
+                res = await response.Content.ReadAsAsync<BaseResponse<List<ServicePrice>>>();
+            }
+            else
+            {
+                Console.WriteLine(response.ToString());
+            }
+            return res;
+        }
     }
 }

@@ -10,6 +10,7 @@ namespace Kouvee_Pet_Shop.models
 {
     public class ProductCart : BaseEntity
     {
+        public Nullable<long> id { get; set; }
 
         public List<DetailProductCart> productCarts { get; set; }
 
