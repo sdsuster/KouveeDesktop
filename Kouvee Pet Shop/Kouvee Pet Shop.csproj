@@ -209,8 +209,8 @@
     <Compile Include="views\ReportFormWindow.xaml.cs">
       <DependentUpon>ReportFormWindow.xaml</DependentUpon>
     </Compile>
-    <Compile Include="views\EditStaffFormWindow .xaml.cs">
-      <DependentUpon>EditStaffFormWindow .xaml</DependentUpon>
+    <Compile Include="views\EditStaffFormWindow.xaml.cs">
+      <DependentUpon>EditStaffFormWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="views\MasterProcurementUS.xaml.cs">
       <DependentUpon>MasterProcurementUS.xaml</DependentUpon>
@@ -272,8 +272,8 @@
     <Compile Include="views\MasterMemberlUS.xaml.cs">
       <DependentUpon>MasterMemberlUS.xaml</DependentUpon>
     </Compile>
-    <Compile Include="views\MasterProductUS .xaml.cs">
-      <DependentUpon>MasterProductUS .xaml</DependentUpon>
+    <Compile Include="views\MasterProductUS.xaml.cs">
+      <DependentUpon>MasterProductUS.xaml</DependentUpon>
     </Compile>
     <Compile Include="views\ProcurementFormWindow.xaml.cs">
       <DependentUpon>ProcurementFormWindow.xaml</DependentUpon>
@@ -361,7 +361,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="views\EditStaffFormWindow .xaml">
+    <Page Include="views\EditStaffFormWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -389,10 +389,6 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="views\ProductTransactionCartWindow.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
     <Page Include="views\ProductPaymentEditFormWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -402,14 +398,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="views\ProductPaymentUS.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="views\ProductTransactionUS.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="views\ProductTransactionEditFormWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -457,7 +445,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="views\MasterProductUS .xaml">
+    <Page Include="views\MasterProductUS.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
