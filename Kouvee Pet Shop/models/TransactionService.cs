@@ -35,6 +35,8 @@ namespace Kouvee_Pet_Shop.models
         public double total { get; set; }
 
         public AnimalSize animalSize { get; set; }
+
+        public bool? done { get; set; }
     }
     public class ServiceTransaction : TransactionService
     {

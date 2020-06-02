@@ -126,6 +126,19 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
+
+                <DataGridCheckBoxColumn
+                    Binding="{Binding done}"
+                    Width="*"
+                    Header="Selesai">
+                    <DataGridCheckBoxColumn.ElementStyle>
+                        <Style TargetType="CheckBox">
+
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                            <Setter Property="IsEnabled" Value="False"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.ElementStyle>
+                </DataGridCheckBoxColumn>
                 <DataGridTemplateColumn
                     Width="*"
                     Header="Aksi">
@@ -151,8 +164,7 @@
                                 </TextBlock>
                                 <TextBlock
                                     Name="Done"
-                                    Visibility="{Binding no, Converter={StaticResource StringIsEmptyVisibilityConverter}}"
-                                    IsEnabled="{Binding done, Converter={StaticResource InverseBoolConverter}}"
+                                    Visibility="{Binding done, Converter={StaticResource InverseBoolToVisConverter}}"
                                     Cursor="Hand"
                                     Margin="4 0"
                                     MouseLeftButtonUp="Done_MouseLeftButtonUp">
