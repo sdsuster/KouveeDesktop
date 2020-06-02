@@ -72,7 +72,7 @@
                     </DataGridTextColumn.ElementStyle>
                 </materialDesign:DataGridTextColumn>
                 <materialDesign:DataGridTextColumn
-                    Binding="{Binding customerService.name}"
+                    Binding="{Binding member.name}"
                     Width="*"
                     Header="Pelanggan">
                     <DataGridTextColumn.ElementStyle>
